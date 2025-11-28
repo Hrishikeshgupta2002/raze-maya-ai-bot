@@ -1,0 +1,214 @@
+{
+  "project_name": "Unloket",
+  "problem_statement": "Smaller independent hotels lack the resources to provide the same level of guest service as larger hotels, leading to less available and knowledgeable front desk staff. This results in guests not having their needs fully met. The product aims to alleviate this by leveraging AI to reduce employee workload and modernize the hotel guest experience.",
+  "must_have_features": [
+    "Guest-facing chatbot accessible via WhatsApp and SMS.",
+    "Hotel staff interface for managing guest requests and recommendations.",
+    "Ability for hotels to upload guest reservation data (CSV format) for automated outreach.",
+    "Automated outreach to guests a few days before arrival (configurable by hotel).",
+    "Guest self-signup via QR code or link within the room.",
+    "Front desk authorization of up to four phone numbers per room.",
+    "Guest can request access for other room occupants, with verification.",
+    "Hotel staff can view and manage incoming guest requests (recommendations and general requests).",
+    "Guest requests categorized into 'recommendations' (city info, hotel info) and 'requests' (room service, housekeeping, late checkout, etc.).",
+    "For 'requests', hotel staff can mark tasks as 'pending', 'rejected', 'approved', and 'done'.",
+    "Hotel staff can send custom messages to guests regarding their requests.",
+    "For 'recommendations', the system should prioritize hotel-provided knowledge base information before resorting to web search.",
+    "Knowledge base for recommendations should include curated information on local attractions, restaurants, and services.",
+    "Ability for hotels to configure their own SLAs for task completion.",
+    "System must track guest check-in and check-out dates to manage chatbot access.",
+    "Basic user profile management for guests (name, phone number, room association).",
+    "Hotel staff can view a list of active guests and their associated rooms.",
+    "Ability for hotels to configure standard greetings and branding elements."
+  ],
+  "nice_to_have_features": [
+    "iMessage integration for guest communication.",
+    "Advanced user profile management allowing multiple phone numbers and emails per individual.",
+    "Automated task assignment and reassignment for hotel staff.",
+    "Remarks section for hotel staff to add notes to tasks.",
+    "Support for paid services with a clear workflow for approval and potential charges.",
+    "Ability to update existing tasks before they are actioned (e.g., changing a breakfast order to dinner).",
+    "Automated deactivation of guest access upon standard checkout time.",
+    "More sophisticated recommendation engine that combines knowledge base and web search with configurable weighting.",
+    "Ability for guests to update their location for more relevant recommendations.",
+    "Chatbot awareness of current date and time for accurate recommendations (e.g., checking restaurant opening hours)."
+  ],
+  "constraints": {
+    "timeline": "Hard deadline of December 6th.",
+    "development_effort": "Limited development time (3-4 weeks for MVP)."
+  },
+  "non_functional": {
+    "security": "Implicit requirement for handling guest data.",
+    "performance": "Implicit requirement for timely responses and task management.",
+    "scalability": "Consideration for future integration with PMS and billing systems."
+  },
+  "users": [
+    "Hotel Guest",
+    "Hotel Staff (Front Desk, Manager)",
+    "Hotel Administrator"
+  ],
+  "scope_v0_table": [
+    {
+      "module": "Guest Communication",
+      "feature": "Guest-facing chatbot accessible via WhatsApp and SMS.",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Guest Communication",
+      "feature": "Guest self-signup via QR code or link within the room.",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "Guest Management",
+      "feature": "Front desk authorization of up to four phone numbers per room.",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "Guest Management",
+      "feature": "Guest can request access for other room occupants, with verification.",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Guest Management",
+      "feature": "Basic user profile management for guests (name, phone number, room association).",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "Guest Management",
+      "feature": "System must track guest check-in and check-out dates to manage chatbot access.",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Hotel Staff Interface",
+      "feature": "Hotel staff interface for managing guest requests and recommendations.",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Hotel Staff Interface",
+      "feature": "Hotel staff can view and manage incoming guest requests (recommendations and general requests).",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Hotel Staff Interface",
+      "feature": "Hotel staff can view a list of active guests and their associated rooms.",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "Hotel Staff Interface",
+      "feature": "Hotel staff can send custom messages to guests regarding their requests.",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "Hotel Staff Interface",
+      "feature": "For 'requests', hotel staff can mark tasks as 'pending', 'rejected', 'approved', and 'done'.",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "Hotel Configuration",
+      "feature": "Ability for hotels to upload guest reservation data (CSV format) for automated outreach.",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Hotel Configuration",
+      "feature": "Ability for hotels to configure standard greetings and branding elements.",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "Hotel Configuration",
+      "feature": "Ability for hotels to configure their own SLAs for task completion.",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "Automated Outreach",
+      "feature": "Automated outreach to guests a few days before arrival (configurable by hotel).",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Recommendations",
+      "feature": "For 'recommendations', the system should prioritize hotel-provided knowledge base information before resorting to web search.",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Recommendations",
+      "feature": "Knowledge base for recommendations should include curated information on local attractions, restaurants, and services.",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "Request Categorization",
+      "feature": "Guest requests categorized into 'recommendations' (city info, hotel info) and 'requests' (room service, housekeeping, late checkout, etc.).",
+      "priority": "Must",
+      "complexity": "Low"
+    }
+  ],
+  "out_of_scope": [
+    "iMessage integration for guest communication.",
+    "Advanced user profile management allowing multiple phone numbers and emails per individual.",
+    "Automated task assignment and reassignment for hotel staff.",
+    "Remarks section for hotel staff to add notes to tasks.",
+    "Support for paid services with a clear workflow for approval and potential charges.",
+    "Ability to update existing tasks before they are actioned (e.g., changing a breakfast order to dinner).",
+    "Automated deactivation of guest access upon standard checkout time.",
+    "More sophisticated recommendation engine that combines knowledge base and web search with configurable weighting.",
+    "Ability for guests to update their location for more relevant recommendations.",
+    "Chatbot awareness of current date and time for accurate recommendations (e.g., checking restaurant opening hours)."
+  ],
+  "assumptions": [
+    "Hotels have the technical capability to upload CSV files.",
+    "Hotels will provide and maintain the knowledge base content.",
+    "Guest phone numbers are valid and accessible via WhatsApp/SMS.",
+    "The development team has access to necessary APIs for WhatsApp and SMS.",
+    "The definition of 'guest' for chatbot access is tied to active reservations.",
+    "Hotel staff will actively manage and respond to requests within the system.",
+    "The definition of 'active guests' is based on check-in/check-out dates."
+  ],
+  "dependencies": [
+    "Availability of WhatsApp and SMS API access.",
+    "Hotel's ability to provide reservation data in CSV format.",
+    "Hotel's provision of initial knowledge base content."
+  ],
+  "user_stories": [
+    "As a hotel guest, I want to access a chatbot via WhatsApp and SMS, so that I can easily communicate with the hotel without needing a dedicated app.",
+    "As a hotel guest, I want to be able to request information and services through the chatbot, so that I can get assistance quickly and conveniently.",
+    "As a hotel guest, I want to be able to request access for other occupants in my room, so that they can also communicate with the hotel.",
+    "As a hotel guest, I want to receive automated outreach before my arrival, so that I can get important information and prepare for my stay.",
+    "As a hotel guest, I want to be able to self-signup for hotel services via a QR code or link in my room, so that I can easily connect with the hotel's systems.",
+    "As a hotel guest, I want my requests to be categorized, so that the hotel staff can understand and prioritize them effectively.",
+    "As a hotel guest, I want to receive personalized recommendations for city attractions and hotel services, so that I can make the most of my stay.",
+    "As a hotel guest, I want to be able to request services like room service, housekeeping, or late checkout, so that my needs are met during my stay.",
+    "As a hotel guest, I want to receive updates on the status of my requests, so that I know when to expect a resolution.",
+    "As a hotel staff member, I want an interface to manage guest requests, so that I can efficiently handle all incoming inquiries.",
+    "As a hotel staff member, I want to be able to view and manage incoming guest requests, so that I can ensure timely and accurate responses.",
+    "As a hotel staff member, I want to be able to categorize guest requests, so that I can route them to the appropriate department or individual.",
+    "As a hotel staff member, I want to be able to mark 'request' tasks with statuses like 'pending', 'rejected', 'approved', and 'done', so that I can track their progress and completion.",
+    "As a hotel staff member, I want to be able to send custom messages to guests regarding their requests, so that I can provide specific updates or ask for clarification.",
+    "As a hotel staff member, I want to be able to view and manage recommendations for guests, so that I can offer helpful suggestions.",
+    "As a hotel staff member, I want the system to prioritize hotel-provided knowledge base information for recommendations, so that I can offer accurate and curated local insights.",
+    "As a hotel staff member, I want to be able to upload guest reservation data via CSV, so that I can automate outreach and personalize guest experiences.",
+    "As a hotel staff member, I want to configure automated outreach timing before arrival, so that I can send relevant information at the optimal time.",
+    "As a hotel staff member, I want to authorize up to four phone numbers per room for guest communication, so that all occupants can be reached.",
+    "As a hotel staff member, I want to verify guest requests for access for other room occupants, so that I can maintain security and control.",
+    "As a hotel staff member, I want to view a list of active guests and their associated rooms, so that I can easily identify who is currently staying at the hotel.",
+    "As a hotel staff member, I want to configure SLAs for task completion, so that I can set expectations for response times and ensure service quality.",
+    "As a hotel administrator, I want to configure standard greetings and branding elements, so that the chatbot and communications reflect the hotel's identity.",
+    "As a hotel administrator, I want the system to track guest check-in and check-out dates, so that chatbot access is managed appropriately for current guests.",
+    "As a hotel administrator, I want basic user profile management for guests, so that I can maintain essential guest information."
+  ],
+  "generated_at": "2025-11-28T08:17:33.599Z"
+}
