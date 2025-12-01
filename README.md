@@ -52,3 +52,63 @@ tsx src/test_workflow.ts
 - **Structured Output**: Generates consistent, usable schemas from unstructured text
 - **Adaptive Extraction**: Uses the generated schema to intelligently extract information
 - **Gap Identification**: Automatically identifies what information is missing
+
+## Agent Chat UI
+
+This project now supports the LangChain Agent Chat UI for an enhanced conversational experience!
+
+### Quick Start (Local Setup)
+
+1. **Set up Local Agent Chat UI:**
+   ```bash
+   # Windows (PowerShell)
+   .\setup-local-ui.ps1
+   
+   # Linux/Mac (Bash)
+   chmod +x setup-local-ui.sh
+   ./setup-local-ui.sh
+   ```
+   
+   Or manually:
+   ```bash
+   cd ..
+   npx create-agent-chat-app --project-name agent-chat-ui
+   cd agent-chat-ui
+   pnpm install  # or npm install
+   ```
+
+2. **Start the Agent Server (Terminal 1):**
+   ```bash
+   npm run agent-server
+   ```
+
+3. **Start the Agent Chat UI (Terminal 2):**
+   ```bash
+   cd agent-chat-ui
+   pnpm dev  # or npm run dev
+   ```
+
+4. **Configure Connection:**
+   - Open `http://localhost:3000` in your browser
+   - Graph ID: `scope-review-agent`
+   - Deployment URL: `http://localhost:2024`
+
+5. **Start Chatting!**
+
+### Alternative: Using Hosted UI
+
+If you prefer the hosted version:
+- Visit [https://agentchat.vercel.app](https://agentchat.vercel.app)
+- Use the same configuration as above
+
+For detailed setup instructions, see:
+- [LOCAL_UI_SETUP.md](./LOCAL_UI_SETUP.md) - Complete local setup guide
+- [AGENT_CHAT_UI_SETUP.md](./AGENT_CHAT_UI_SETUP.md) - General setup information
+
+## Available Scripts
+
+- `npm start` - Run the chatbot in CLI mode
+- `npm run agent-server` - Start the LangChain Agent Server for Agent Chat UI
+- `npm run scope-transcript` - Process transcript.txt and generate scope analysis
+- `npm run ui` - Start the web UI for viewing analysis results
+- `npm run generate-prd` - Generate PRD.md from transcript_scope_output.json

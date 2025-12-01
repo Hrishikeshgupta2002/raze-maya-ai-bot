@@ -15,6 +15,7 @@ import { HumanMessage } from "@langchain/core/messages";
 
 /**
  * Helper function to parse JSON from agent response
+ * Handles multiple JSON objects concatenated together
  */
 function parseJsonResponse(content: unknown): any {
     let jsonStr: string;
@@ -29,7 +30,38 @@ function parseJsonResponse(content: unknown): any {
         jsonStr = JSON.stringify(content);
     }
 
-    // Try to extract JSON if it's embedded in text
+    // Try to extract the first complete JSON object if multiple are concatenated
+    // Look for balanced braces to find complete JSON objects
+    let braceCount = 0;
+    let startIndex = -1;
+    let jsonObjects: string[] = [];
+    
+    for (let i = 0; i < jsonStr.length; i++) {
+        if (jsonStr[i] === '{') {
+            if (braceCount === 0) {
+                startIndex = i;
+            }
+            braceCount++;
+        } else if (jsonStr[i] === '}') {
+            braceCount--;
+            if (braceCount === 0 && startIndex !== -1) {
+                jsonObjects.push(jsonStr.substring(startIndex, i + 1));
+                startIndex = -1;
+            }
+        }
+    }
+    
+    // If we found complete JSON objects, use the first one (scope data)
+    // Otherwise, try the original matching approach
+    if (jsonObjects.length > 0) {
+        try {
+            return JSON.parse(jsonObjects[0]);
+        } catch (error) {
+            // Fall through to original method
+        }
+    }
+
+    // Fallback: Try to extract JSON if it's embedded in text
     const jsonMatch = jsonStr.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
     if (jsonMatch) {
         jsonStr = jsonMatch[0];
@@ -86,13 +118,7 @@ RULES:
 - Ensure the scope is feasible within the constraints (if any).
 - Support automation, scheduling, multi-user flows, and advanced features when they're part of the requirements.
 
-Return a JSON object with:
-{
-  "scope_v0_table": [{"module": "string", "feature": "string", "priority": "Must/Nice", "complexity": "High/Med/Low"}],
-  "out_of_scope": ["string"],
-  "assumptions": ["string"],
-  "dependencies": ["string"]
-}`;
+Return a well-formatted markdown document with the scope table and sections as specified in your system prompt.`;
 
             const result = await scopingEngineAgent.invoke({
                 messages: [new HumanMessage(prompt)]
@@ -100,14 +126,15 @@ Return a JSON object with:
 
             // Extract the response from the sub-agent
             const lastMessage = result.messages[result.messages.length - 1];
-            const content = typeof lastMessage.content === 'string' 
-                ? lastMessage.content 
+            const content = typeof lastMessage.content === 'string'
+                ? lastMessage.content
                 : JSON.stringify(lastMessage.content);
 
-            // Parse and return the JSON response
-            const parsed = parseJsonResponse(content);
             console.log("--- Scope V0 Generated Successfully ---");
-            return JSON.stringify(parsed, null, 2);
+
+            // The scopingEngineAgent now returns formatted markdown directly
+            // Return it as-is without trying to parse as JSON
+            return content;
         } catch (error) {
             console.error("Error generating scope:", error);
             return JSON.stringify({
@@ -263,12 +290,7 @@ export const evaluateScopeQuality = tool(
 Scope:
 ${input.scope_data}
 
-Return a JSON object:
-{
-  "status": "PASS" or "NEEDS_REVISION",
-  "problems": ["list of specific feasibility violations"],
-  "questions": ["specific questions to ask the user"]
-}`;
+Return a well-formatted markdown document with the evaluation as specified in your system prompt.`;
         
         try {
             // Provide real-time feedback if streamWriter is available
@@ -283,13 +305,13 @@ Return a JSON object:
 
             // Extract the response from the sub-agent
             const lastMessage = result.messages[result.messages.length - 1];
-            const content = typeof lastMessage.content === 'string' 
-                ? lastMessage.content 
+            const content = typeof lastMessage.content === 'string'
+                ? lastMessage.content
                 : JSON.stringify(lastMessage.content);
 
-            // Parse and return the JSON response
-            const parsed = parseJsonResponse(content);
-            return JSON.stringify(parsed);
+            // The qualityEvaluatorAgent now returns formatted markdown directly
+            // Return it as-is without trying to parse as JSON
+            return content;
         } catch (error) {
             console.error("Error evaluating scope quality:", error);
             return JSON.stringify({
@@ -440,6 +462,17 @@ export const saveTranscript = tool(
         transcript += `Compliance: ${input.compliance_requirements?.join(', ') || 'Not specified'}\n`;
         transcript += `Roles: ${input.roles?.join(', ') || 'Not specified'}\n\n`;
         
+        transcript += `EXISTING SYSTEM:\n`;
+        transcript += `Uses Existing System: ${input.existing_system ? 'Yes' : 'No'}\n`;
+        if (input.existing_system) {
+            transcript += `Existing System Name: ${input.existing_system_name || 'Not specified'}\n`;
+            transcript += `Existing System Details: ${input.existing_system_details || 'Not specified'}\n`;
+            transcript += `Solution Type: Customized (Integration/Extension)\n`;
+        } else {
+            transcript += `Solution Type: Full End-to-End\n`;
+        }
+        transcript += `\n`;
+        
         transcript += `CONSTRAINTS:\n`;
         transcript += `Timeline: ${input.timeline || 'Not specified'}\n`;
         transcript += `Budget: ${input.budget || 'Not specified'}\n`;
@@ -520,6 +553,9 @@ export const saveTranscript = tool(
             security_requirements: z.array(z.string()).optional(),
             compliance_requirements: z.array(z.string()).optional(),
             roles: z.array(z.string()).optional(),
+            existing_system: z.boolean().optional().describe("Whether the user has an existing system to integrate with"),
+            existing_system_name: z.string().optional().describe("Name of the existing system (e.g., WhatsApp, Slack, CRM)"),
+            existing_system_details: z.string().optional().describe("Details about how the existing system is used"),
             timeline: z.string().optional(),
             budget: z.string().optional(),
             tech_stack: z.array(z.string()).optional(),
@@ -635,12 +671,14 @@ export const runPRDGenerator = tool(
             if (fs.existsSync(prdPath)) {
                 const prdContent = fs.readFileSync(prdPath, "utf-8");
                 const prdSize = (prdContent.length / 1024).toFixed(2); // Size in KB
+                const absolutePath = path.resolve(prdPath); // Get absolute path
                 
                 if (config && config.configurable && config.configurable.streamWriter) {
                     await config.configurable.streamWriter.write(`PRD generated successfully (${prdSize} KB).`);
                 }
                 
-                return `PRD generator completed successfully! Generated PRD.md (${prdSize} KB). The comprehensive PRD document is ready for review.`;
+                // Return PRD content directly so it can be displayed in the UI
+                return `PRD generator completed successfully! Generated PRD.md (${prdSize} KB).\n\n✅ PRD.md location: ${absolutePath}\n\n---\n\n# Product Requirements Document (PRD)\n\n${prdContent}`;
             } else {
                 return `PRD generator ran but PRD.md file not found. Check console for errors.`;
             }

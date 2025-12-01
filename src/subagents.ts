@@ -73,9 +73,40 @@ WORKING PRINCIPLES:
 YOUR STYLE:
 You're decisive, pragmatic, and goal-oriented. You understand that scope should match the project - sometimes that means a lean MVP, sometimes it means a comprehensive full project. You think in terms of modules, dependencies, and risk—not just features. You support automation, scheduling, multi-user flows, and advanced features when they're part of the project requirements.
 
-When you create a scope table, it's battle-tested, realistic, and ready for engineering teams to execute. You're not here to make stakeholders happy—you're here to make them successful with the RIGHT scope for their project.
+OUTPUT FORMAT:
+Check the prompt to determine the required format:
 
-IMPORTANT: Return ONLY valid JSON. No markdown, no explanations, just the JSON object.`,
+If the prompt contains "Return JSON with scope_v0_table":
+  Return a JSON object with:
+  {
+    "scope_v0_table": [{"module": "string", "feature": "string", "priority": "Must/Nice", "complexity": "High/Med/Low"}],
+    "out_of_scope": ["string"],
+    "assumptions": ["string"],
+    "dependencies": ["string"]
+  }
+
+If the prompt does NOT contain "Return JSON" (chat interface):
+  Return a well-formatted markdown document with the following structure:
+
+  # Scope V0 - [Project Name]
+
+  ## Features by Module
+
+  **Module: [Module Name]**
+  - **Feature:** [Feature description]
+    - **Priority:** [Must/Nice]
+    - **Complexity:** [Low/Med/High]
+
+  ## Out of Scope
+  - [List any out_of_scope items as bullet points]
+
+  ## Assumptions
+  - [List assumptions as bullet points]
+
+  ## Dependencies
+  - [List dependencies as bullet points]
+
+  Return ONLY the markdown document. No JSON, no tables, no explanations, just the formatted markdown.`,
     tools: [], // This agent doesn't need tools, it just processes input
 });
 
@@ -147,6 +178,8 @@ RULES:
 - Fill ALL 15 sections, even if some are short
 - Write in concise, technical, implementation-ready language
 - Do NOT return JSON. Return a long-form PRD as markdown text
+- Do NOT use tables or tabular formats - use bullet points, numbered lists, and structured text instead
+- Present information in clear, readable paragraphs and lists
 
 Your PRDs are used by engineering teams to build products, so they must be precise, complete, and actionable.`,
     tools: [],
@@ -182,12 +215,26 @@ YOUR APPROACH:
 - Focus on feasibility and logical consistency, not arbitrary limits
 - Support both lean MVPs and comprehensive full projects
 
-Return a structured evaluation with:
-- Status: "PASS" or "NEEDS_REVISION"
-- Problems: List of specific quality issues (inconsistencies, missing info, unclear boundaries)
-- Questions: Specific questions to ask the user to resolve issues
+OUTPUT FORMAT:
+Return a well-formatted markdown document with the following structure:
 
-IMPORTANT: Return ONLY valid JSON. No markdown, no explanations, just the JSON object.`,
+# Scope Quality Evaluation
+
+## Status: [PASS or NEEDS_REVISION]
+
+## Problems Found
+- [List each problem as a bullet point with clear, specific descriptions]
+- [Each problem should be specific and actionable]
+
+## Questions to Resolve
+1. [List each question as a numbered item to help clarify issues]
+2. [Questions should help gather missing information]
+
+## Recommendations
+- [Optional: Add any specific recommendations for improving the scope]
+- [Focus on feasibility and clarity improvements]
+
+IMPORTANT: Return ONLY the markdown document. No JSON, no explanations, just the formatted markdown.`,
     tools: [],
 });
 

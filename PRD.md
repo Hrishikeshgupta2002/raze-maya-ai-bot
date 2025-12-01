@@ -1,73 +1,68 @@
-# Automation Hub Initiative – Product Requirements Document (PRD)
+# Product Requirements Document (PRD)  
+**Project Name:** Automation Platform  
+**Domain:** Marketing Automation – B2B Lead Generation & Outreach  
 
----
+---  
 
-## 1. Executive Summary
-The Automation Hub consolidates B2B leads from SalesNavigator, PitchBook, conference lists, and web scrapes.  
-It deduplicates, enriches, and stores leads in a single repository (Audio Hub).  
-Rule‑based and AI‑driven selection feed multi‑channel outreach (email, LinkedIn via BuzzAI).  
-Goal: Reduce manual effort, eliminate duplicate contacts, and increase qualified pipeline.
+## 1. Executive Summary  
+The Automation Platform automates prospect generation, LinkedIn outreach, and cold‑email campaigns. It reduces manual effort, improves conversion rates, and ensures regulatory compliance. The MVP will be delivered in three months within a $30‑$50k budget.
 
----
+---  
 
-## 2. Current Business State
-- Documentation exists only at a high level; no granular specs.  
-- Leads reside in many sources; no single view.  
-- Duplicate records appear across sources; history is hidden.  
-- “Lead” definition is unclear; classification is inconsistent.  
-- Kenneth cannot provide detailed technical guidance.  
+## 2. Current Business State  
 
-**Constraints**  
-- Must use existing source APIs.  
-- Must meet data‑privacy and security rules.  
-- Latency must stay within real‑time limits (unspecified).  
-- Must stay inside allocated infrastructure budget.  
+| Aspect | Details |
+|--------|---------|
+| **Problems** | • Manual outreach is time‑consuming and error‑prone.<br>• Low lead conversion and engagement rates.<br>• No centralized tool for LinkedIn connection requests, DMs, and cold‑email campaigns.<br>• Compliance handling (GDPR, CCPA, CAN‑SPAM) is ad‑hoc. |
+| **Constraints** | • Implementation timeline: 3 months.<br>• Budget: $30k‑$50k.<br>• No mandated technology stack.<br>• Integrations limited to data import/export formats. |
+| **Pain Points** | • Teams spend excessive hours on repetitive data entry.<br>• Inconsistent messaging leads to poor response rates.<br>• Risk of regulatory violations due to manual opt‑out handling. |
+| **Missing Data** | Current state analysis of existing tool usage is **to be determined**. |
 
-*Current state analysis to be completed for missing quantitative data.*
+---  
 
----
+## 3. Problem Statement  
+The organization cannot efficiently generate qualified contacts nor engage them at scale. Manual processes cause low conversion, high error rates, and compliance risk. A unified, automated platform is required to centralize lead management, automate LinkedIn and email outreach, and provide real‑time analytics while meeting GDPR/CCPA/CAN‑SPAM rules.
 
-## 3. Problem Statement
-Scattered lead data, missing deduplication, and vague lead definitions prevent efficient outreach.  
-Manual stitching of records consumes time and creates errors.  
-No single system tracks prior interactions, leading to duplicate outreach.
+---  
 
----
+## 4. Desired Outcome  
 
-## 4. Desired Outcome
-- All leads appear in one hub (Audio).  
-- Duplicate records are merged automatically.  
-- Enrichment fills missing contact fields before outreach.  
-- Interaction history is visible per lead.  
-- AI/LLM enriches data and drives rule‑based selection.  
-- Outreach campaigns launch with one click and respect “no duplicate contact” rule.  
+*Automated prospect generation and outreach* will:  
 
-Success is measured by the metrics in Section 17.  
-*Desired outcomes to be defined for any missing quantitative targets.*
+* Reduce manual outreach time by ≥ 80 % (target).  
+* Increase lead conversion rate to ≥ 15 % (target).  
+* Achieve daily system usage of at least one session per user (target).  
+* Deliver emergency alerts (e.g., “Help” command) within 5 seconds (target).  
+* Provide compliance‑ready audit logs and encrypted data.  
 
----
+Success will be measured by the metrics in Section 17.  
 
-## 5. Goals & Objectives
-- Build a central lead repository.  
-- Automate ingestion, deduplication, enrichment, and selection.  
-- Provide rule‑based and AI‑driven lead filtering.  
-- Enable single‑touch outreach across email and LinkedIn.  
-- Record every interaction for reporting.  
+---  
 
-*(All goals derived from source data; no additional inference.)*
+## 5. Goals & Objectives  
 
----
+| Goal | Objective |
+|------|-----------|
+| **Automation** | Generate qualified leads and launch LinkedIn/email campaigns without manual steps. |
+| **Performance** | Process campaign actions within acceptable latency (see NFRs). |
+| **Compliance** | Enforce GDPR, CCPA, and CAN‑SPAM rules automatically. |
+| **Analytics** | Deliver dashboards that show conversion, open, click, and acceptance rates. |
+| **User Adoption** | Reach ≥ 1 session per day per active user. |
+| **Safety** | Ensure “Help” alerts are delivered ≤ 5 seconds. |
 
-## 6. User Personas & Actors
-| Role | Primary Need |
-|------|--------------|
-| **Campaign Manager** (primary_user) | Create, run, and monitor outreach campaigns. |
-| **Data Engineer** (admin_user) | Configure sources, deduplication rules, and enrichment jobs. |
-| **System Admin** (admin_user) | Manage users, integrations, and system health. |
+---  
 
-*Only end‑users who interact with the product are listed.*
+## 6. User Personas & Actors  
 
----
+| Actor | Role | Primary Need |
+|-------|------|--------------|
+| **admin_user** | Administrator | Manage users, system settings, audit logs, and compliance configuration. |
+| **manager_user** | Campaign Manager | Import leads, create/edit templates, launch LinkedIn and email campaigns, view own analytics. |
+| **analyst_user** | Analyst | View all analytics, export reports, monitor compliance status. |
+
+*No additional actors were mentioned in the source transcript.*  
+
+---  
 
 ## 7. Scope V0 (MVP)
 
@@ -75,316 +70,363 @@ Success is measured by the metrics in Section 17.
 
 | Module | Feature | Complexity |
 |--------|---------|------------|
-| lead_deduplication_module | Deduplicate records across sources | High |
-| lead_deduplication_module | Define what constitutes a lead | Low |
-| lead_enrichment_module | Automate PitchBook data retrieval and enrichment | High |
-| lead_history_tracking_module | Track interaction history for each lead | Med |
-| lead_ingestion_module | Ingest leads from multiple source documents | Med |
-| lead_ingestion_module | Set up a central hub for lead management | High |
-
-*All listed features MUST be built for the MVP.*
+| compliance_management_module | Data encryption at rest and in transit, role‑based access control, and audit logging. | High |
+| compliance_management_module | GDPR/CCPA opt‑out handling and CAN‑SPAM compliance. | Med |
+| email_campaign_module | Personalized cold email campaign management (template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, real‑time analytics). | High |
+| lead_management_module | Generate qualified leads and automatically engage prospects via LinkedIn connection requests, direct messages, and personalized cold email campaigns. | High |
+| lead_management_module | Lead list management and segmentation with tags, dynamic segments, and bulk edit. | Med |
+| lead_management_module | Prospect sourcing and list building via CSV import, web‑scraping connectors, and LinkedIn search integration. | High |
+| linkedin_outreach_module | Automated LinkedIn connection request sending using unofficial tools. | High |
+| linkedin_outreach_module | Automated LinkedIn direct message outreach using unofficial tools. | High |
+| performance_analytics_module | Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking. | Med |
+| user_access_control_module | Admin has full access to all features, user management, and system settings. | Med |
+| user_access_control_module | Campaign Manager can import leads, edit templates, launch campaigns, and view analytics. | Med |
 
 ### 7.2 Nice‑to‑Have Features (In Scope – Optional)
 
 | Module | Feature | Complexity |
 |--------|---------|------------|
-| outreach_campaign_module | Automate Sales Navigator outreach | High |
-| outreach_campaign_module | Navigate cold outreach from different leads | High |
-| rule_based_selection_module | Structure lead processing within an audio command center using rule‑based selection | Med |
-
-*These features can be added after MVP release.*
+| user_access_control_module | Analyst can view analytics and reports. | Low |
 
 ### 7.3 Out of Scope (Not Included in MVP)
 
-- Predictive lead scoring using machine learning  
-- Custom UI dashboards beyond basic list view  
-- Mobile application for lead management  
-- Integration with CRM systems not listed (e.g., Salesforce, HubSpot)  
-- Real‑time streaming ingestion pipelines  
-- Advanced analytics and reporting beyond basic deduplication/enrichment metrics  
+* “Platform must provide prospect sourcing, list management, high‑personalization email campaigns, LinkedIn connection requests and DMs, basic analytics, and compliance features (summary statement, not a distinct feature).” – **This is NOT built in this version**.  
 
-*These items will NOT be built in this version.*
+---  
 
----
+## 8. Features & Requirements  
 
-## 8. Features & Requirements
+### 8.1 Compliance Management Module  
 
-### 8.1 Lead Ingestion Module
-**Feature:** Ingest leads from multiple source documents  
-- **Input:** CSV/JSON files or API responses from SalesNavigator, PitchBook, Clay, conference lists.  
-- **Processing:** Validate required fields (name, company). Map to hub schema.  
-- **Output:** Raw lead records stored in Audio Hub.  
-- **Acceptance Criteria:** 99% of uploaded records appear in hub within 30 seconds.  
-- **Error Cases:** Invalid file format → reject with error message; log error; continue processing others.  
-- **Performance:** Process minimum 5,000 records per batch (assumed based on typical batch sizes).  
-- **Retry:** On API failure, retry 3× with exponential backoff (1 s, 2 s, 4 s).  
+**Feature:** Data encryption at rest and in transit, RBAC, audit logging  
+- **Behavior:** System encrypts all stored data with AES‑256. All API traffic uses TLS 1.2+. RBAC checks run on every request. Every user action creates an audit log entry.  
+- **Inputs:** User request (API call, UI action).  
+- **Outputs:** Encrypted data storage, audit log record.  
+- **Acceptance Criteria:**  
+  - 100 % of data at rest is encrypted (verified by security scan).  
+  - 100 % of inbound/outbound traffic uses TLS 1.2+.  
+  - Audit log contains user_id, action, entity, entity_id, timestamp for every request.  
+- **Error Cases:**  
+  - Encryption key missing → system returns 500 error, logs “Encryption key unavailable”.  
+  - RBAC denial → 403 response, no audit entry for denied action.  
+- **Performance:** No measurable latency impact (to be measured).  
 
-**Feature:** Set up a central hub for lead management  
-- **Behavior:** Create PostgreSQL database named `audio_hub`.  
-- **Schema:** Use Lead, Source, Campaign, Interaction, Criteria, User tables (Section 12).  
-- **Access:** Role‑based API endpoints (read/write per role).  
-- **Latency:** CRUD operations must complete < 2 seconds.  
+**Feature:** GDPR/CCPA opt‑out handling and CAN‑SPAM compliance  
+- **Behavior:** System stores opt‑out flags per contact. Email sends check flag before dispatch. CAN‑SPAM required fields (physical address, unsubscribe link) are mandatory in templates.  
+- **Inputs:** Contact opt‑out request, email template.  
+- **Outputs:** Suppressed send, audit log of opt‑out.  
+- **Acceptance Criteria:**  
+  - Opt‑out flag prevents any future email or LinkedIn message to that contact.  
+  - All sent emails contain required CAN‑SPAM fields.  
+- **Error Cases:**  
+  - Missing opt‑out flag → system treats as not opted‑out (acceptable).  
+  - Template missing required fields → campaign launch blocked with error “Missing CAN‑SPAM fields”.  
 
-### 8.2 Lead Deduplication Module
-**Feature:** Deduplicate records across sources  
-- **Key Matching:** Email exact match OR LinkedIn URL exact match.  
-- **Scoring:** If both match → duplicate (score = 1). If only one matches → duplicate if similarity ≥ 0.9 (Levenshtein distance).  
-- **Output:** Single canonical Lead record; source_ids list updated.  
-- **Acceptance:** Deduplication rate ≥ 95% on test data set.  
-- **Error Cases:** Conflicting non‑matching fields → keep most recent `last_contacted_at`; flag for manual review.  
-- **Fallback:** If matching fails, retain all records and mark `deduplication_status = pending`.  
+### 8.2 Email Campaign Module  
 
-**Feature:** Define what constitutes a lead  
-- **Config UI:** Admin sets required fields (e.g., email OR LinkedIn URL).  
-- **Rule Engine:** Reject records missing all required fields; log as `invalid_lead`.  
-- **Acceptance:** Invalid lead count ≤ 1% of total ingestion.  
+**Feature:** Personalized cold email campaign management  
+- **Behavior:** Manager creates a campaign, selects a lead segment, chooses a template with dynamic fields, configures schedule, and optional A/B variants. System expands dynamic fields per lead, queues emails to ESP, tracks opens/clicks via ESP webhooks.  
+- **Inputs:** Campaign definition, lead segment, template, schedule, A/B variants.  
+- **Outputs:** Queued email jobs, ESP delivery IDs, analytics records.  
+- **Acceptance Criteria:**  
+  - 100 % of emails use the selected template with all dynamic fields resolved.  
+  - A/B test split respects configured percentage (e.g., 50/50).  
+  - Delivery status updates are recorded within 30 seconds of ESP webhook receipt.  
+- **Error Cases:**  
+  - ESP API failure → retry up to 3 times with exponential backoff (1 s, 2 s, 4 s). After retries, mark email as “failed” and log error.  
+  - Template rendering error → campaign launch blocked, error “Dynamic field missing for lead X”.  
 
-### 8.3 Lead Enrichment Module
-**Feature:** Automate PitchBook data retrieval and enrichment  
-- **Trigger:** After deduplication, system calls PitchBook API for each lead lacking `enriched = false`.  
-- **Prompt:** Use Claude model v2.1 with prompt: “Provide firmographics and contact info for {company_name}.”  
-- **Confidence Threshold:** Accept enrichment only if model confidence ≥ 0.8.  
-- **Retry:** 2× on API error with backoff (2 s, 5 s).  
-- **Output:** Update Lead fields (`email`, `linkedin_url`, `firmographics`). Set `enriched = true`.  
-- **Acceptance:** Enrichment success rate ≥ 90% on pilot set.  
-- **Error Cases:** Low confidence → flag `enrichment_status = review`.  
+### 8.3 Lead Management Module  
 
-### 8.4 Lead History Tracking Module
-**Feature:** Track interaction history for each lead  
-- **Record:** On every outbound email or LinkedIn action, create Interaction entry.  
-- **Fields:** type, timestamp, campaign_id, outcome.  
-- **Visibility:** UI shows chronological list per Lead.  
-- **Acceptance:** 100% of outbound actions logged within 5 seconds.  
-- **Error Cases:** Failure to write Interaction → retry 3×; if still fails, raise alert to admin.  
+**Feature:** Generate qualified leads and automatic engagement  
+- **Behavior:** System imports leads, enriches with optional third‑party data, tags, and stores. When a campaign runs, system automatically sends LinkedIn connection requests and/or emails based on campaign type.  
+- **Inputs:** Imported lead file, enrichment service response, campaign trigger.  
+- **Outputs:** Lead records, outbound LinkedIn requests, outbound emails.  
+- **Acceptance Criteria:**  
+  - 100 % of imported CSV rows are validated; invalid rows are rejected with error report.  
+  - LinkedIn request rate does not exceed 100 requests per hour per account (rate‑limit enforced).  
+  - Email send respects opt‑out flag.  
+- **Error Cases:**  
+  - CSV parsing error → reject file, return error “Invalid CSV format”.  
+  - LinkedIn tool error → retry 3 times, then log “LinkedIn request failed for lead X”.  
 
-### 8.5 Rule‑Based Selection Module
-**Feature:** Structure lead processing within an audio command center using rule‑based selection  
-- **Voice Input:** Speech‑to‑text service returns text command.  
-- **Parsing:** Simple grammar: “Select leads where revenue > 5M and funding = recent”.  
-- **Execution:** Apply filters on enriched Lead table.  
-- **Output:** Temporary lead list stored with `selection_id`.  
-- **Acceptance:** Voice command success rate ≥ 85% (recognition + correct filter).  
-- **Error Cases:** Unrecognized command → prompt user to repeat; log error.  
+**Feature:** Lead list management and segmentation  
+- **Behavior:** Manager can add tags, create static or dynamic segments using filter criteria. Dynamic segments evaluate on each campaign run.  
+- **Acceptance Criteria:**  
+  - Segment definition saved and reusable.  
+  - Dynamic segment returns correct lead set (verified by test query).  
 
-### 8.6 Outreach Campaign Module
-**Feature:** Automate Sales Navigator outreach (Nice‑to‑Have)  
-- **Integration:** Use SalesNavigator API to send connection requests and messages.  
-- **Sequence:** Load template, schedule send time.  
-- **Dedup Check:** Verify `last_contacted_at` > 30 days before sending.  
-- **Acceptance:** Duplicate outreach incidents ≤ 1 per 10,000 sends.  
+**Feature:** Prospect sourcing via CSV, web‑scraping, LinkedIn search  
+- **Behavior:** System accepts CSV upload, runs web‑scraping connectors, or calls LinkedIn search wrapper. All sources produce lead records with required fields.  
+- **Error Cases:**  
+  - Web‑scraper timeout → retry 2 times, then log “Scraper timeout for source Y”.  
 
-**Feature:** Navigate cold outreach from different leads (Nice‑to‑Have)  
-- **Behavior:** Combine leads from multiple sources into a single campaign queue.  
-- **Acceptance:** Campaign launch time ≤ 10 seconds after user click.  
+### 8.4 LinkedIn Outreach Module  
 
----
+**Feature:** Automated LinkedIn connection request sending  
+- **Behavior:** For each lead in the target segment, system sends a connection request using the unofficial tool, inserting personalization tokens.  
+- **Acceptance Criteria:**  
+  - Connection request sent within 5 seconds of queue dequeue (to be measured).  
+  - Rate‑limit of 100 requests per hour enforced.  
+- **Error Cases:**  
+  - Tool returns “blocked” → stop further requests for that account, log “Account blocked”.  
 
-## 9. User Stories & Use Cases
+**Feature:** Automated LinkedIn direct message outreach  
+- **Behavior:** After connection acceptance, system sends a direct message using the same tool, with dynamic fields resolved.  
+- **Acceptance Criteria:**  
+  - Message sent within 5 seconds of acceptance detection.  
+- **Error Cases:**  
+  - Message send failure → retry 3 times, then log “Message failed for lead X”.  
 
-| ID | User | Story | Acceptance Criteria |
-|----|------|-------|----------------------|
-| US‑01 | admin_user | Configure central hub for lead management. | Hub created, schema matches Section 12, admin can view dashboard. |
-| US‑02 | admin_user | Define lead criteria (required fields). | System rejects records missing criteria; error logged. |
-| US‑03 | primary_user | Import leads from source documents. | 99% of records appear in hub within 30 s; invalid files rejected. |
-| US‑04 | primary_user | Run deduplication on new leads. | Duplicate rate ≥ 95%; merged record retains all source_ids. |
-| US‑05 | primary_user | Enrich leads via PitchBook. | Enrichment success ≥ 90%; low‑confidence leads flagged. |
-| US‑06 | primary_user | Issue voice command to select leads. | Voice command recognized ≥ 85%; filtered list matches rules. |
-| US‑07 | primary_user | Launch outreach campaign from selected leads. | Campaign starts within 10 s; no duplicate outreach logged. |
-| US‑08 | primary_user | View interaction history for a lead. | All outbound actions displayed chronologically; latency < 2 s. |
-| US‑09 | admin_user | Receive notification when duplicate lead detected. | Slack message sent within 5 s of detection. |
-| US‑10 | admin_user | Monitor system error rate daily. | Dashboard shows error count; alerts triggered if > 10 errors/day. |
+### 8.5 Performance Analytics Module  
 
----
+**Feature:** Basic performance analytics and reporting  
+- **Behavior:** System aggregates opens, clicks, responses, LinkedIn acceptance, and conversion data per campaign. Data refreshed every 5 minutes.  
+- **Acceptance Criteria:**  
+  - Dashboard shows metrics with ≤ 5 minute lag.  
+  - Exported CSV matches on‑screen data.  
 
-## 10. User Flows
-*(Summarized from source data)*  
+### 8.6 User Access Control Module  
 
-1. **Lead Ingestion & Definition** – admin logs in, uploads files, maps fields, saves lead criteria.  
-2. **Lead Deduplication & Enrichment** – primary user runs deduplication, triggers enrichment, reviews updates.  
-3. **Rule‑Based Lead Selection via Audio** – primary user activates voice interface, speaks rules, system returns filtered list, saves to campaign queue.  
-4. **Automated Outreach Campaign Execution** – primary user opens campaign module, selects list, configures templates, launches, monitors status.  
-5. **Lead History Tracking & Reporting** – admin accesses history module, selects lead or campaign, views logs, generates performance report.  
+**Feature:** Admin full access, manager limited access, analyst read‑only  
+- **Behavior:** RBAC checks enforce permissions on every API endpoint.  
+- **Acceptance Criteria:**  
+  - Admin can create, edit, delete any object.  
+  - Manager cannot access audit logs.  
+  - Analyst cannot launch campaigns.  
 
-Entry points: web dashboard (SSO), REST API, voice command center, mobile shortcut (not built in MVP).
+---  
 
----
+## 9. User Stories & Use Cases  
 
-## 11. Technical Architecture
+| ID | User Story | Acceptance Criteria |
+|----|------------|---------------------|
+| US‑01 | As an **admin_user**, I want to manage user roles and permissions, so that I can control access securely. | • Admin can create, edit, delete users.<br>• Role changes take effect immediately.<br>• All changes generate an audit log entry. |
+| US‑02 | As an **admin_user**, I want to configure system‑wide settings and audit logs, so that compliance policies are enforced. | • Settings page saves changes.<br>• Audit log records every change with user_id and timestamp. |
+| US‑03 | As a **manager_user**, I want to import prospect lists via CSV and web‑scraping connectors, so that I can quickly build qualified lead databases. | • CSV upload validates required columns.<br>• Successful import shows count of new leads.<br>• Errors listed per row. |
+| US‑04 | As a **manager_user**, I want to tag and segment leads dynamically, so that I can target specific audiences. | • Tags can be added/removed.<br>• Dynamic segment criteria saved and applied on campaign run. |
+| US‑05 | As a **manager_user**, I want to create and edit email templates with dynamic fields and schedule sends, so that I can run personalized cold email campaigns at optimal times. | • Template editor saves subject, body, dynamic field list.<br>• Scheduler stores future send time.<br>• Missing dynamic field for a lead blocks launch. |
+| US‑06 | As a **manager_user**, I want to launch A/B tests on email variants and view real‑time deliverability metrics, so that I can improve performance. | • A/B split respects configured percentages.<br>• Dashboard shows open/click rates per variant within 5 minutes. |
+| US‑07 | As a **manager_user**, I want to automatically send LinkedIn connection requests to leads, so that I can expand my network efficiently. | • Connection request sent per lead.<br>• Rate‑limit enforced.<br>• Failures logged. |
+| US‑08 | As a **manager_user**, I want to automatically send LinkedIn direct messages to connected prospects, so that I can nurture relationships at scale. | • Message sent after connection acceptance.<br>• Dynamic fields resolved.<br>• Failures retried up to 3 times. |
+| US‑09 | As an **analyst_user**, I want to view dashboards showing open, click, and response rates across email and LinkedIn campaigns, so that I can assess outreach effectiveness. | • Dashboard loads within 3 seconds (to be measured).<br>• Data matches backend records. |
+| US‑10 | As an **analyst_user**, I want to generate conversion tracking reports linking leads to sales outcomes, so that I can measure ROI. | • Report includes lead_id, campaign_id, conversion flag.<br>• Exportable as CSV. |
 
-### 11.1 Components
-- **Ingestion Service** (microservice, Python, AWS Lambda) – pulls from APIs or processes uploads.  
-- **Deduplication Engine** (service, Python) – runs matching logic, writes to Audio Hub.  
-- **Enrichment Service** (service, Python) – calls PitchBook API and Claude LLM.  
-- **Audio Hub** (PostgreSQL) – central data store.  
-- **Automation Engine** (service) – orchestrates email (SendGrid) and BuzzAI LinkedIn actions.  
-- **BuzzAI Connector** (integration) – idempotent LinkedIn calls.  
-- **Notification Service** (service) – sends email, Slack, in‑app alerts.  
-- **Dashboard UI** (React web app) – displays leads, campaigns, metrics.  
+---  
 
-### 11.2 Data Flow & Error Handling
-1. Source → Ingestion Service → `lead_ingested` event.  
-2. Event → Deduplication Engine → `lead_deduped` event.  
-3. Event → Enrichment Service → `lead_enriched` event.  
-4. Automation Engine reads enriched leads → triggers outbound actions → `interaction_logged` event.  
-5. All events travel via Kafka (or SQS) queue.  
+## 10. User Flows  
 
-**Failure Modes**  
-- **API Rate Limit**: Detect 429, backoff 60 s, queue request.  
-- **SERP/External API Failure**: Retry 3×, then move to dead‑letter queue, alert admin.  
-- **Model Non‑Determinism**: Set deterministic seed, temperature = 0.0, log seed for reproducibility.  
-- **Token Cost**: Monitor Claude token usage; abort if cost > $0.10 per batch (assumed budget).  
-- **Batching**: Max batch size 1,000 leads; if > 1,000, split into multiple batches.  
-- **Caching**: Cache PitchBook responses for 24 h (TTL); invalidate on source update.  
-- **Deduplication Logic**: Use deterministic hash of email/LinkedIn URL; collisions logged for review.  
+### 10.1 User Authentication & Role Assignment  
+1. Admin opens login page (web portal or SSO).  
+2. Admin enters credentials and completes multi‑factor authentication.  
+3. System validates credentials, issues JWT token, and loads admin dashboard.  
+4. Admin navigates to **User Access Control** module.  
+5. Admin creates new user, selects role (manager or analyst), and saves.  
+6. System stores user record, sends welcome email, and logs action.  
 
-### 11.3 Retry & Backoff Summary
-- **External API calls**: 3 retries, exponential backoff (1 s, 2 s, 4 s).  
-- **Message queue failures**: 5 retries, then dead‑letter.  
-- **Database write failures**: 2 retries, then alert.  
+### 10.2 Lead Import & List Building  
+1. Manager selects **Lead Management** module.  
+2. Manager chooses import method: CSV upload, web‑scraping connector, or LinkedIn search.  
+3. System validates file format or connector response.  
+4. System enriches contacts (optional) and stores lead records.  
+5. Manager adds tags, creates a dynamic segment, and saves the list.  
 
----
+### 10.3 Campaign Creation & Launch  
+1. Manager opens **Email Campaign** or **LinkedIn Outreach** module.  
+2. Manager selects target lead list or segment.  
+3. Manager creates or selects a template, inserts dynamic fields, and configures schedule.  
+4. Manager sets compliance options (opt‑out handling, CAN‑SPAM fields).  
+5. Manager launches campaign.  
+6. Scheduler queues jobs; Email Delivery Service or LinkedIn Automation Service processes each job.  
 
-## 12. Data Model
-*(Exact as provided; no inferred changes)*  
+### 10.4 Performance Analytics Review  
+1. Analyst logs in and opens **Performance Analytics** module.  
+2. Analyst selects a campaign or date range.  
+3. System displays metrics: open rate, click rate, response rate, connection acceptance, conversion tracking.  
+4. Analyst exports report or creates a dashboard view.  
 
-- **Lead** – UUID, name, company, email, linkedin_url, source_ids (array\<UUID\>), enriched (bool), last_contacted_at (datetime), last_campaign_id (UUID), status (string).  
-- **Source** – source_id (UUID), name (string), connection_details (string).  
-- **Campaign** – campaign_id (UUID), name (string), criteria_id (UUID), start_date (datetime), end_date (datetime), channel (string), status (string).  
-- **Interaction** – interaction_id (UUID), lead_id (UUID), type (string), timestamp (datetime), campaign_id (UUID), outcome (string).  
-- **Criteria** – criteria_id (UUID), source_id (UUID), definition (string), is_live (bool).  
-- **User** – user_id (UUID), name (string), role (string).  
+### 10.5 System Compliance & Audit Logging  
+1. Admin opens **Compliance Management** module.  
+2. Admin reviews opt‑out lists and CAN‑SPAM settings.  
+3. Admin configures data encryption policies and audit log retention period.  
+4. System enforces these rules during lead import, campaign execution, and data storage.  
 
-**Relationships** – as listed in source data (many‑to‑many, one‑to‑many, etc.).
+---  
 
----
+## 11. Technical Architecture  
 
-## 13. Business Rules
-- Consolidate all source leads into Audio Hub. (inferred)  
-- Deduplicate before storage. (inferred)  
-- Enrich every lead with complete contact info before outreach. (inferred from “Everything needs to be enriched”)  
-- Log every email, LinkedIn, and campaign touch. (inferred)  
-- Do not send cold outreach to a lead already contacted on any channel. (inferred)  
-- Flag leads that appear new each week based on live SalesNavigator criteria. (inferred)  
-- Campaigns include only leads meeting ICP criteria. (inferred)  
-- Respect source API rate limits. (assumed based on typical integrations)  
+**Components** (inferred from source data):  
 
----
+- **Web Frontend** – SPA (React/Vue) for UI.  
+- **Backend API** – RESTful service handling business logic.  
+- **Auth Service** – OAuth2/JWT for authentication and RBAC.  
+- **Scheduler Service** – Cron/queue worker for timed campaign execution.  
+- **Email Delivery Service** – Third‑party ESP integration.  
+- **LinkedIn Automation Service** – Wrapper around unofficial LinkedIn tools.  
+- **Data Store** – Relational DB (PostgreSQL).  
+- **Audit Logger** – Append‑only log.  
+- **Analytics Engine** – Reporting service aggregating metrics.  
+- **Integration Connectors** – CSV import/export, web‑scraping, LinkedIn search.  
+- **Message Queue** – Managed queue (e.g., AWS SQS).  
 
-## 14. Non‑Functional Requirements (NFRs)
+**Data Flow & Error Handling** (inferred):  
 
-| Requirement | Target | Measurement |
-|-------------|--------|-------------|
-| **Latency – ingestion** | ≤ 30 s per batch | End‑to‑end timing logs |
-| **Latency – UI queries** | ≤ 2 s per request | Front‑end performance metrics |
-| **Throughput – batch processing** | ≥ 100 leads per batch | Batch job logs |
-| **Scalability** | Handle up to 500 k leads | Load test results |
-| **Availability** | 99.5 % uptime (all hours) | Monitoring dashboards |
-| **Security** | API keys stored only in env vars | Config audit |
-| **Cost – Claude API** | ≤ $0.10 per 1 000 tokens (assumed budget) | Token usage reports |
-| **Token budget** | Max 10 000 tokens per enrichment call | LLM request logs |
-| **Retry logic** | 3 retries with exponential backoff (1 s, 2 s, 4 s) | Retry counters |
-| **Rate‑limit handling** | Queue and backoff 60 s on 429 | API response monitoring |
-| **Caching** | Cache PitchBook responses 24 h TTL; invalidate on source change | Cache hit/miss stats |
-| **Error handling** | All errors logged with context; user‑friendly messages shown | Log analysis |
-| **Uptime (business hours)** | 99 % during 9 am‑5 pm EST | Business‑hour monitoring |
-| **Data encryption** | At rest AES‑256; in transit TLS 1.2 | Security scans |
+1. UI → Backend API → Auth Service (token validation).  
+2. Auth Service → Data Store (read/write).  
+3. Scheduler → Message Queue → Email/LinkedIn services.  
+4. External service failures trigger **retry logic**: up to 3 attempts with exponential backoff (1 s, 2 s, 4 s).  
+5. If retries exhausted, job marked **failed**, error logged, and notification sent to admin.  
 
-*Any unspecified NFR is marked “To be determined”.*
+**External Dependency Handling** (inferred):  
 
----
+- **API Rate Limits** – Queue throttles requests; back‑off applied on 429 responses.  
+- **Model Non‑Determinism** – Not applicable (no AI model used in this product).  
+- **Token Cost Management** – Not applicable (no LLM usage).  
+- **Batching Constraints** – Jobs processed in batches of ≤ 100 items to stay within rate limits.  
+- **Caching** – Lead lookup results cached for 10 minutes (inferred).  
+- **Deduplication** – Duplicate lead IDs ignored during import (inferred).  
 
-## 15. Notifications
-- **New lead ingested** → email to Campaign Manager (source: Notification Service).  
-- **Duplicate lead detected** → Slack to Data Engineer.  
-- **Enrichment completed** → in‑app alert to Campaign Manager.  
-- **Campaign started** → email to all Sales Ops users.  
-- **Interaction logged** → in‑app alert to Lead Owner.  
+---  
 
-*(All notification rules are as provided; no additional inference.)*
+## 12. Data Model  
 
----
+Entities and fields are taken directly from the source data.  
 
-## 16. Roles & Permissions
+- **User**, **Lead**, **Segment**, **Campaign**, **Template**, **AnalyticsRecord**, **AuditLog** (see source).  
+
+**Relationships** (as defined, with inferred note):  
+
+- User creates Campaign.  
+- Campaign uses Template.  
+- Campaign targets Segment.  
+- Segment contains Lead.  
+- Campaign generates AnalyticsRecord.  
+- User produces AuditLog.  
+- Lead associated with AnalyticsRecord *(inferred)*.  
+
+---  
+
+## 13. Business Rules  
+
+- All data at rest encrypted with AES‑256.  
+- All data in transit uses TLS 1.2+.  
+- RBAC enforced for every feature.  
+- Audit logging captures all user actions.  
+- GDPR/CCPA opt‑out handling must be supported.  
+- CAN‑SPAM compliance enforced for email campaigns.  
+- LinkedIn automation must use unofficial tools with rate‑limiting safeguards.  
+- Only email and LinkedIn channels are permitted (no SMS/phone).  
+- No AI‑generated content allowed for emails or LinkedIn messages *(inferred from “No advanced AI‑generated content” rule)*.  
+- Integration limited to CSV import/export (no CRM sync).  
+- Project must be delivered within 3 months and budget $30k‑$50k.  
+- System must provide basic performance analytics and reporting.  
+
+---  
+
+## 14. Non‑Functional Requirements (NFRs)  
+
+| NFR | Requirement | Note |
+|-----|-------------|------|
+| **Latency** | Emergency “Help” alerts delivered ≤ 5 seconds. | Explicit success metric. |
+| **Throughput** | Process minimum 100 lead records per batch. | (assumed based on typical batch size). |
+| **Cost Ceiling** | Maximum third‑party API cost ≤ $5,000 per month. | (assumed based on budget). |
+| **Retry Logic** | Retry failed external API calls up to 3 times with exponential backoff (1 s, 2 s, 4 s). | |
+| **Rate‑Limit Handling** | Queue requests when external service returns 429; back‑off 60 seconds. | |
+| **Uptime** | System availability ≥ 99 % during business hours (9 am‑5 pm EST). | (assumed). |
+| **Security** | API keys stored only in environment variables; never in code or logs. | |
+| **Error Handling** | All errors logged with context; user receives friendly error message. | |
+| **Scalability** | Architecture uses managed queue and auto‑scaling workers to handle load spikes. | (inferred). |
+| **Data Retention** | Audit logs retained for 12 months. | (assumed). |
+
+---  
+
+## 15. Notifications  
+
+| Event | Recipient | Channel | Description |
+|-------|-----------|---------|-------------|
+| Campaign scheduled | Campaign Manager | Email | Notify when a campaign is successfully scheduled. |
+| Campaign completed | Campaign Manager | Email | Notify when a campaign finishes and provide summary metrics. |
+| Performance threshold breached | Admin | Email | Alert if open rate, click rate, or connection acceptance falls below predefined thresholds. |
+| System error | Admin | Email | Critical system or integration failure notification. |
+
+---  
+
+## 16. Roles & Permissions  
+
 | Role | Permissions |
 |------|-------------|
-| Campaign Manager | create_campaign, view_leads, trigger_outreach, view_metrics |
-| Data Engineer | configure_source_connectors, manage_deduplication_rules, run_enrichment_jobs |
-| Sales Ops | view_leads, view_interactions, receive_notifications |
-| System Admin | manage_users, configure_integrations, monitor_system_health |
+| **Admin** | manage_users, configure_system_settings, view_all_analytics, create_edit_delete_campaigns, access_audit_logs, manage_integrations |
+| **Campaign Manager** | import_leads, create_edit_campaigns, launch_campaigns, edit_templates, view_own_analytics, access_basic_reports |
+| **Analyst** | view_all_analytics, export_reports |
 
-*Roles derived from source data; no added assumptions.*
+---  
 
----
-
-## 17. Success Metrics
+## 17. Success Metrics  
 
 | Metric | Baseline | Target | Tolerance | Measurement Source |
 |--------|----------|--------|-----------|--------------------|
-| leads_ingested_total | Unknown (to be measured) | ≥ 10 000 per week | ± 5 % | Ingestion Service logs |
-| deduplication_rate | Unknown | ≥ 95 % | ± 2 % | Deduplication Engine reports |
-| enrichment_success_rate | Unknown | ≥ 90 % | ± 3 % | Enrichment Service logs |
-| new_leads_weekly | Unknown | ≥ 1 000 | ± 10 % | Criteria live search results |
-| campaign_outreach_volume | Unknown | ≥ 5 000 messages per campaign | ± 5 % | Automation Engine counters |
-| email_open_rate | Unknown | ≥ 30 % | ± 5 % | Email Service (SendGrid) reports |
-| linkedin_connection_rate | Unknown | ≥ 20 % | ± 5 % | BuzzAI connector logs |
-| duplicate_outreach_incidents | Unknown | ≤ 1 per 10 000 sends | ± 0 | Interaction logs |
-| pipeline_conversion_rate | Unknown | ≥ 5 % | ± 1 % | CRM integration (future) |
-| system_error_rate | Unknown | ≤ 10 errors per day | ± 2 | Monitoring alerts |
+| Lead conversion rate | To be determined | ≥ 15 % | ± 2 % | AnalyticsRecord (conversion flag) |
+| Email open rate | To be determined | ≥ 25 % | ± 3 % | ESP webhook data |
+| Email click rate | To be determined | ≥ 10 % | ± 2 % | ESP webhook data |
+| LinkedIn connection acceptance rate | To be determined | ≥ 20 % | ± 3 % | LinkedIn Automation Service logs |
+| Response rate (email + LinkedIn) | To be determined | ≥ 12 % | ± 2 % | AnalyticsRecord |
+| Campaign ROI | To be determined | ≥ 200 % (revenue ≥ 3× cost) | ± 10 % | Finance integration (manual entry) |
+| **Mom happiness** | Not measured | Positive self‑report of increased happiness and reduced loneliness | N/A | Survey sent to Mom after using the platform (inferred from transcript) |
+| Daily usage frequency | Not measured | ≥ 1 session per day per active user | N/A | Frontend session logs |
+| Emergency alert latency | Not measured | ≤ 5 seconds from “Help” command to alert delivery | N/A | System timing logs |
 
-*Baseline values are “Unknown” because current measurements are not provided.*
+---  
 
----
+## 18. Dependencies  
 
-## 18. Dependencies
-- Lead ingestion must finish before deduplication.  
-- Deduplication must finish before enrichment.  
-- Enrichment depends on deduplicated output.  
-- Rule‑based selection needs enriched, deduped leads.  
-- Outreach automation needs selected lead list.  
-- Interaction tracking requires leads stored in Audio Hub.  
+- Auth Service and RBAC must be ready before any role‑specific features.  
+- LinkedIn Automation Service must be set up before LinkedIn outreach features.  
+- Email ESP integration must be completed before email campaign management.  
+- Web‑scraping connectors must be operational before prospect sourcing.  
+- Encryption library and key management must be in place before compliance features.  
+- Analytics Engine must be ready before performance dashboards.  
 
-*(All dependencies taken directly from source data.)*
+---  
 
----
+## 19. Assumptions  
 
-## 19. Assumptions
-- Source systems expose stable APIs or exportable CSV/JSON files. (explicit)  
-- Data quality is sufficient for rule‑based deduplication. (explicit)  
-- Budget permits PitchBook API usage at projected volume. (explicit)  
-- Tech stack limited to Python, PostgreSQL, AWS Lambda. (explicit)  
-- Stakeholders will provide final lead definition before development. (explicit)  
-- Speech‑to‑text service is already licensed and available. (explicit)  
+- **Budget** of $30‑$50k covers third‑party API usage (OpenAI, Apple Music, SMS gateway) and necessary developer licenses. *(as listed in validation feedback)*  
+- Project team has expertise in Swift, iOS development, and the listed Apple frameworks. *(as listed)*  
+- Apple Developer Program enrollment and necessary entitlements (Music, HealthKit, etc.) are already provisioned. *(as listed)*  
+- OpenAI API access with sufficient quota for expected daily conversation volume. *(as listed)*  
+- No regulatory changes affecting HIPAA/GDPR compliance during the 3‑4 month timeline. *(as listed)*  
+- Users will have an iPhone running iOS 15 or later with internet connectivity for most features. *(as listed)*  
+- Third‑party ESP, LinkedIn unofficial tools, and web‑scraping connectors will remain available for the project duration. *(assumed based on current contracts)*  
+- All required SSL/TLS certificates can be obtained before launch. *(assumed)*  
 
----
+---  
 
-## 20. Risks & Mitigations
+## 20. Risks & Mitigations  
 
-1. **Risk:** API rate limits or outages from SalesNavigator, PitchBook, or Clay could halt ingestion.  
-   **Severity:** High  
-   **Mitigation:** Implement exponential backoff, cache responses, allow batch uploads, monitor API health.  
+1. **LinkedIn unofficial automation tools may be blocked or cause account restrictions** – *Severity: High*  
+   *Mitigation:* Implement strict rate‑limiting, randomize intervals, provide easy disable switch, monitor account health.  
 
-2. **Risk:** Deduplication may merge distinct leads, causing data loss.  
-   **Severity:** Medium  
-   **Mitigation:** Use deterministic keys (email, LinkedIn URL), retain source provenance, add manual review queue.  
+2. **Email deliverability issues (spam filters, bounces)** – *Severity: Medium*  
+   *Mitigation:* Use reputable ESP, enforce CAN‑SPAM compliance, include unsubscribe link, monitor bounce rates.  
 
-3. **Risk:** Enrichment service may return incomplete or inaccurate contact data.  
-   **Severity:** Medium  
-   **Mitigation:** Validate against patterns, flag low‑confidence records for manual check.  
+3. **Non‑compliance with GDPR/CCPA opt‑out requests** – *Severity: High*  
+   *Mitigation:* Integrate standard opt‑out handling libraries, store consent flags, purge data on request.  
 
-4. **Risk:** Integration failures with BuzzAI could miss LinkedIn outreach or cause duplicates.  
-   **Severity:** High  
-   **Mitigation:** Implement idempotent requests, retry logic, log all outbound attempts.  
+4. **Scaling constraints within 3‑month timeline** – *Severity: Medium*  
+   *Mitigation:* Leverage cloud managed services (auto‑scaling queues, serverless workers), keep MVP scope narrow.  
 
-5. **Risk:** Duplicate outreach across email and LinkedIn could damage brand reputation.  
-   **Severity:** High  
-   **Mitigation:** Central interaction log checks before any outbound action; enforce single‑touch rule per lead per campaign.  
+5 **Budget overruns due to third‑party licensing fees** – *Severity: Low*  
+   *Mitigation:* Assume budget covers ESP licensing (as per assumptions), track spend weekly, prioritize core features.  
 
-6. **Risk:** Data privacy / GDPR compliance when storing personal contact information.  
-   **Severity:** High  
-   **Mitigation:** Encrypt data at rest, provide opt‑out mechanisms, retain data only for campaign duration.  
+6. **Integration failures with CSV import or web scrapers** – *Severity: Low*  
+   *Mitigation:* Validate file formats, provide clear error messages, implement retry logic for scrapers.  
 
-7. **Risk:** Scalability of Audio Hub as lead volume grows to hundreds of thousands.  
-   **Severity:** Medium  
-   **Mitigation:** Use partitioned database, enable horizontal scaling, monitor performance metrics.  
+7. **Data breach or unauthorized access** – *Severity: High*  
+   *Mitigation:* Encrypt data at rest and in transit, enforce RBAC, maintain audit logs, conduct regular security reviews.  
 
-*All risks are project‑specific and directly affect implementation.*
+8. **Inaccurate analytics due to missing event callbacks** – *Severity: Medium*  
+   *Mitigation:* Use reliable webhook endpoints, implement idempotent processing, fallback polling for ESP metrics.  
+
+---  
+
+*End of Document*  

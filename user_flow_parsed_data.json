@@ -1,80 +1,80 @@
 {
   "parsed_data": {
-    "overview": "The Automation Hub centralizes lead management by ingesting leads from multiple sources, deduplicating and enriching them, applying rule‑based selections via an audio command center, and automating outreach campaigns through Sales Navigator and PitchBook integrations, while tracking lead history for continuous improvement.",
+    "overview": "The Automation Platform enables admins to configure system settings and users, managers to source leads, build segmented lists, create personalized email and LinkedIn outreach campaigns, and launch them automatically, while analysts monitor performance through dashboards. All actions respect compliance rules and role‑based access controls.",
     "primary_flows": [
       {
-        "flow_name": "Lead Ingestion & Definition",
+        "flow_name": "User Authentication & Role Assignment",
         "actor": "admin_user",
         "steps": [
-          "Log into the web dashboard",
-          "Navigate to the Lead Ingestion Module",
-          "Upload source documents or connect external data feeds",
-          "Map source fields to the hub's lead schema",
-          "Define lead criteria (e.g., industry, size) and save the configuration"
+          "Admin accesses the login page via web portal or SSO",
+          "Admin enters credentials and passes multi‑factor authentication",
+          "System validates credentials and loads admin dashboard",
+          "Admin assigns roles (manager, analyst) to new users in user_access_control_module"
         ],
-        "goal": "Populate the central hub with standardized lead records ready for processing"
+        "goal": "Securely grant appropriate system access to all users"
       },
       {
-        "flow_name": "Lead Deduplication & Enrichment",
-        "actor": "primary_user",
+        "flow_name": "Lead Import & List Building",
+        "actor": "manager_user",
         "steps": [
-          "Select newly ingested leads in the Lead Deduplication Module",
-          "Run the deduplication algorithm to merge duplicate records",
-          "Trigger the Lead Enrichment Module to pull PitchBook data",
-          "Review enriched fields and approve updates"
+          "Manager navigates to lead_management_module",
+          "Manager selects import method (CSV upload, web‑scraping connector, LinkedIn search)",
+          "System validates and enriches imported contacts",
+          "Manager applies tags, creates dynamic segments, and saves the lead list"
         ],
-        "goal": "Create a clean, enriched lead dataset with no duplicates"
+        "goal": "Create a qualified, segmented prospect list ready for outreach"
       },
       {
-        "flow_name": "Rule‑Based Lead Selection via Audio Command Center",
-        "actor": "primary_user",
+        "flow_name": "Campaign Creation & Launch",
+        "actor": "manager_user",
         "steps": [
-          "Activate the audio command interface",
-          "Issue a voice command to load the Rule‑Based Selection Module",
-          "Specify selection rules (e.g., revenue > $5M, recent funding)",
-          "Confirm the rule set and let the system generate a filtered lead list",
-          "Save the selected leads to a campaign queue"
+          "Manager opens email_campaign_module or linkedin_outreach_module",
+          "Manager selects a lead list, edits or creates message templates with dynamic fields",
+          "Manager configures scheduling, A/B test variants, and compliance settings (opt‑out handling)",
+          "Manager launches the campaign; system queues automated LinkedIn requests/DMs and email sends"
         ],
-        "goal": "Automatically generate a targeted lead list based on dynamic business rules"
+        "goal": "Initiate automated, personalized outreach to the selected prospects"
       },
       {
-        "flow_name": "Automated Outreach Campaign Execution",
-        "actor": "primary_user",
+        "flow_name": "Performance Analytics Review",
+        "actor": "analyst_user",
         "steps": [
-          "Open the Outreach Campaign Module",
-          "Choose a prepared lead list from the rule‑based selection",
-          "Configure Sales Navigator outreach templates and scheduling",
-          "Launch the campaign and monitor real‑time status"
+          "Analyst logs in and accesses performance_analytics_module",
+          "Analyst selects a campaign or date range",
+          "System displays metrics: open rates, click rates, response rates, connection acceptance, conversion tracking",
+          "Analyst exports reports or creates dashboards for stakeholders"
         ],
-        "goal": "Execute a cold‑outreach campaign at scale with minimal manual effort"
+        "goal": "Evaluate outreach effectiveness and inform future strategy"
       },
       {
-        "flow_name": "Lead History Tracking & Reporting",
+        "flow_name": "System Compliance & Audit Logging",
         "actor": "admin_user",
         "steps": [
-          "Access the Lead History Tracking Module",
-          "Select a lead or campaign to view interaction logs",
-          "Generate performance reports (e.g., response rates, conversion)",
-          "Adjust system rules or outreach parameters based on insights"
+          "Admin opens compliance_management_module",
+          "Admin reviews GDPR/CCPA opt‑out lists and CAN‑SPAM settings",
+          "Admin configures data encryption policies and audit log retention",
+          "System enforces compliance rules during lead import, campaign execution, and data storage"
         ],
-        "goal": "Maintain a complete audit trail of lead activities and optimize future outreach"
+        "goal": "Ensure all platform activities meet regulatory requirements and are auditable"
       }
     ],
     "entry_points": [
-      "Web dashboard login via corporate SSO",
-      "REST API endpoints for automated lead ingestion",
-      "Voice‑activated audio command center",
-      "Mobile app shortcut for quick campaign launch"
+      "Web portal login page (browser access)",
+      "Single Sign‑On (SAML/OIDC) integration",
+      "API token authentication for programmatic access",
+      "Mobile app login (if applicable)"
     ],
     "key_interactions": [
-      "Uploading and mapping source lead documents",
-      "Defining lead qualification criteria",
-      "Running deduplication and enrichment processes",
-      "Configuring and activating rule‑based selection via voice",
-      "Launching and monitoring automated outreach campaigns",
-      "Viewing lead history and generating performance reports",
-      "Managing user permissions and system settings"
+      "Credential entry and multi‑factor authentication",
+      "Role‑based access control checks on each module",
+      "Lead import validation and enrichment",
+      "Template editor with dynamic field insertion",
+      "Campaign scheduling and compliance rule enforcement",
+      "Automated LinkedIn connection request and DM dispatch",
+      "Cold email sending with deliverability tracking",
+      "Analytics dashboard data refresh and report export",
+      "Audit log generation for user actions and system events"
     ]
   },
-  "timestamp": "2025-11-30T20:15:22.042Z"
+  "timestamp": "2025-12-01T16:14:29.061Z"
 }
