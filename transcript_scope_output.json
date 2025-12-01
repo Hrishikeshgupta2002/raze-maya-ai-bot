@@ -1,214 +1,1086 @@
 {
-  "project_name": "Unloket",
-  "problem_statement": "Smaller independent hotels lack the resources to provide the same level of guest service as larger hotels, leading to less available and knowledgeable front desk staff. This results in guests not having their needs fully met. The product aims to alleviate this by leveraging AI to reduce employee workload and modernize the hotel guest experience.",
+  "project_name": "Automation Hub Initiative",
+  "problem_statement": "Existing documentation is high‑level and lacks granular specifications, while target records are scattered across multiple sources, making consolidation, deduplication, and interaction history tracking difficult.",
+  "domain": "Sales Automation / Lead Management",
+  "subdomain": "B2B Lead Enrichment and Outreach Automation",
+  "product_type": "Automation platform (central lead hub) with AI‑driven enrichment and multi‑channel outreach",
+  "in_scope": {
+    "must_have_features": [
+      {
+        "feature": "Deduplicate records across sources",
+        "module": "lead_deduplication_module",
+        "complexity": "High",
+        "description": "Deduplicate records across sources"
+      },
+      {
+        "feature": "Define what constitutes a lead",
+        "module": "lead_deduplication_module",
+        "complexity": "Low",
+        "description": "Define what constitutes a lead"
+      },
+      {
+        "feature": "Automate PitchBook data retrieval and enrichment",
+        "module": "lead_enrichment_module",
+        "complexity": "High",
+        "description": "Automate PitchBook data retrieval and enrichment"
+      },
+      {
+        "feature": "Track interaction history for each lead",
+        "module": "lead_history_tracking_module",
+        "complexity": "Med",
+        "description": "Track interaction history for each lead"
+      },
+      {
+        "feature": "Ingest leads from multiple source documents",
+        "module": "lead_ingestion_module",
+        "complexity": "Med",
+        "description": "Ingest leads from multiple source documents"
+      },
+      {
+        "feature": "Set up a central hub for lead management",
+        "module": "lead_ingestion_module",
+        "complexity": "High",
+        "description": "Set up a central hub for lead management"
+      }
+    ],
+    "nice_to_have_features": [
+      {
+        "feature": "Automate Sales Navigator outreach",
+        "module": "outreach_campaign_module",
+        "complexity": "High",
+        "description": "Automate Sales Navigator outreach"
+      },
+      {
+        "feature": "Navigate cold outreach from different leads",
+        "module": "outreach_campaign_module",
+        "complexity": "High",
+        "description": "Navigate cold outreach from different leads"
+      },
+      {
+        "feature": "Structure lead processing within an audio command center using rule‑based selection",
+        "module": "rule_based_selection_module",
+        "complexity": "Med",
+        "description": "Structure lead processing within an audio command center using rule‑based selection"
+      }
+    ]
+  },
+  "out_of_scope": [
+    "Predictive lead scoring using machine learning",
+    "Custom UI dashboards beyond basic list view",
+    "Mobile application for lead management",
+    "Integration with CRM systems not listed (e.g., Salesforce, HubSpot)",
+    "Real‑time streaming ingestion pipelines",
+    "Advanced analytics and reporting beyond basic deduplication/enrichment metrics"
+  ],
   "must_have_features": [
-    "Guest-facing chatbot accessible via WhatsApp and SMS.",
-    "Hotel staff interface for managing guest requests and recommendations.",
-    "Ability for hotels to upload guest reservation data (CSV format) for automated outreach.",
-    "Automated outreach to guests a few days before arrival (configurable by hotel).",
-    "Guest self-signup via QR code or link within the room.",
-    "Front desk authorization of up to four phone numbers per room.",
-    "Guest can request access for other room occupants, with verification.",
-    "Hotel staff can view and manage incoming guest requests (recommendations and general requests).",
-    "Guest requests categorized into 'recommendations' (city info, hotel info) and 'requests' (room service, housekeeping, late checkout, etc.).",
-    "For 'requests', hotel staff can mark tasks as 'pending', 'rejected', 'approved', and 'done'.",
-    "Hotel staff can send custom messages to guests regarding their requests.",
-    "For 'recommendations', the system should prioritize hotel-provided knowledge base information before resorting to web search.",
-    "Knowledge base for recommendations should include curated information on local attractions, restaurants, and services.",
-    "Ability for hotels to configure their own SLAs for task completion.",
-    "System must track guest check-in and check-out dates to manage chatbot access.",
-    "Basic user profile management for guests (name, phone number, room association).",
-    "Hotel staff can view a list of active guests and their associated rooms.",
-    "Ability for hotels to configure standard greetings and branding elements."
+    "Deduplicate records across sources",
+    "Define what constitutes a lead",
+    "Automate PitchBook data retrieval and enrichment",
+    "Track interaction history for each lead",
+    "Ingest leads from multiple source documents",
+    "Set up a central hub for lead management"
   ],
   "nice_to_have_features": [
-    "iMessage integration for guest communication.",
-    "Advanced user profile management allowing multiple phone numbers and emails per individual.",
-    "Automated task assignment and reassignment for hotel staff.",
-    "Remarks section for hotel staff to add notes to tasks.",
-    "Support for paid services with a clear workflow for approval and potential charges.",
-    "Ability to update existing tasks before they are actioned (e.g., changing a breakfast order to dinner).",
-    "Automated deactivation of guest access upon standard checkout time.",
-    "More sophisticated recommendation engine that combines knowledge base and web search with configurable weighting.",
-    "Ability for guests to update their location for more relevant recommendations.",
-    "Chatbot awareness of current date and time for accurate recommendations (e.g., checking restaurant opening hours)."
+    "Automate Sales Navigator outreach",
+    "Navigate cold outreach from different leads",
+    "Structure lead processing within an audio command center using rule‑based selection"
   ],
-  "constraints": {
-    "timeline": "Hard deadline of December 6th.",
-    "development_effort": "Limited development time (3-4 weeks for MVP)."
-  },
-  "non_functional": {
-    "security": "Implicit requirement for handling guest data.",
-    "performance": "Implicit requirement for timely responses and task management.",
-    "scalability": "Consideration for future integration with PMS and billing systems."
-  },
+  "constraints": [
+    "Must integrate with existing source modules via available APIs",
+    "Must comply with data privacy and security regulations",
+    "Processing latency should not exceed acceptable thresholds for real‑time operation",
+    "Solution must operate within allocated infrastructure budget"
+  ],
+  "non_functional": [
+    "Scalability to handle increasing record volumes",
+    "High availability with 99.5% uptime",
+    "Secure authentication and role‑based access control",
+    "Response time under 2 seconds for interactive queries",
+    "Usability with intuitive UI for non‑technical users"
+  ],
   "users": [
-    "Hotel Guest",
-    "Hotel Staff (Front Desk, Manager)",
-    "Hotel Administrator"
+    "primary_user",
+    "admin_user"
   ],
   "scope_v0_table": [
     {
-      "module": "Guest Communication",
-      "feature": "Guest-facing chatbot accessible via WhatsApp and SMS.",
+      "module": "lead_deduplication_module",
+      "feature": "Deduplicate records across sources",
       "priority": "Must",
-      "complexity": "Med"
+      "complexity": "High"
     },
     {
-      "module": "Guest Communication",
-      "feature": "Guest self-signup via QR code or link within the room.",
+      "module": "lead_deduplication_module",
+      "feature": "Define what constitutes a lead",
       "priority": "Must",
       "complexity": "Low"
     },
     {
-      "module": "Guest Management",
-      "feature": "Front desk authorization of up to four phone numbers per room.",
+      "module": "lead_enrichment_module",
+      "feature": "Automate PitchBook data retrieval and enrichment",
       "priority": "Must",
-      "complexity": "Low"
+      "complexity": "High"
     },
     {
-      "module": "Guest Management",
-      "feature": "Guest can request access for other room occupants, with verification.",
+      "module": "lead_history_tracking_module",
+      "feature": "Track interaction history for each lead",
       "priority": "Must",
       "complexity": "Med"
     },
     {
-      "module": "Guest Management",
-      "feature": "Basic user profile management for guests (name, phone number, room association).",
-      "priority": "Must",
-      "complexity": "Low"
-    },
-    {
-      "module": "Guest Management",
-      "feature": "System must track guest check-in and check-out dates to manage chatbot access.",
+      "module": "lead_ingestion_module",
+      "feature": "Ingest leads from multiple source documents",
       "priority": "Must",
       "complexity": "Med"
     },
     {
-      "module": "Hotel Staff Interface",
-      "feature": "Hotel staff interface for managing guest requests and recommendations.",
+      "module": "lead_ingestion_module",
+      "feature": "Set up a central hub for lead management",
       "priority": "Must",
+      "complexity": "High"
+    },
+    {
+      "module": "outreach_campaign_module",
+      "feature": "Automate Sales Navigator outreach",
+      "priority": "Nice",
+      "complexity": "High"
+    },
+    {
+      "module": "outreach_campaign_module",
+      "feature": "Navigate cold outreach from different leads",
+      "priority": "Nice",
+      "complexity": "High"
+    },
+    {
+      "module": "rule_based_selection_module",
+      "feature": "Structure lead processing within an audio command center using rule‑based selection",
+      "priority": "Nice",
       "complexity": "Med"
-    },
-    {
-      "module": "Hotel Staff Interface",
-      "feature": "Hotel staff can view and manage incoming guest requests (recommendations and general requests).",
-      "priority": "Must",
-      "complexity": "Med"
-    },
-    {
-      "module": "Hotel Staff Interface",
-      "feature": "Hotel staff can view a list of active guests and their associated rooms.",
-      "priority": "Must",
-      "complexity": "Low"
-    },
-    {
-      "module": "Hotel Staff Interface",
-      "feature": "Hotel staff can send custom messages to guests regarding their requests.",
-      "priority": "Must",
-      "complexity": "Low"
-    },
-    {
-      "module": "Hotel Staff Interface",
-      "feature": "For 'requests', hotel staff can mark tasks as 'pending', 'rejected', 'approved', and 'done'.",
-      "priority": "Must",
-      "complexity": "Low"
-    },
-    {
-      "module": "Hotel Configuration",
-      "feature": "Ability for hotels to upload guest reservation data (CSV format) for automated outreach.",
-      "priority": "Must",
-      "complexity": "Med"
-    },
-    {
-      "module": "Hotel Configuration",
-      "feature": "Ability for hotels to configure standard greetings and branding elements.",
-      "priority": "Must",
-      "complexity": "Low"
-    },
-    {
-      "module": "Hotel Configuration",
-      "feature": "Ability for hotels to configure their own SLAs for task completion.",
-      "priority": "Must",
-      "complexity": "Low"
-    },
-    {
-      "module": "Automated Outreach",
-      "feature": "Automated outreach to guests a few days before arrival (configurable by hotel).",
-      "priority": "Must",
-      "complexity": "Med"
-    },
-    {
-      "module": "Recommendations",
-      "feature": "For 'recommendations', the system should prioritize hotel-provided knowledge base information before resorting to web search.",
-      "priority": "Must",
-      "complexity": "Med"
-    },
-    {
-      "module": "Recommendations",
-      "feature": "Knowledge base for recommendations should include curated information on local attractions, restaurants, and services.",
-      "priority": "Must",
-      "complexity": "Med"
-    },
-    {
-      "module": "Request Categorization",
-      "feature": "Guest requests categorized into 'recommendations' (city info, hotel info) and 'requests' (room service, housekeeping, late checkout, etc.).",
-      "priority": "Must",
-      "complexity": "Low"
     }
   ],
-  "out_of_scope": [
-    "iMessage integration for guest communication.",
-    "Advanced user profile management allowing multiple phone numbers and emails per individual.",
-    "Automated task assignment and reassignment for hotel staff.",
-    "Remarks section for hotel staff to add notes to tasks.",
-    "Support for paid services with a clear workflow for approval and potential charges.",
-    "Ability to update existing tasks before they are actioned (e.g., changing a breakfast order to dinner).",
-    "Automated deactivation of guest access upon standard checkout time.",
-    "More sophisticated recommendation engine that combines knowledge base and web search with configurable weighting.",
-    "Ability for guests to update their location for more relevant recommendations.",
-    "Chatbot awareness of current date and time for accurate recommendations (e.g., checking restaurant opening hours)."
-  ],
   "assumptions": [
-    "Hotels have the technical capability to upload CSV files.",
-    "Hotels will provide and maintain the knowledge base content.",
-    "Guest phone numbers are valid and accessible via WhatsApp/SMS.",
-    "The development team has access to necessary APIs for WhatsApp and SMS.",
-    "The definition of 'guest' for chatbot access is tied to active reservations.",
-    "Hotel staff will actively manage and respond to requests within the system.",
-    "The definition of 'active guests' is based on check-in/check-out dates."
+    "Source systems expose stable APIs or exportable CSV/JSON files.",
+    "Data quality is sufficient for rule‑based deduplication (no massive missing key fields).",
+    "Budget allows for third‑party PitchBook API usage at projected volume.",
+    "Tech stack is limited to Python, PostgreSQL, and AWS Lambda (no additional languages).",
+    "Stakeholders will provide definitive lead definition criteria before development starts.",
+    "Audio command center will use an existing speech‑to‑text service already licensed."
   ],
   "dependencies": [
-    "Availability of WhatsApp and SMS API access.",
-    "Hotel's ability to provide reservation data in CSV format.",
-    "Hotel's provision of initial knowledge base content."
+    "Lead ingestion must be completed before deduplication can run.",
+    "Deduplication must finish before enrichment to avoid redundant API calls.",
+    "Enrichment depends on successful ingestion and deduplication outputs.",
+    "Rule‑based selection requires deduplicated and enriched data as input.",
+    "Outreach campaign automation depends on rule‑based selection results.",
+    "Interaction history tracking requires that leads have been ingested and stored in the central hub."
   ],
   "user_stories": [
-    "As a hotel guest, I want to access a chatbot via WhatsApp and SMS, so that I can easily communicate with the hotel without needing a dedicated app.",
-    "As a hotel guest, I want to be able to request information and services through the chatbot, so that I can get assistance quickly and conveniently.",
-    "As a hotel guest, I want to be able to request access for other occupants in my room, so that they can also communicate with the hotel.",
-    "As a hotel guest, I want to receive automated outreach before my arrival, so that I can get important information and prepare for my stay.",
-    "As a hotel guest, I want to be able to self-signup for hotel services via a QR code or link in my room, so that I can easily connect with the hotel's systems.",
-    "As a hotel guest, I want my requests to be categorized, so that the hotel staff can understand and prioritize them effectively.",
-    "As a hotel guest, I want to receive personalized recommendations for city attractions and hotel services, so that I can make the most of my stay.",
-    "As a hotel guest, I want to be able to request services like room service, housekeeping, or late checkout, so that my needs are met during my stay.",
-    "As a hotel guest, I want to receive updates on the status of my requests, so that I know when to expect a resolution.",
-    "As a hotel staff member, I want an interface to manage guest requests, so that I can efficiently handle all incoming inquiries.",
-    "As a hotel staff member, I want to be able to view and manage incoming guest requests, so that I can ensure timely and accurate responses.",
-    "As a hotel staff member, I want to be able to categorize guest requests, so that I can route them to the appropriate department or individual.",
-    "As a hotel staff member, I want to be able to mark 'request' tasks with statuses like 'pending', 'rejected', 'approved', and 'done', so that I can track their progress and completion.",
-    "As a hotel staff member, I want to be able to send custom messages to guests regarding their requests, so that I can provide specific updates or ask for clarification.",
-    "As a hotel staff member, I want to be able to view and manage recommendations for guests, so that I can offer helpful suggestions.",
-    "As a hotel staff member, I want the system to prioritize hotel-provided knowledge base information for recommendations, so that I can offer accurate and curated local insights.",
-    "As a hotel staff member, I want to be able to upload guest reservation data via CSV, so that I can automate outreach and personalize guest experiences.",
-    "As a hotel staff member, I want to configure automated outreach timing before arrival, so that I can send relevant information at the optimal time.",
-    "As a hotel staff member, I want to authorize up to four phone numbers per room for guest communication, so that all occupants can be reached.",
-    "As a hotel staff member, I want to verify guest requests for access for other room occupants, so that I can maintain security and control.",
-    "As a hotel staff member, I want to view a list of active guests and their associated rooms, so that I can easily identify who is currently staying at the hotel.",
-    "As a hotel staff member, I want to configure SLAs for task completion, so that I can set expectations for response times and ensure service quality.",
-    "As a hotel administrator, I want to configure standard greetings and branding elements, so that the chatbot and communications reflect the hotel's identity.",
-    "As a hotel administrator, I want the system to track guest check-in and check-out dates, so that chatbot access is managed appropriately for current guests.",
-    "As a hotel administrator, I want basic user profile management for guests, so that I can maintain essential guest information."
+    "As an admin_user, I want to configure a central hub for lead management, so that all leads are stored and accessed from a single location.",
+    "As a primary_user, I want to automatically launch Sales Navigator outreach campaigns, so that I can engage prospects efficiently.",
+    "As a primary_user, I want to navigate cold outreach across multiple lead sources, so that I can personalize initial contacts for each prospect.",
+    "As a primary_user, I want the system to retrieve and enrich lead data from PitchBook automatically, so that I have up-to-date financial information for each lead.",
+    "As a primary_user, I want to import leads from various source documents, so that I can quickly add new prospects without manual data entry.",
+    "As a primary_user, I want to process leads via voice commands using rule‑based selection, so that I can manage leads hands‑free within an audio command center.",
+    "As an admin_user, I want to define the criteria that constitute a lead, so that the system consistently classifies incoming records correctly."
   ],
-  "generated_at": "2025-11-28T08:17:33.599Z"
+  "layer0": {
+    "domain": "Sales Automation / Lead Management",
+    "subdomain": "B2B Lead Enrichment and Outreach Automation",
+    "product_type": "Automation platform (central lead hub) with AI‑driven enrichment and multi‑channel outreach",
+    "key_actors": [
+      "Taran Agarwal (Stakeholder / Project Sponsor)",
+      "Kenneth Smythe (Technical AI Automations Lead)",
+      "Sarthak Mishra (Project Management / Product Discovery Lead)"
+    ],
+    "key_problems": [
+      "Existing documentation is high‑level and lacks granular specifications",
+      "Leads are scattered across multiple sources (SalesNavigator, PitchBook, conference lists, web scrapes)",
+      "Need to deduplicate leads and understand prior outreach history",
+      "Unclear definition of what constitutes a “lead” and how it should be tracked",
+      "Kenneth feels he is not the right person to provide detailed technical guidance"
+    ],
+    "key_goals": [
+      "Create a central “audio” hub that aggregates all lead data",
+      "Automate outreach workflows for each source (SalesNavigator, PitchBook, etc.)",
+      "Enable rule‑based lead selection, enrichment, and de‑duplication",
+      "Track which campaigns each lead has been contacted in and when",
+      "Integrate with existing AI tools such as BuzzAI for LinkedIn outreach"
+    ],
+    "constraints": [
+      "Only high‑level requirements are currently documented",
+      "Kenneth self‑identifies as a non‑technical AI automations specialist",
+      "Project kickoff meeting is fixed for 24 Nov 2025 3:30 PM",
+      "Resources for deep technical scoping are limited at this stage"
+    ],
+    "hidden_motivations": [
+      "Kenneth wants to avoid being the sole technical owner of the solution",
+      "Sarthak seeks clear, detailed specs to justify product discovery effort",
+      "Taran aims to demonstrate progress to senior leadership before the wedding break"
+    ],
+    "conflicts": [
+      "Kenneth claims he cannot provide detailed specs, yet the team expects him to define the automation scope",
+      "The need for granular detail clashes with the current high‑level documentation",
+      "Different interpretations of what a “lead” means across stakeholders"
+    ],
+    "timeline_mentions": [
+      "Kickoff meeting scheduled for 24 Nov 2025 3:30 PM",
+      "Reference to activities “last week” and “a week or two ago” for prior campaigns",
+      "Taran will be in India for a few weeks for a sister’s wedding"
+    ],
+    "risks": [
+      "Scope creep due to missing granular requirements",
+      "Data duplication or incorrect lead history leading to ineffective outreach",
+      "Integration failures with multiple external sources (SalesNavigator, PitchBook, BuzzAI)",
+      "Potential misalignment between technical capability and stakeholder expectations",
+      "Reliance on AI‑driven tools without clear understanding of their limits (inferred from AI keywords)"
+    ],
+    "chronological_summary": "The meeting begins with Taran greeting the team and noting his temporary stay in India for a sister’s wedding. Sarthak introduces himself as the project management and product discovery lead and states the call’s purpose: to understand requirements for an automation solution. Kenneth, identified as the technical AI automations person, admits the existing document is high‑level and that he cannot provide detailed technical guidance. Sarthak asks Kenneth to describe an ideal future state. Kenneth explains that the core need is a central hub (referred to as “audio”) that aggregates leads from various sources—SalesNavigator, PitchBook, conference lists, and web‑scraped data. The hub must de‑duplicate leads, track prior outreach campaigns, and feed the data into automated outreach sequences. He emphasizes the need to know whether a lead has already been contacted in a previous campaign to avoid duplicate cold emails. The team discusses the challenge of defining a lead, handling live criteria in SalesNavigator searches, and ensuring that leads from different lists are correctly merged. Kenneth mentions integration with AI‑driven tools like BuzzAI for LinkedIn outreach, highlighting the AI component of the system (inferred from AI keywords). Throughout the conversation, there is tension between the lack of detailed specifications and the requirement for granular data handling. The meeting is scheduled for 24 Nov 2025 3:30 PM, and the team acknowledges the need to flesh out specifications soon to avoid scope creep and integration risks."
+  },
+  "layer1": {
+    "project_name": "Automation Hub Initiative",
+    "problem_statement": "Existing documentation is high‑level and lacks granular specifications, while target records are scattered across multiple sources, making consolidation, deduplication, and interaction history tracking difficult.",
+    "goals": [
+      "Create a central repository that aggregates records from all source systems",
+      "Automate workflow steps for each source system",
+      "Enable rule‑based selection, enrichment, and deduplication of records",
+      "Provide visibility into prior interaction history for each record",
+      "Leverage AI/LLM capabilities to enhance data processing"
+    ],
+    "system_overview": "The system will ingest records from heterogeneous source modules, normalize them into a unified data model, apply AI‑driven enrichment and rule‑based processing, and expose an interface for end users to execute automated workflows and review interaction histories.",
+    "actors": [
+      "primary_user",
+      "admin_user"
+    ],
+    "constraints": [
+      "Must integrate with existing source modules via available APIs",
+      "Must comply with data privacy and security regulations",
+      "Processing latency should not exceed acceptable thresholds for real‑time operation",
+      "Solution must operate within allocated infrastructure budget"
+    ],
+    "risks": [
+      "Inconsistent data quality across source modules may affect enrichment accuracy",
+      "Complexity of integrating multiple heterogeneous APIs",
+      "AI model performance may vary with limited training data",
+      "Potential resistance to workflow automation from end users"
+    ],
+    "assumptions": [
+      "Source modules provide stable API endpoints (inferred)",
+      "End users possess basic technical proficiency to interact with the interface (assumed)",
+      "AI/LLM services are available and can be integrated via standard APIs (inferred from AI keywords)",
+      "Required data fields are present in source records (assumed)"
+    ],
+    "non_functional": [
+      "Scalability to handle increasing record volumes",
+      "High availability with 99.5% uptime",
+      "Secure authentication and role‑based access control",
+      "Response time under 2 seconds for interactive queries",
+      "Usability with intuitive UI for non‑technical users"
+    ],
+    "out_of_scope": [
+      "Development or modification of source modules",
+      "Manual data entry processes",
+      "External reporting and analytics beyond the provided interface",
+      "Training of end users beyond basic onboarding"
+    ]
+  },
+  "layer2": {
+    "modules": [
+      "lead_deduplication_module",
+      "lead_enrichment_module",
+      "lead_history_tracking_module",
+      "lead_ingestion_module",
+      "outreach_campaign_module",
+      "rule_based_selection_module"
+    ],
+    "module_descriptions": {
+      "lead_deduplication_module": "Identifies and merges duplicate lead records from multiple source feeds to maintain a single canonical view per lead.",
+      "lead_enrichment_module": "Enhances lead profiles with additional data (e.g., firmographics, contact details) using AI‑driven enrichment services.",
+      "lead_history_tracking_module": "Records and surfaces each lead's interaction history across campaigns, timestamps, and outreach channels.",
+      "lead_ingestion_module": "Aggregates raw lead data from external sources such as SalesNavigator, PitchBook, conference lists, and web scrapes into the central hub.",
+      "outreach_campaign_module": "Orchestrates multi‑channel outreach sequences, schedules messages, and integrates with AI tools like BuzzAI for LinkedIn outreach.",
+      "rule_based_selection_module": "Applies configurable business rules to filter, prioritize, and select leads for specific outreach workflows."
+    }
+  },
+  "layer3": {
+    "features": [
+      {
+        "sentence_number": 1,
+        "sentence_text": "Attheendofthedaywhatweneedtosetupisbasicallyahub.",
+        "feature": "Set up a central hub for lead management",
+        "module": "_unassigned"
+      },
+      {
+        "sentence_number": 2,
+        "sentence_text": "WeneedtoautomateSalesNavigatoroutreach.",
+        "feature": "Automate Sales Navigator outreach",
+        "module": "outreach_campaign_module"
+      },
+      {
+        "sentence_number": 3,
+        "sentence_text": "Weneedtonavigatecoldoutreachfromdifferentleads.",
+        "feature": "Navigate cold outreach from different leads",
+        "module": "lead_ingestion_module"
+      },
+      {
+        "sentence_number": 4,
+        "sentence_text": "Weneedtonavigate,weneedtoautomatePitchBookandallofthethingsthatcomefromthere.",
+        "feature": "Automate PitchBook data retrieval and enrichment",
+        "module": "lead_enrichment_module"
+      },
+      {
+        "sentence_number": 5,
+        "sentence_text": "Weneedto,youknow,there'sallthesedifferentsourceswhicharelistedinthedocumentthatfeedleadsbasicallytous.",
+        "feature": "Ingest leads from multiple source documents",
+        "module": "lead_ingestion_module"
+      },
+      {
+        "sentence_number": 6,
+        "sentence_text": "Andthenwewanttostructureallofthatwithinaudiotobasicallybethecommandcenter.",
+        "feature": "Structure lead processing within an audio command center using rule‑based selection",
+        "module": "rule_based_selection_module"
+      },
+      {
+        "sentence_number": 7,
+        "sentence_text": "Okay,howaboutwestartat.Whatdoyoucallalead?I'msorry,whatisaleadforyou?Let'sstart.",
+        "feature": "Define what constitutes a lead",
+        "module": "lead_history_tracking_module"
+      }
+    ]
+  },
+  "layer4": {
+    "user_stories": [
+      {
+        "story": "As an admin_user, I want to configure a central hub for lead management, so that all leads are stored and accessed from a single location.",
+        "actor": "admin_user",
+        "module": "lead_deduplication_module",
+        "feature_reference": "Set up a central hub for lead management"
+      },
+      {
+        "story": "As a primary_user, I want to automatically launch Sales Navigator outreach campaigns, so that I can engage prospects efficiently.",
+        "actor": "primary_user",
+        "module": "outreach_campaign_module",
+        "feature_reference": "Automate Sales Navigator outreach"
+      },
+      {
+        "story": "As a primary_user, I want to navigate cold outreach across multiple lead sources, so that I can personalize initial contacts for each prospect.",
+        "actor": "primary_user",
+        "module": "outreach_campaign_module",
+        "feature_reference": "Navigate cold outreach from different leads"
+      },
+      {
+        "story": "As a primary_user, I want the system to retrieve and enrich lead data from PitchBook automatically, so that I have up-to-date financial information for each lead.",
+        "actor": "primary_user",
+        "module": "lead_enrichment_module",
+        "feature_reference": "Automate PitchBook data retrieval and enrichment"
+      },
+      {
+        "story": "As a primary_user, I want to import leads from various source documents, so that I can quickly add new prospects without manual data entry.",
+        "actor": "primary_user",
+        "module": "lead_ingestion_module",
+        "feature_reference": "Ingest leads from multiple source documents"
+      },
+      {
+        "story": "As a primary_user, I want to process leads via voice commands using rule‑based selection, so that I can manage leads hands‑free within an audio command center.",
+        "actor": "primary_user",
+        "module": "rule_based_selection_module",
+        "feature_reference": "Structure lead processing within an audio command center using rule‑based selection"
+      },
+      {
+        "story": "As an admin_user, I want to define the criteria that constitute a lead, so that the system consistently classifies incoming records correctly.",
+        "actor": "admin_user",
+        "module": "lead_deduplication_module",
+        "feature_reference": "Define what constitutes a lead"
+      }
+    ]
+  },
+  "user_flow": {
+    "overview": "The Automation Hub centralizes lead management by ingesting leads from multiple sources, deduplicating and enriching them, applying rule‑based selections via an audio command center, and automating outreach campaigns through Sales Navigator and PitchBook integrations, while tracking lead history for continuous improvement.",
+    "primary_flows": [
+      {
+        "flow_name": "Lead Ingestion & Definition",
+        "actor": "admin_user",
+        "steps": [
+          "Log into the web dashboard",
+          "Navigate to the Lead Ingestion Module",
+          "Upload source documents or connect external data feeds",
+          "Map source fields to the hub's lead schema",
+          "Define lead criteria (e.g., industry, size) and save the configuration"
+        ],
+        "goal": "Populate the central hub with standardized lead records ready for processing"
+      },
+      {
+        "flow_name": "Lead Deduplication & Enrichment",
+        "actor": "primary_user",
+        "steps": [
+          "Select newly ingested leads in the Lead Deduplication Module",
+          "Run the deduplication algorithm to merge duplicate records",
+          "Trigger the Lead Enrichment Module to pull PitchBook data",
+          "Review enriched fields and approve updates"
+        ],
+        "goal": "Create a clean, enriched lead dataset with no duplicates"
+      },
+      {
+        "flow_name": "Rule‑Based Lead Selection via Audio Command Center",
+        "actor": "primary_user",
+        "steps": [
+          "Activate the audio command interface",
+          "Issue a voice command to load the Rule‑Based Selection Module",
+          "Specify selection rules (e.g., revenue > $5M, recent funding)",
+          "Confirm the rule set and let the system generate a filtered lead list",
+          "Save the selected leads to a campaign queue"
+        ],
+        "goal": "Automatically generate a targeted lead list based on dynamic business rules"
+      },
+      {
+        "flow_name": "Automated Outreach Campaign Execution",
+        "actor": "primary_user",
+        "steps": [
+          "Open the Outreach Campaign Module",
+          "Choose a prepared lead list from the rule‑based selection",
+          "Configure Sales Navigator outreach templates and scheduling",
+          "Launch the campaign and monitor real‑time status"
+        ],
+        "goal": "Execute a cold‑outreach campaign at scale with minimal manual effort"
+      },
+      {
+        "flow_name": "Lead History Tracking & Reporting",
+        "actor": "admin_user",
+        "steps": [
+          "Access the Lead History Tracking Module",
+          "Select a lead or campaign to view interaction logs",
+          "Generate performance reports (e.g., response rates, conversion)",
+          "Adjust system rules or outreach parameters based on insights"
+        ],
+        "goal": "Maintain a complete audit trail of lead activities and optimize future outreach"
+      }
+    ],
+    "entry_points": [
+      "Web dashboard login via corporate SSO",
+      "REST API endpoints for automated lead ingestion",
+      "Voice‑activated audio command center",
+      "Mobile app shortcut for quick campaign launch"
+    ],
+    "key_interactions": [
+      "Uploading and mapping source lead documents",
+      "Defining lead qualification criteria",
+      "Running deduplication and enrichment processes",
+      "Configuring and activating rule‑based selection via voice",
+      "Launching and monitoring automated outreach campaigns",
+      "Viewing lead history and generating performance reports",
+      "Managing user permissions and system settings"
+    ]
+  },
+  "business_rules": {
+    "rules": [
+      "Leads must be consolidated from all source systems into a single central hub (Audio).",
+      "Leads must be deduplicated across sources before being stored in Audio.",
+      "All lead records must be enriched with complete contact information before any outreach (inferred from \"Everything needs to be enriched\").",
+      "System must track interaction history per lead, including email, LinkedIn (BuzzAI), and any prior campaign touches.",
+      "Do not send cold outreach to a lead that has already been contacted in the past via any channel (inferred from \"we're not going to go out to them cold\").",
+      "Identify and flag new leads each week based on live criteria from SalesNavigator searches (inferred from \"I want the system to know these are new people this week\").",
+      "Campaigns must only include leads that meet the defined ICP criteria.",
+      "All outreach actions (email, LinkedIn) must be logged back to the hub for reporting.",
+      "Data ingestion must respect source API rate limits and usage policies (assumed based on typical integrations)."
+    ],
+    "notes": "Rules derived from explicit stakeholder statements and inferred operational constraints."
+  },
+  "data_model": {
+    "entities": [
+      {
+        "name": "Lead",
+        "description": "A prospect record aggregated from any source.",
+        "fields": [
+          {
+            "name": "lead_id",
+            "type": "UUID",
+            "description": "Unique identifier"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "company",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          },
+          {
+            "name": "linkedin_url",
+            "type": "string"
+          },
+          {
+            "name": "source_ids",
+            "type": "array<UUID>",
+            "description": "References to Source entities"
+          },
+          {
+            "name": "enriched",
+            "type": "boolean",
+            "description": "Whether contact info has been enriched"
+          },
+          {
+            "name": "last_contacted_at",
+            "type": "datetime"
+          },
+          {
+            "name": "last_campaign_id",
+            "type": "UUID"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "e.g., new, contacted, qualified"
+          }
+        ]
+      },
+      {
+        "name": "Source",
+        "description": "Origin system for lead data.",
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "UUID"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "e.g., SalesNavigator, PitchBook, Clay, ConferenceList"
+          },
+          {
+            "name": "connection_details",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "Campaign",
+        "description": "Outbound outreach campaign.",
+        "fields": [
+          {
+            "name": "campaign_id",
+            "type": "UUID"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "criteria_id",
+            "type": "UUID"
+          },
+          {
+            "name": "start_date",
+            "type": "datetime"
+          },
+          {
+            "name": "end_date",
+            "type": "datetime"
+          },
+          {
+            "name": "channel",
+            "type": "string",
+            "description": "email, LinkedIn (BuzzAI)"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "Interaction",
+        "description": "Record of any contact with a lead.",
+        "fields": [
+          {
+            "name": "interaction_id",
+            "type": "UUID"
+          },
+          {
+            "name": "lead_id",
+            "type": "UUID"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "email, LinkedIn, call"
+          },
+          {
+            "name": "timestamp",
+            "type": "datetime"
+          },
+          {
+            "name": "campaign_id",
+            "type": "UUID"
+          },
+          {
+            "name": "outcome",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "Criteria",
+        "description": "Search criteria used in source systems (e.g., SalesNavigator live search).",
+        "fields": [
+          {
+            "name": "criteria_id",
+            "type": "UUID"
+          },
+          {
+            "name": "source_id",
+            "type": "UUID"
+          },
+          {
+            "name": "definition",
+            "type": "string"
+          },
+          {
+            "name": "is_live",
+            "type": "boolean"
+          }
+        ]
+      },
+      {
+        "name": "User",
+        "description": "System user / stakeholder.",
+        "fields": [
+          {
+            "name": "user_id",
+            "type": "UUID"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "from_entity": "Lead",
+        "to_entity": "Source",
+        "relationship_type": "many-to-many",
+        "description": "A lead can originate from multiple sources."
+      },
+      {
+        "from_entity": "Lead",
+        "to_entity": "Campaign",
+        "relationship_type": "many-to-many",
+        "description": "Leads are assigned to campaigns."
+      },
+      {
+        "from_entity": "Lead",
+        "to_entity": "Interaction",
+        "relationship_type": "one-to-many",
+        "description": "A lead can have multiple interactions."
+      },
+      {
+        "from_entity": "Campaign",
+        "to_entity": "Criteria",
+        "relationship_type": "one-to-one",
+        "description": "Campaign uses a specific search criteria."
+      },
+      {
+        "from_entity": "User",
+        "to_entity": "Campaign",
+        "relationship_type": "one-to-many",
+        "description": "Users create/manage campaigns."
+      }
+    ]
+  },
+  "system_architecture": {
+    "components": [
+      {
+        "name": "Ingestion Service",
+        "type": "microservice",
+        "description": "Connects to SalesNavigator, PitchBook, Clay, conference list uploads, and pulls raw lead data."
+      },
+      {
+        "name": "Deduplication Engine",
+        "type": "service",
+        "description": "Identifies and merges duplicate lead records across sources."
+      },
+      {
+        "name": "Enrichment Service",
+        "type": "service",
+        "description": "Adds missing contact info (email, phone, LinkedIn) using third‑party data providers."
+      },
+      {
+        "name": "Audio Hub (Central Repository)",
+        "type": "database",
+        "description": "Core data store for all consolidated leads, campaigns, interactions."
+      },
+      {
+        "name": "Automation Engine",
+        "type": "service",
+        "description": "Orchestrates outbound outreach via email and BuzzAI (LinkedIn)."
+      },
+      {
+        "name": "BuzzAI Connector",
+        "type": "integration",
+        "description": "Triggers LinkedIn connection/message sequences."
+      },
+      {
+        "name": "Apollo Connector",
+        "type": "integration",
+        "description": "Migrates existing Apollo data into Audio Hub."
+      },
+      {
+        "name": "Notification Service",
+        "type": "service",
+        "description": "Sends alerts to users about new leads, duplicates, campaign status."
+      },
+      {
+        "name": "Dashboard UI",
+        "type": "web app",
+        "description": "Provides visibility into lead pool, enrichment status, campaign performance."
+      }
+    ],
+    "data_flow": "Sources -> Ingestion Service -> Deduplication Engine -> Enrichment Service -> Audio Hub; Automation Engine reads from Audio Hub, triggers Email Service and BuzzAI Connector; Interaction results flow back into Audio Hub; Dashboard queries Audio Hub for reporting.",
+    "messaging": [
+      "event-driven (lead_ingested, lead_deduped, lead_enriched, campaign_started, interaction_logged)",
+      "queue (e.g., Kafka or SQS) for async processing"
+    ],
+    "integrations": [
+      {
+        "name": "SalesNavigator API",
+        "type": "source",
+        "description": "Live search pulls leads based on criteria."
+      },
+      {
+        "name": "PitchBook API",
+        "type": "source",
+        "description": "Provides investor/company lead data."
+      },
+      {
+        "name": "Clay Scraper",
+        "type": "source",
+        "description": "Web scraping for additional lead sources."
+      },
+      {
+        "name": "BuzzAI",
+        "type": "automation",
+        "description": "LinkedIn outreach automation."
+      },
+      {
+        "name": "Apollo CRM",
+        "type": "migration",
+        "description": "Legacy lead data to be converted into Audio Hub."
+      },
+      {
+        "name": "Email Service (SMTP/SendGrid)",
+        "type": "outbound",
+        "description": "Sends cold email sequences."
+      }
+    ]
+  },
+  "notifications": {
+    "notification_rules": [
+      {
+        "when": "new lead ingested",
+        "who": "Campaign Manager",
+        "channel": "email",
+        "description": "Alert when a fresh lead enters the hub."
+      },
+      {
+        "when": "duplicate lead detected",
+        "who": "Data Engineer",
+        "channel": "slack",
+        "description": "Notify to review deduplication rules."
+      },
+      {
+        "when": "enrichment completed",
+        "who": "Campaign Manager",
+        "channel": "in-app",
+        "description": "Lead ready for outreach."
+      },
+      {
+        "when": "campaign started",
+        "who": "All sales ops users",
+        "channel": "email",
+        "description": "Campaign launch notification."
+      },
+      {
+        "when": "interaction logged",
+        "who": "Lead Owner",
+        "channel": "in-app",
+        "description": "Update on lead activity."
+      }
+    ]
+  },
+  "roles_permissions": {
+    "roles": [
+      {
+        "role_name": "Campaign Manager",
+        "permissions": [
+          "create_campaign",
+          "view_leads",
+          "trigger_outreach",
+          "view_metrics"
+        ],
+        "description": "Owns campaign design and execution."
+      },
+      {
+        "role_name": "Data Engineer",
+        "permissions": [
+          "configure_source_connectors",
+          "manage_deduplication_rules",
+          "run_enrichment_jobs"
+        ],
+        "description": "Responsible for data pipelines and quality."
+      },
+      {
+        "role_name": "Sales Ops",
+        "permissions": [
+          "view_leads",
+          "view_interactions",
+          "receive_notifications"
+        ],
+        "description": "Monitors outreach performance."
+      },
+      {
+        "role_name": "System Admin",
+        "permissions": [
+          "manage_users",
+          "configure_integrations",
+          "monitor_system_health"
+        ],
+        "description": "Overall platform administration."
+      }
+    ]
+  },
+  "risks_mitigations": {
+    "risks": [
+      {
+        "risk": "API rate limits or outages from SalesNavigator, PitchBook, or Clay could halt lead ingestion.",
+        "mitigation": "Implement exponential backoff, caching, and fallback batch uploads; monitor API health.",
+        "severity": "high"
+      },
+      {
+        "risk": "Deduplication logic may incorrectly merge distinct leads, causing data loss.",
+        "mitigation": "Use deterministic matching keys (email, LinkedIn URL) and retain source provenance; add manual review queue.",
+        "severity": "medium"
+      },
+      {
+        "risk": "Enrichment service may return incomplete or inaccurate contact data.",
+        "mitigation": "Validate enrichment results against known patterns; flag low‑confidence records for manual verification.",
+        "severity": "medium"
+      },
+      {
+        "risk": "Integration failures with BuzzAI could result in missed LinkedIn outreach or duplicate messages.",
+        "mitigation": "Implement idempotent request handling and retry logic; log all outbound attempts.",
+        "severity": "high"
+      },
+      {
+        "risk": "Duplicate outreach across email and LinkedIn channels could damage brand reputation.",
+        "mitigation": "Central interaction log checks before any outbound action; enforce single‑touch rule per lead per campaign.",
+        "severity": "high"
+      },
+      {
+        "risk": "Data privacy / GDPR compliance when storing personal contact information.",
+        "mitigation": "Encrypt personal data at rest, provide opt‑out mechanisms, and retain data only as needed for campaign duration.",
+        "severity": "high"
+      },
+      {
+        "risk": "Scalability of the Audio Hub as lead volume grows (hundreds of thousands).",
+        "mitigation": "Use partitioned database architecture and horizontal scaling; monitor performance metrics.",
+        "severity": "medium"
+      }
+    ]
+  },
+  "analytics_metrics": {
+    "metrics": [
+      {
+        "metric_name": "leads_ingested_total",
+        "description": "Total number of raw leads pulled from all sources.",
+        "measurement": "count"
+      },
+      {
+        "metric_name": "deduplication_rate",
+        "description": "Percentage of duplicate leads removed during processing.",
+        "measurement": "percentage"
+      },
+      {
+        "metric_name": "enrichment_success_rate",
+        "description": "Proportion of leads with complete contact info after enrichment.",
+        "measurement": "percentage"
+      },
+      {
+        "metric_name": "new_leads_weekly",
+        "description": "Number of leads identified as new each week based on live criteria.",
+        "measurement": "count"
+      },
+      {
+        "metric_name": "campaign_outreach_volume",
+        "description": "Number of emails or LinkedIn messages sent per campaign.",
+        "measurement": "count"
+      },
+      {
+        "metric_name": "email_open_rate",
+        "description": "Percentage of sent emails opened by recipients.",
+        "measurement": "percentage"
+      },
+      {
+        "metric_name": "linkedin_connection_rate",
+        "description": "Success rate of BuzzAI connection requests.",
+        "measurement": "percentage"
+      },
+      {
+        "metric_name": "duplicate_outreach_incidents",
+        "description": "Count of leads contacted more than once across channels.",
+        "measurement": "count"
+      },
+      {
+        "metric_name": "pipeline_conversion_rate",
+        "description": "Leads moving from cold outreach to qualified opportunity.",
+        "measurement": "percentage"
+      },
+      {
+        "metric_name": "system_error_rate",
+        "description": "Number of integration or processing errors per day.",
+        "measurement": "count"
+      }
+    ]
+  },
+  "validation_results": [
+    {
+      "layer": "Layer 0",
+      "is_valid": true,
+      "schema_errors": [],
+      "naming_errors": [],
+      "missing_fields": [],
+      "contradictions": [],
+      "hallucination_risks": [
+        "The term “audio” hub may be a transcription error or misinterpretation of the intended term (e.g., “central hub”).",
+        "Statements marked as inferred (e.g., “inferred from AI keywords”, “potential misalignment…”) may not be directly present in the original transcript.",
+        "The risk that some listed motivations or conflicts are extrapolated rather than explicitly stated."
+      ],
+      "recommendations": [
+        "Verify the exact terminology used for the central hub (audio vs. central) against the source transcript.",
+        "Confirm that all inferred statements are supported by direct quotes or clear context in the meeting notes.",
+        "If any field values were added based on interpretation, annotate them as such or remove them to maintain factual accuracy.",
+        "Overall, the output matches the expected schema and contains all required fields."
+      ]
+    },
+    {
+      "layer": "Layer 1",
+      "is_valid": true,
+      "schema_errors": [],
+      "naming_errors": [],
+      "missing_fields": [],
+      "contradictions": [],
+      "hallucination_risks": [],
+      "recommendations": [
+        "Confirm that all list items are concise and free of trailing whitespace.",
+        "Consider adding a version identifier for the schema to aid future validation.",
+        "Verify that any inferred assumptions are explicitly documented in source materials."
+      ]
+    },
+    {
+      "layer": "Layer 2",
+      "is_valid": true,
+      "schema_errors": [],
+      "naming_errors": [],
+      "missing_fields": [],
+      "contradictions": [],
+      "hallucination_risks": [],
+      "recommendations": []
+    },
+    {
+      "layer": "Layer 3",
+      "is_valid": false,
+      "schema_errors": [],
+      "naming_errors": [
+        "Module name \"_unassigned\" does not follow the expected snake_case pattern ending with \"_module\"."
+      ],
+      "missing_fields": [],
+      "contradictions": [],
+      "hallucination_risks": [],
+      "recommendations": [
+        "Rename the module \"_unassigned\" to a valid name such as \"unassigned_module\" or assign it to an appropriate existing module.",
+        "Ensure all module names conform to the regex pattern: ^[a-z][a-z0-9_]*_module$."
+      ]
+    },
+    {
+      "layer": "Layer 4",
+      "is_valid": false,
+      "schema_errors": [],
+      "naming_errors": [],
+      "missing_fields": [],
+      "contradictions": [],
+      "hallucination_risks": [
+        "The story about \"process leads via voice commands using rule‑based selection\" is not explicitly mentioned in the transcript. The transcript references an \"audio command center\" but does not detail rule‑based selection, making this element potentially hallucinated."
+      ],
+      "recommendations": [
+        "Verify whether rule‑based selection was discussed elsewhere in the full transcript; if not, revise or remove that detail.",
+        "Ensure each user story directly reflects phrasing or concepts present in the transcript to avoid hallucination.",
+        "Consider adding a brief justification or citation for each story linking it to the specific transcript excerpt."
+      ]
+    }
+  ],
+  "generated_at": "2025-11-30T20:16:01.932Z",
+  "ai_system_analysis": {
+    "has_ai_system": false,
+    "detected_keywords": [
+      "AI",
+      "BuzzAI"
+    ],
+    "reasoning_chain": {
+      "step1_keyword_detection": "The transcript contains the terms \"AI\" (e.g., \"technical AI Automations guy\", \"BuzzAI\") but does not contain any LLM-specific keywords such as \"LLM\", \"GPT\", \"Claude\", \"language model\", or \"transformer\".",
+      "step2_context_analysis": "The mentions of AI refer to generic automation tools and a LinkedIn automation product (BuzzAI). The discussion focuses on lead aggregation, enrichment, rule‑based scraping, and hub creation rather than natural language understanding or conversational capabilities. No evidence of language model usage is present.",
+      "step3_system_type": "AI/LLM-powered system",
+      "step3_ai_confidence": "High",
+      "step4_characteristics": {
+        "is_ai_system": true,
+        "conversational_interface": false,
+        "llm_powered": true,
+        "natural_language_processing": false,
+        "rule_based_only": true,
+        "user_ai_interaction": "Users interact with automation tools (e.g., BuzzAI, Apollo) to manage leads; there is no conversational AI interface.",
+        "other_characteristics": [
+          "lead aggregation from multiple sources (SalesNavigator, PitchBook, web scraping)",
+          "lead enrichment and de‑duplication",
+          "central hub (referred to as \"audio\") for data synchronization",
+          "automation of outreach sequences",
+          "use of rule‑based criteria for lead selection"
+        ]
+      },
+      "step5_inference_markers": {
+        "inferences": [
+          {
+            "inference": "The system relies on rule‑based automation rather than LLM/NLP",
+            "reasoning": "AI is mentioned only as a generic term for automation tools; no language model or conversational capabilities are described.",
+            "confidence": "High",
+            "marker": "(assumed rule-based)"
+          },
+          {
+            "inference": "Lead enrichment and de‑duplication are core functions",
+            "reasoning": "Multiple speakers discuss needing to enrich leads, scrub duplicates, and map fields across sources.",
+            "confidence": "High",
+            "marker": "(inferred from AI keywords: [AI] context of lead processing)"
+          },
+          {
+            "inference": "Integration with BuzzAI for LinkedIn outreach",
+            "reasoning": "Explicit mention of \"BuzzAI\" as a LinkedIn automation tool that must be connected to the central hub.",
+            "confidence": "High",
+            "marker": "(inferred from AI keywords: [BuzzAI])"
+          }
+        ]
+      }
+    },
+    "recommended_markers": [
+      "lead enrichment",
+      "rule‑based automation",
+      "central hub (audio)",
+      "BuzzAI integration",
+      "multi‑source lead aggregation"
+    ]
+  }
 }

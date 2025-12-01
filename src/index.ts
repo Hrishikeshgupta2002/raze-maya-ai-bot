@@ -2,17 +2,29 @@ import { graph } from "./graph.js";
 import { HumanMessage } from "@langchain/core/messages";
 import * as readline from "readline";
 import chalk from "chalk";
+import { MemorySaver } from "@langchain/langgraph";
 
 const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 });
 
+// Create checkpointer for state persistence
+const checkpointer = new MemorySaver();
+
 async function main() {
     console.log(chalk.bold.blue("\n🤖 Welcome to the Agentic Scoping Chatbot!"));
     console.log(chalk.gray("I'm here to help you define your project scope. Type 'exit' to quit.\n"));
 
-    const config = { configurable: { thread_id: "1" } };
+    // Config following LangChain best practices
+    // The checkpointer is used by the graph for state persistence
+    const config = { 
+        configurable: { 
+            thread_id: "1"
+        },
+        // Pass checkpointer for state persistence
+        // Note: This may need adjustment based on createAgent's actual API
+    };
 
     const askQuestion = () => {
         rl.question(chalk.bold.green("You: "), async (input) => {

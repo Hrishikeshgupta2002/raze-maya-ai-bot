@@ -1,0 +1,80 @@
+{
+  "parsed_data": {
+    "overview": "The Automation Hub centralizes lead management by ingesting leads from multiple sources, deduplicating and enriching them, applying rule‑based selections via an audio command center, and automating outreach campaigns through Sales Navigator and PitchBook integrations, while tracking lead history for continuous improvement.",
+    "primary_flows": [
+      {
+        "flow_name": "Lead Ingestion & Definition",
+        "actor": "admin_user",
+        "steps": [
+          "Log into the web dashboard",
+          "Navigate to the Lead Ingestion Module",
+          "Upload source documents or connect external data feeds",
+          "Map source fields to the hub's lead schema",
+          "Define lead criteria (e.g., industry, size) and save the configuration"
+        ],
+        "goal": "Populate the central hub with standardized lead records ready for processing"
+      },
+      {
+        "flow_name": "Lead Deduplication & Enrichment",
+        "actor": "primary_user",
+        "steps": [
+          "Select newly ingested leads in the Lead Deduplication Module",
+          "Run the deduplication algorithm to merge duplicate records",
+          "Trigger the Lead Enrichment Module to pull PitchBook data",
+          "Review enriched fields and approve updates"
+        ],
+        "goal": "Create a clean, enriched lead dataset with no duplicates"
+      },
+      {
+        "flow_name": "Rule‑Based Lead Selection via Audio Command Center",
+        "actor": "primary_user",
+        "steps": [
+          "Activate the audio command interface",
+          "Issue a voice command to load the Rule‑Based Selection Module",
+          "Specify selection rules (e.g., revenue > $5M, recent funding)",
+          "Confirm the rule set and let the system generate a filtered lead list",
+          "Save the selected leads to a campaign queue"
+        ],
+        "goal": "Automatically generate a targeted lead list based on dynamic business rules"
+      },
+      {
+        "flow_name": "Automated Outreach Campaign Execution",
+        "actor": "primary_user",
+        "steps": [
+          "Open the Outreach Campaign Module",
+          "Choose a prepared lead list from the rule‑based selection",
+          "Configure Sales Navigator outreach templates and scheduling",
+          "Launch the campaign and monitor real‑time status"
+        ],
+        "goal": "Execute a cold‑outreach campaign at scale with minimal manual effort"
+      },
+      {
+        "flow_name": "Lead History Tracking & Reporting",
+        "actor": "admin_user",
+        "steps": [
+          "Access the Lead History Tracking Module",
+          "Select a lead or campaign to view interaction logs",
+          "Generate performance reports (e.g., response rates, conversion)",
+          "Adjust system rules or outreach parameters based on insights"
+        ],
+        "goal": "Maintain a complete audit trail of lead activities and optimize future outreach"
+      }
+    ],
+    "entry_points": [
+      "Web dashboard login via corporate SSO",
+      "REST API endpoints for automated lead ingestion",
+      "Voice‑activated audio command center",
+      "Mobile app shortcut for quick campaign launch"
+    ],
+    "key_interactions": [
+      "Uploading and mapping source lead documents",
+      "Defining lead qualification criteria",
+      "Running deduplication and enrichment processes",
+      "Configuring and activating rule‑based selection via voice",
+      "Launching and monitoring automated outreach campaigns",
+      "Viewing lead history and generating performance reports",
+      "Managing user permissions and system settings"
+    ]
+  },
+  "timestamp": "2025-11-30T20:15:22.042Z"
+}

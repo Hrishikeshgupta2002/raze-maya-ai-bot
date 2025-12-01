@@ -1,29 +1,16 @@
-import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
-import { HarmCategory, HarmBlockThreshold } from "@google/generative-ai";
+import { ChatOpenAI } from "@langchain/openai";
 import * as dotenv from "dotenv";
 
 dotenv.config();
 
-export const model = new ChatGoogleGenerativeAI({
-    model: "gemini-2.5-flash-lite", // User requested model
+// Ollama provides OpenAI-compatible API
+export const model = new ChatOpenAI({
+    model: "gpt-oss:120b-cloud", // Ollama GPT OSS 120B Cloud model
+    configuration: {
+        baseURL: process.env.OLLAMA_BASE_URL || "http://localhost:11434/v1", // Ollama OpenAI-compatible endpoint
+    },
+    apiKey: process.env.OLLAMA_API_KEY || "ollama", // Ollama doesn't require a real API key, but LangChain expects one
     temperature: 0,
-    maxOutputTokens: 8192,
-    safetySettings: [
-        {
-            category: HarmCategory.HARM_CATEGORY_HARASSMENT,
-            threshold: HarmBlockThreshold.BLOCK_NONE,
-        },
-        {
-            category: HarmCategory.HARM_CATEGORY_HATE_SPEECH,
-            threshold: HarmBlockThreshold.BLOCK_NONE,
-        },
-        {
-            category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
-            threshold: HarmBlockThreshold.BLOCK_NONE,
-        },
-        {
-            category: HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
-            threshold: HarmBlockThreshold.BLOCK_NONE,
-        },
-    ],
+    maxTokens: 8192, // Context window size
+    timeout: 300000, // 5 minutes timeout for large models (120B model may need more time)
 });

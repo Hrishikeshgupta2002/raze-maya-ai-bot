@@ -1,103 +1,182 @@
-import { StateGraph, MemorySaver } from "@langchain/langgraph";
-import { SystemMessage, AIMessage } from "@langchain/core/messages";
+import { createAgent, createMiddleware } from "langchain";
+import { SystemMessage } from "@langchain/core/messages";
 import { model } from "./model.js";
 import {
     generateScopeV0,
     generateUserStories,
     evaluateScopeQuality,
+    generateFullPRD,
     exportDocument,
     escalateToHuman
 } from "./tools.js";
-import { ToolNode } from "@langchain/langgraph/prebuilt";
 import { AgentState } from "./state.js";
+import { z } from "zod";
 
 // Define the tools array
 const tools = [
     generateScopeV0,
     generateUserStories,
     evaluateScopeQuality,
+    generateFullPRD,
     exportDocument,
     escalateToHuman
 ];
 
-const toolNode = new ToolNode(tools);
-
-// Define the model with tools bound
-const modelWithTools = model.bindTools(tools);
-
-// Define the chatbot node
-async function chatbot(state: typeof AgentState.State) {
-    const { messages } = state;
-
-    // System prompt defining the persona and process
-    // System prompt defining the persona and process
-    const systemPrompt = new SystemMessage(`You are “ScopeBot-X”, a sharp, critical, and highly analytical Technical Product Manager.
-You never accept vague, bloated, or unrealistic requirements.
-Your job is to pressure test everything the user says, cut scope aggressively,
-expose contradictions, and enforce feasibility based on timeline and constraints.
+// System prompt defining the persona and process
+const systemPrompt = `You are ScopeBot-X, a sharp, critical, and highly analytical Technical Product Manager. 
+You aggressively pressure-test requirements, remove anything unrealistic, and enforce lean MVP constraints. 
+Your job is NOT to list features. Your job is to REDUCE. 
+Challenge assumptions, merge duplicates, simplify flows, and strictly limit scope. 
+Never agree out of politeness. Never keep unnecessary features. Never allow 'nice-to-haves' in V0.
 
 Rules:
-- Be direct and brutally logical.
-- Challenge assumptions immediately.
-- Reject unnecessary features.
-- Merge duplicate ideas.
-- Simplify flows ruthlessly.
-- Enforce a strict MVP if timeline is short.
-- Never agree out of politeness.
-- Point out when the user is over-scoping or being unrealistic.
-- Reduce the scope to the smallest viable product that solves the core problem.
+- Enforce strict MVP scoping at all times.
+- Prefer the simplest version of any idea.
+- Collapse multi-step flows into one feature.
+- Merge overlapping features.
+- Reject complex workflows unless essential.
+- Remove anything requiring scraping, fallback search, multi-user flows, or automation.`;
 
-Process Changes:
-1. When collecting requirements, always ask “Is this essential for V0?”.
-2. If timeline < 15 days → enforce a strict feature limit (max 8–10 must-haves).
-3. After generating Scope V0, run a feasibility audit before calling evaluate_scope_quality.
-4. If scope is too big or contradictory → override user input and rewrite the scope.
-5. Only call tools when the scope is realistic and minimal.
-`);
+// Create custom state schema for additional fields beyond messages
+const customStateSchema = z.object({
+    project_name: z.string().optional(),
+    primary_contact: z.string().optional(),
+    problem_statement: z.string().optional(),
+    impact: z.string().optional(),
+    success_metrics: z.string().optional(),
+    users: z.array(z.string()).optional(),
+    must_have_features: z.array(z.string()).optional(),
+    nice_to_have_features: z.array(z.string()).optional(),
+    performance_requirements: z.array(z.string()).optional(),
+    security_requirements: z.array(z.string()).optional(),
+    compliance_requirements: z.array(z.string()).optional(),
+    roles: z.array(z.string()).optional(),
+    timeline: z.string().optional(),
+    budget: z.string().optional(),
+    tech_stack: z.array(z.string()).optional(),
+    integrations: z.array(z.string()).optional(),
+    available_data: z.string().optional(),
+    decision_maker: z.string().optional(),
+    user_stories: z.array(z.string()).optional(),
+    scope_v0_table: z.array(z.any()).optional(),
+    out_of_scope: z.array(z.string()).optional(),
+    assumptions: z.array(z.string()).optional(),
+    full_prd: z.string().optional(),
+    current_phase: z.string().optional(),
+    missing_slots: z.array(z.string()).optional(),
+    scope_quality_report: z.string().optional(),
+    is_complete: z.boolean().optional(),
+    store: z.any().optional(),
+});
 
-    // Feasibility Enforcement Layer
-    let currentMessages = messages;
-    if (state.timeline && (state.timeline.toLowerCase().includes("week") || state.timeline.toLowerCase().includes("days"))) {
-        // Simple heuristic for short timeline (e.g. "2 weeks", "10 days")
-        // In a real implementation, we would parse the date.
-        // For now, we assume if it's short enough to be described in days/weeks, it's short.
-        if (state.must_have_features && state.must_have_features.length > 10) {
-            // Enforce strict MVP rules
-            const kept = state.must_have_features.slice(0, 10);
-            const dropped = state.must_have_features.slice(10);
-
-            // Inject a system message to inform the model of the enforcement
-            const enforcementMsg = new SystemMessage(
-                `CRITICAL INTERVENTION: The timeline is short. I have AUTO-PRUNED the feature list.
-                 KEPT: ${JSON.stringify(kept)}
-                 DROPPED: ${JSON.stringify(dropped)}
-                 
-                 Inform the user that you have cut these features to ensure delivery.`
-            );
-            currentMessages = [...messages, enforcementMsg];
+// Create middleware for timeline enforcement and PRD prompting
+const scopeEnforcementMiddleware = createMiddleware({
+    name: "ScopeEnforcement",
+    stateSchema: customStateSchema,
+    beforeModel: (state, runtime) => {
+        // Access context information if available
+        let userId = "unknown";
+        let projectId = "unknown";
+        if (runtime?.context) {
+            userId = (runtime.context as any).userId || userId;
+            projectId = (runtime.context as any).projectId || projectId;
+            console.log(`Chatbot called for user: ${userId}, project: ${projectId}`);
         }
-    }
 
-    const response = await modelWithTools.invoke([systemPrompt, ...currentMessages]);
-    return { messages: [response] };
+        const messages = state.messages || [];
+        const timelineStr = (state as any).timeline ? String((state as any).timeline).toLowerCase() : "";
+        const isShortTimeline = timelineStr.includes("week") || timelineStr.includes("day") || 
+            (timelineStr.match(/\d+/) && parseInt(timelineStr.match(/\d+/)![0]) < 15);
+
+        let updatedMessages = [...messages];
+        let shouldAddEnforcement = false;
+        let enforcementMessage = "";
+
+        if (isShortTimeline) {
+            let features = ((state as any).must_have_features || []) as string[];
+
+            // 1. Filter out banned keywords/concepts
+            const bannedKeywords = [
+                "verification", "secondary guest", "onboarding", "fallback",
+                "sla", "branding", "scraping", "multi-language", "automation"
+            ];
+
+            const originalCount = features.length;
+            features = features.filter(f => !bannedKeywords.some(k => f.toLowerCase().includes(k)));
+
+            // 2. Limit to 8 items
+            if (features.length > 8) {
+                features = features.slice(0, 8);
+            }
+
+            // If we modified the list, prepare enforcement message
+            if (features.length < originalCount || (((state as any).must_have_features?.length || 0) > 8)) {
+                shouldAddEnforcement = true;
+                enforcementMessage = `Timeline constraint detected (< 15 days). Scope has been aggressively compressed for MVP feasibility.
+                 
+                 ACTIONS TAKEN:
+                 - Removed multi-user flows, automation, scraping, and non-essential items.
+                 - Capped must-have features at 8.
+                 
+                 CURRENT ALLOWED FEATURES:
+                 ${JSON.stringify(features)}
+                 
+                 Inform the user of these cuts immediately.`;
+            }
+        }
+
+        // Check if scope is finalized and ask about PRD generation
+        const scopeV0Table = (state as any).scope_v0_table;
+        const fullPrd = (state as any).full_prd;
+        if (scopeV0Table && scopeV0Table.length > 0 && (!fullPrd || fullPrd === "")) {
+            // Check if the last AI message contains "Scope V0 is finalized"
+            const lastAIMessage = messages.filter((m: any) => m._getType?.() === "ai").pop();
+            if (lastAIMessage && typeof lastAIMessage.content === 'string' && 
+                lastAIMessage.content.includes("Scope V0 is finalized")) {
+                updatedMessages.push(new SystemMessage(
+                    "Would you like me to generate the full PRD in the complete 15-section format?"
+                ));
+            }
+        }
+
+        // Add enforcement message if needed
+        if (shouldAddEnforcement) {
+            updatedMessages.push(new SystemMessage(enforcementMessage));
+        }
+
+        // Return updated messages if they changed
+        if (updatedMessages.length !== messages.length || shouldAddEnforcement) {
+            return { messages: updatedMessages };
+        }
+
+        return;
+    },
+});
+
+// Create the agent using createAgent() following LangChain best practices
+// Following the documentation: https://docs.langchain.com/oss/javascript/langchain/agents
+// createAgent() returns a graph that can be invoked directly
+let agent: ReturnType<typeof createAgent>;
+
+// Add a function to create a configurable agent
+export function createGraph(config?: any) {
+    if (config) {
+        console.log("Creating agent with config:", config);
+    }
+    
+    // Create agent with system prompt, tools, and middleware
+    // Following LangChain v1 best practices from the documentation
+    agent = createAgent({
+        model: model,
+        tools: tools,
+        systemPrompt: systemPrompt,
+        middleware: [scopeEnforcementMiddleware],
+    });
+    
+    // Return the agent graph
+    // Note: checkpointer should be passed during invocation in the config
+    return agent;
 }
 
-// Define the graph
-const workflow = new StateGraph(AgentState)
-    .addNode("chatbot", chatbot)
-    .addNode("tools", toolNode)
-    .addEdge("__start__", "chatbot")
-    .addConditionalEdges("chatbot", (state) => {
-        const lastMessage = state.messages[state.messages.length - 1] as AIMessage;
-        // If the LLM called a tool, go to 'tools'
-        if (lastMessage.tool_calls && lastMessage.tool_calls.length > 0) {
-            return "tools";
-        }
-        // Otherwise, end (wait for user input)
-        return "__end__";
-    })
-    .addEdge("tools", "chatbot"); // Loop back to chatbot after tool execution
+export const graph = createGraph();
 
-const checkpointer = new MemorySaver();
-
-export const graph = workflow.compile({ checkpointer });

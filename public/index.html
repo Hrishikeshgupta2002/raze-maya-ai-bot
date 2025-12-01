@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcript Analysis Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Transcript Analysis Dashboard</h1>
+            <p class="subtitle">Universal Transcript Scoper - 4-Layer Architecture</p>
+        </header>
+
+        <!-- Transcript Input Section -->
+        <section class="card" id="transcript-input-section">
+            <h2>📝 Paste Your Transcript</h2>
+            <p class="hint">Paste your conversation transcript below and click "Analyze Transcript" to generate the analysis.</p>
+            <textarea 
+                id="transcript-input" 
+                class="transcript-textarea" 
+                placeholder="Paste your transcript here...&#10;&#10;Example:&#10;Client: We need a system to manage hotel bookings...&#10;You: What features are most important?&#10;Client: Room availability, guest check-in, and payment processing..."
+                rows="10"
+            ></textarea>
+            <div class="button-group">
+                <button id="analyze-btn" class="btn btn-primary" onclick="analyzeTranscript()">
+                    🔍 Analyze Transcript
+                </button>
+                <button id="load-existing-btn" class="btn btn-secondary" onclick="loadExistingAnalysis()">
+                    📊 Load Existing Analysis
+                </button>
+            </div>
+            <div id="transcript-status" class="status-message"></div>
+        </section>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p id="loading-message">Loading analysis results...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;">
+            <h2>❌ Error</h2>
+            <p id="error-message"></p>
+            <p class="hint">Make sure you've run <code>npm run scope-transcript</code> first.</p>
+        </div>
+
+        <div id="content" style="display: none;">
+            <!-- Overview Section -->
+            <section class="card overview-section">
+                <h2>📊 Project Overview</h2>
+                <div class="overview-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Domain</div>
+                        <div class="stat-value" id="domain">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Project Name</div>
+                        <div class="stat-value" id="project-name">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Actors</div>
+                        <div class="stat-value" id="actors-count">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Modules</div>
+                        <div class="stat-value" id="modules-count">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Features</div>
+                        <div class="stat-value" id="features-count">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">User Stories</div>
+                        <div class="stat-value" id="stories-count">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Scope Items</div>
+                        <div class="stat-value" id="scope-count">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Business Rules</div>
+                        <div class="stat-value" id="rules-count">-</div>
+                    </div>
+                </div>
+                <div class="problem-statement">
+                    <h3>Problem Statement</h3>
+                    <p id="problem-statement">-</p>
+                </div>
+            </section>
+
+            <!-- User Flow Section -->
+            <section class="card">
+                <h2>🔄 User Flow Overview</h2>
+                <div id="user-flow-overview" class="flow-overview"></div>
+                <div id="primary-flows" class="flows-list"></div>
+            </section>
+
+            <!-- Business Rules Section -->
+            <section class="card">
+                <h2>📋 Business Rules</h2>
+                <ul id="business-rules" class="rules-list"></ul>
+            </section>
+
+            <!-- Data Model Section -->
+            <section class="card">
+                <h2>🗄️ Data Model</h2>
+                <div id="data-model" class="data-model"></div>
+            </section>
+
+            <!-- System Architecture Section -->
+            <section class="card">
+                <h2>🏗️ System Architecture</h2>
+                <div id="system-architecture" class="architecture"></div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section class="card">
+                <h2>🔔 Notifications</h2>
+                <div id="notifications" class="notifications"></div>
+            </section>
+
+            <!-- Roles & Permissions Section -->
+            <section class="card">
+                <h2>👥 Roles & Permissions</h2>
+                <div id="roles-permissions" class="roles"></div>
+            </section>
+
+            <!-- Risks & Mitigations Section -->
+            <section class="card">
+                <h2>⚠️ Risks & Mitigations</h2>
+                <div id="risks-mitigations" class="risks"></div>
+            </section>
+
+            <!-- Analytics & Metrics Section -->
+            <section class="card">
+                <h2>📈 Analytics & Metrics</h2>
+                <div id="analytics-metrics" class="metrics"></div>
+            </section>
+
+            <!-- Scope V0 Table Section -->
+            <section class="card">
+                <h2>📊 Scope V0 Table</h2>
+                <div class="table-container">
+                    <table id="scope-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Feature</th>
+                                <th>Priority</th>
+                                <th>Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scope-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Out of Scope Section -->
+            <section class="card">
+                <h2>🚫 Out of Scope</h2>
+                <ul id="out-of-scope" class="out-of-scope-list"></ul>
+            </section>
+
+            <!-- Assumptions Section -->
+            <section class="card">
+                <h2>💭 Assumptions</h2>
+                <ul id="assumptions" class="assumptions-list"></ul>
+            </section>
+
+            <!-- Dependencies Section -->
+            <section class="card">
+                <h2>🔗 Dependencies</h2>
+                <ul id="dependencies" class="dependencies-list"></ul>
+            </section>
+
+            <!-- Layer Details (Collapsible) -->
+            <section class="card">
+                <h2>🔍 Layer Details</h2>
+                <div class="layers-container">
+                    <div class="layer-section">
+                        <button class="layer-toggle" onclick="toggleLayer('layer0')">
+                            <span>Layer 0: Transcript Understanding</span>
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                        <div id="layer0" class="layer-content collapsed">
+                            <pre id="layer0-content"></pre>
+                        </div>
+                    </div>
+                    <div class="layer-section">
+                        <button class="layer-toggle" onclick="toggleLayer('layer1')">
+                            <span>Layer 1: Universal PRD Core</span>
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                        <div id="layer1" class="layer-content collapsed">
+                            <pre id="layer1-content"></pre>
+                        </div>
+                    </div>
+                    <div class="layer-section">
+                        <button class="layer-toggle" onclick="toggleLayer('layer2')">
+                            <span>Layer 2: Domain Modules</span>
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                        <div id="layer2" class="layer-content collapsed">
+                            <pre id="layer2-content"></pre>
+                        </div>
+                    </div>
+                    <div class="layer-section">
+                        <button class="layer-toggle" onclick="toggleLayer('layer3')">
+                            <span>Layer 3: Raw Features</span>
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                        <div id="layer3" class="layer-content collapsed">
+                            <pre id="layer3-content"></pre>
+                        </div>
+                    </div>
+                    <div class="layer-section">
+                        <button class="layer-toggle" onclick="toggleLayer('layer4')">
+                            <span>Layer 4: User Stories</span>
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                        <div id="layer4" class="layer-content collapsed">
+                            <pre id="layer4-content"></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

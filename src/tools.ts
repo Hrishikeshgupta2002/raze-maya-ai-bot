@@ -1,47 +1,117 @@
-import { tool } from "@langchain/core/tools";
+/**
+ * Tools for Multi-Agent Architecture
+ * Following LangChain multi-agent patterns: https://docs.langchain.com/oss/javascript/langchain/multi-agent
+ * 
+ * These tools wrap specialized sub-agents that the supervisor can call.
+ * The sub-agents perform focused tasks and return results to the supervisor.
+ */
+
+import { tool } from "langchain";
 import { z } from "zod";
-import { model } from "./model.js";
-import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import * as fs from "fs";
 import * as path from "path";
+import { scopingEngineAgent, userStoryAgent, prdWriterAgent, qualityEvaluatorAgent } from "./subagents.js";
+import { HumanMessage } from "@langchain/core/messages";
 
-// Tool 1: Generate Scope V0
-export const generateScopeV0 = tool(
-    async (input) => {
-        console.log("--- Generating Scope V0 ---");
-        const prompt = `You are a ruthless MVP scoping engine. 
-    Your job is NOT to list everything the user said. 
-    Your job is to compress the feature list to the smallest viable set.
-
-    Project Details:
-    ${JSON.stringify(input, null, 2)}
-
-    Rules:
-    - Prioritize features that enable the core user journey.
-    - Move any non-essential, complex, or multi-system features to "out_of_scope".
-    - Merge duplicate or overlapping features.
-    - Limit must-have features to 8–10 when timeline < 15 days.
-    - Remove anything requiring external APIs beyond WhatsApp/SMS.
-    - Remove multichannel, multi-language, scraping, automation, or PMS features unless explicitly approved.
-    - Remove all “nice to have” from V0.
-
-    Your output MUST be realistic to deliver in the given timeline.
+/**
+ * Helper function to parse JSON from agent response
+ */
+function parseJsonResponse(content: unknown): any {
+    let jsonStr: string;
     
-    Return a JSON object (and ONLY JSON) with the following structure:
-    {
-      "scope_v0_table": [{"module": "string", "feature": "string", "priority": "Must/Nice", "complexity": "High/Med/Low"}],
-      "out_of_scope": ["string"],
-      "assumptions": ["string"],
-      "dependencies": ["string"]
+    if (typeof content === 'string') {
+        // Remove markdown code blocks
+        jsonStr = content
+            .replace(/```json\n?/g, "")
+            .replace(/```\n?/g, "")
+            .trim();
+    } else {
+        jsonStr = JSON.stringify(content);
     }
-    `;
+
+    // Try to extract JSON if it's embedded in text
+    const jsonMatch = jsonStr.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+    if (jsonMatch) {
+        jsonStr = jsonMatch[0];
+    }
+
+    try {
+        return JSON.parse(jsonStr);
+    } catch (error) {
+        throw new Error(`Failed to parse JSON response: ${error instanceof Error ? error.message : String(error)}`);
+    }
+}
+
+// Tool 1: Generate Scope V0 (wraps ScopingEngineAgent)
+// Following multi-agent pattern: supervisor calls specialized sub-agent as a tool
+export const generateScopeV0 = tool(
+    async (input, config) => {
+        console.log("--- Generating Scope V0 via ScopingEngineAgent ---");
+        
+        // Access context information if available
+        if (config && config.configurable && config.configurable.userId) {
+            console.log(`Generating scope for user: ${config.configurable.userId}`);
+        }
+        
+        // Pre-processing: Aggressive Pruning
+        let features = input.must_have_features || [];
+        const bannedKeywords = ["verification", "fallback", "automation", "schedule", "branding", "authorization", "multi-language"];
+
+        // Filter banned
+        features = features.filter(f => !bannedKeywords.some(b => f.toLowerCase().includes(b)));
+
+        // Deduplicate (simple string match)
+        features = [...new Set(features)];
+
+        // Hard Limit to 10
+        if (features.length > 10) {
+            features = features.slice(0, 10);
+        }
+
+        // Update input for the sub-agent
+        const sanitizedInput = { ...input, must_have_features: features };
 
         try {
-            const response = await model.invoke([new SystemMessage("You are a JSON generator."), new HumanMessage(prompt)]);
-            // Clean up markdown code blocks if present
-            const content = typeof response.content === 'string' ? response.content.replace(/```json/g, "").replace(/```/g, "").trim() : JSON.stringify(response.content);
+            // Provide real-time feedback if streamWriter is available
+            if (config && config.configurable && config.configurable.streamWriter) {
+                await config.configurable.streamWriter.write("Generating scope v0...");
+            }
+            
+            // Call the specialized scoping engine sub-agent
+            // Following multi-agent pattern: pass focused context to sub-agent
+            const prompt = `Based on these extracted details, generate a structured Scope V0 table.
+
+EXTRACTED DETAILS:
+${JSON.stringify(sanitizedInput, null, 2)}
+
+RULES:
+- Filter out any features that are not strictly necessary for the problem statement.
+- Ensure the scope is feasible within the constraints (if any).
+- Mark high-risk or high-complexity items clearly.
+- Be ruthless—if it's not essential, it goes to "out_of_scope".
+
+Return a JSON object with:
+{
+  "scope_v0_table": [{"module": "string", "feature": "string", "priority": "Must/Nice", "complexity": "High/Med/Low"}],
+  "out_of_scope": ["string"],
+  "assumptions": ["string"],
+  "dependencies": ["string"]
+}`;
+
+            const result = await scopingEngineAgent.invoke({
+                messages: [new HumanMessage(prompt)]
+            });
+
+            // Extract the response from the sub-agent
+            const lastMessage = result.messages[result.messages.length - 1];
+            const content = typeof lastMessage.content === 'string' 
+                ? lastMessage.content 
+                : JSON.stringify(lastMessage.content);
+
+            // Parse and return the JSON response
+            const parsed = parseJsonResponse(content);
             console.log("--- Scope V0 Generated Successfully ---");
-            return content;
+            return JSON.stringify(parsed, null, 2);
         } catch (error) {
             console.error("Error generating scope:", error);
             return JSON.stringify({
@@ -54,7 +124,7 @@ export const generateScopeV0 = tool(
     },
     {
         name: "generate_scope_v0",
-        description: "Generates the initial Scope V0 table, out-of-scope list, and assumptions. Call this when you have collected sufficient requirements.",
+        description: "Generates the initial Scope V0 table, out-of-scope list, and assumptions using a specialized scoping engine agent. Call this when you have collected sufficient requirements.",
         schema: z.object({
             project_name: z.string(),
             problem_statement: z.string(),
@@ -66,95 +136,246 @@ export const generateScopeV0 = tool(
     }
 );
 
-// Tool 2: Generate User Stories
-export const generateUserStories = tool(
-    async (input) => {
-        console.log("--- Generating User Stories ---");
-        const prompt = `Generate a list of user stories based on these features:
-    ${JSON.stringify(input.features)}
-    
-    Format: "As a [user], I want [action], so that [benefit]."
-    Return a JSON array of strings.
-    `;
+// Tool 2: Generate Full PRD (wraps PRDWriterAgent)
+// Following multi-agent pattern: supervisor calls specialized PRD writer sub-agent
+export const generateFullPRD = tool(
+    async (input, config) => {
+        console.log("--- Generating Full PRD via PRDWriterAgent ---");
+        
+        // Access context information if available
+        if (config && config.configurable && config.configurable.projectId) {
+            console.log(`Generating PRD for project: ${config.configurable.projectId}`);
+        }
+        
+        const prompt = `Generate a complete PRD based on the finalized scope and project inputs.
 
-        const response = await model.invoke([new HumanMessage(prompt)]);
-        const content = typeof response.content === 'string' ? response.content.replace(/```json/g, "").replace(/```/g, "").trim() : JSON.stringify(response.content);
-        return content;
+Project Details:
+${JSON.stringify(input, null, 2)}
+
+Follow EXACTLY the 15-section structure as defined in your system prompt.`;
+
+        try {
+            // Provide real-time feedback if streamWriter is available
+            if (config && config.configurable && config.configurable.streamWriter) {
+                await config.configurable.streamWriter.write("Generating full PRD...");
+            }
+            
+            // Call the specialized PRD writer sub-agent
+            const result = await prdWriterAgent.invoke({
+                messages: [new HumanMessage(prompt)]
+            });
+
+            // Extract the response from the sub-agent
+            const lastMessage = result.messages[result.messages.length - 1];
+            const content = typeof lastMessage.content === 'string' 
+                ? lastMessage.content 
+                : JSON.stringify(lastMessage.content);
+            
+            console.log("--- Full PRD Generated Successfully ---");
+            return content;
+        } catch (error) {
+            console.error("Error generating PRD:", error);
+            return "Error generating PRD due to model error.";
+        }
+    },
+    {
+        name: "generate_full_prd",
+        description: "Generates a full 15-section PRD based on the finalized scope using a specialized PRD writer agent. Call this after scope has been validated.",
+        schema: z.object({
+            project_name: z.string(),
+            problem_statement: z.string(),
+            scope_v0_table: z.any(),
+            assumptions: z.any(),
+            dependencies: z.any(),
+            constraints: z.any(),
+            users: z.any()
+        }),
+    }
+);
+
+// Tool 3: Generate User Stories (wraps UserStoryAgent)
+// Following multi-agent pattern: supervisor calls specialized user story generator sub-agent
+export const generateUserStories = tool(
+    async (input, config) => {
+        console.log("--- Generating User Stories via UserStoryAgent ---");
+        
+        // Access context information if available
+        if (config && config.configurable && config.configurable.userId) {
+            console.log(`Generating user stories for user: ${config.configurable.userId}`);
+        }
+        
+        const prompt = `Generate user stories for these features:
+${JSON.stringify(input.features, null, 2)}
+
+FORMAT: "As a [user], I want [action], so that [benefit]."
+
+GUIDELINES:
+- Use specific user types (e.g., "As a project manager", not "As a user")
+- Make actions concrete and testable
+- Ensure the benefit is clear and valuable
+- Create one story per feature, or multiple if a feature serves different user types
+
+Return a JSON array of strings.`;
+        
+        try {
+            // Provide real-time feedback if streamWriter is available
+            if (config && config.configurable && config.configurable.streamWriter) {
+                await config.configurable.streamWriter.write("Generating user stories...");
+            }
+            
+            // Call the specialized user story generator sub-agent
+            const result = await userStoryAgent.invoke({
+                messages: [new HumanMessage(prompt)]
+            });
+
+            // Extract the response from the sub-agent
+            const lastMessage = result.messages[result.messages.length - 1];
+            const content = typeof lastMessage.content === 'string' 
+                ? lastMessage.content 
+                : JSON.stringify(lastMessage.content);
+
+            // Parse and return the JSON response
+            const parsed = parseJsonResponse(content);
+            return JSON.stringify(parsed);
+        } catch (error) {
+            console.error("Error generating user stories:", error);
+            return JSON.stringify(["Error generating user stories due to model error."]);
+        }
     },
     {
         name: "generate_user_stories",
-        description: "Generates user stories from a list of features.",
+        description: "Generates user stories from a list of features using a specialized user story generator agent.",
         schema: z.object({
             features: z.array(z.string()),
         }),
     }
 );
 
-// Tool 3: Evaluate Scope Quality (Agentic Loop)
+// Tool 4: Evaluate Scope Quality (wraps QualityEvaluatorAgent)
+// Following multi-agent pattern: supervisor calls specialized quality evaluator sub-agent
 export const evaluateScopeQuality = tool(
-    async (input) => {
-        console.log("--- Evaluating Scope Quality ---");
-        const prompt = `Check if this scope is feasible for the given timeline.
-    
-    Scope:
-    ${input.scope_data}
+    async (input, config) => {
+        console.log("--- Evaluating Scope Quality via QualityEvaluatorAgent ---");
+        
+        // Access context information if available
+        if (config && config.configurable && config.configurable.projectId) {
+            console.log(`Evaluating scope quality for project: ${config.configurable.projectId}`);
+        }
+        
+        const prompt = `Evaluate scope for feasibility, complexity, over-engineering, and contradictions.
 
-    Validation Rules:
-    1. Check if the number of must-have features exceeds MVP constraints (max 8-10 for short timelines).
-    2. Check if any feature contradicts others.
-    3. Check if any feature requires external systems not in scope.
-    4. Check for over-engineering or "bloat".
-    5. Check if the timeline (if mentioned) supports the scope.
-    
-    Return a JSON object:
-    {
-      "status": "PASS" or "NEEDS_REVISION",
-      "gaps": ["list of missing details"],
-      "clarifications_needed": ["specific questions to ask the user"],
-      "feasibility_issues": ["list of reasons why this is not feasible"]
-    }
-    `;
+Scope:
+${input.scope_data}
 
-        const response = await model.invoke([new HumanMessage(prompt)]);
-        const content = typeof response.content === 'string' ? response.content.replace(/```json/g, "").replace(/```/g, "").trim() : JSON.stringify(response.content);
-        return content;
+Return a JSON object:
+{
+  "status": "PASS" or "NEEDS_REVISION",
+  "problems": ["list of specific feasibility violations"],
+  "questions": ["specific questions to ask the user"]
+}`;
+        
+        try {
+            // Provide real-time feedback if streamWriter is available
+            if (config && config.configurable && config.configurable.streamWriter) {
+                await config.configurable.streamWriter.write("Evaluating scope quality...");
+            }
+            
+            // Call the specialized quality evaluator sub-agent
+            const result = await qualityEvaluatorAgent.invoke({
+                messages: [new HumanMessage(prompt)]
+            });
+
+            // Extract the response from the sub-agent
+            const lastMessage = result.messages[result.messages.length - 1];
+            const content = typeof lastMessage.content === 'string' 
+                ? lastMessage.content 
+                : JSON.stringify(lastMessage.content);
+
+            // Parse and return the JSON response
+            const parsed = parseJsonResponse(content);
+            return JSON.stringify(parsed);
+        } catch (error) {
+            console.error("Error evaluating scope quality:", error);
+            return JSON.stringify({
+                status: "NEEDS_REVISION",
+                problems: ["Error evaluating scope due to model error"],
+                questions: []
+            });
+        }
     },
     {
         name: "evaluate_scope_quality",
-        description: "Evaluates the generated scope for quality, gaps, and contradictions. Returns a report.",
+        description: "Evaluates the generated scope for quality, gaps, and contradictions using a specialized quality evaluator agent. Returns a report.",
         schema: z.object({
             scope_data: z.string().describe("The JSON string of the generated scope"),
         }),
     }
 );
 
-// Tool 4: Export Document
+// Tool 5: Export Document
 export const exportDocument = tool(
-    async (input) => {
+    async (input, config) => {
         console.log("--- Exporting Document ---");
-        const fileName = `scope_${Date.now()}.json`;
-        const filePath = path.join(process.cwd(), fileName);
+        
+        // Access context information if available
+        if (config && config.configurable && config.configurable.userId) {
+            console.log(`Exporting document for user: ${config.configurable.userId}`);
+        }
+        
+        let fileName, filePath, content;
 
-        fs.writeFileSync(filePath, JSON.stringify(input, null, 2));
+        // Check if we're exporting PRD content (markdown string) or scope content (JSON)
+        if (input.prd_content && typeof input.prd_content === 'string') {
+            // Export PRD as markdown
+            fileName = `prd_${Date.now()}.md`;
+            filePath = path.join(process.cwd(), fileName);
+            content = input.prd_content;
+            fs.writeFileSync(filePath, content);
+        } else {
+            // Export scope as JSON (original behavior)
+            fileName = `scope_${Date.now()}.json`;
+            filePath = path.join(process.cwd(), fileName);
+            content = JSON.stringify(input, null, 2);
+            fs.writeFileSync(filePath, content);
+        }
+        
+        // Provide real-time feedback if streamWriter is available
+        if (config && config.configurable && config.configurable.streamWriter) {
+            await config.configurable.streamWriter.write(`Document exported successfully to ${filePath}`);
+        }
+
         return `Document exported successfully to ${filePath}`;
     },
     {
         name: "export_document",
-        description: "Exports the final scope document to a file.",
+        description: "Exports the final scope document or PRD to a file.",
         schema: z.object({
             project_name: z.string(),
-            scope_content: z.any(),
+            scope_content: z.any().optional(),
+            prd_content: z.string().optional(),
         }),
     }
 );
 
 // Tool 5: Escalate to Human
 export const escalateToHuman = tool(
-    async (input) => {
+    async (input, config) => {
+        // Access context information if available
+        let userId = "unknown";
+        if (config && config.configurable && config.configurable.userId) {
+            userId = config.configurable.userId;
+            console.log(`Escalating to human for user: ${userId}`);
+        }
+        
         const ticketId = `TICKET-${Date.now()}`;
-        const ticketContent = `TICKET ID: ${ticketId}\nREASON: ${input.reason}\nTIMESTAMP: ${new Date().toISOString()}\n-----------------------------------\n`;
+        const ticketContent = `TICKET ID: ${ticketId}\nUSER ID: ${userId}\nREASON: ${input.reason}\nTIMESTAMP: ${new Date().toISOString()}\n-----------------------------------\n`;
 
         fs.appendFileSync(path.join(process.cwd(), "escalations.log"), ticketContent);
+        
+        // Provide real-time feedback if streamWriter is available
+        if (config && config.configurable && config.configurable.streamWriter) {
+            await config.configurable.streamWriter.write(`Escalation ticket ${ticketId} has been created and logged for review.`);
+        }
 
         return `Escalation ticket ${ticketId} has been created and logged for review.`;
     },

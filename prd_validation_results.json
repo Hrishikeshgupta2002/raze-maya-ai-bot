@@ -1,0 +1,62 @@
+{
+  "is_complete": false,
+  "missing_requirements": [
+    "Lead ranking system to prioritize leads based on criteria such as ICP, revenue, recent activity",
+    "Custom field mapping and support for additional fields beyond basic contact info",
+    "Integration with existing Apollo data source and migration of Apollo records into the hub",
+    "Real‑time streaming ingestion pipeline for continuous sync of source data",
+    "Explicit handling of source priority when duplicate records have conflicting data",
+    "Weekly detection and flagging of newly added leads from live SalesNavigator criteria",
+    "Detailed error handling for rate‑limit scenarios specific to each source API",
+    "Explicit support for multi‑channel deduplication (email vs LinkedIn vs other channels)"
+  ],
+  "inconsistencies": [
+    "PRD lists personas (Campaign Manager, Data Engineer, System Admin) that were not mentioned in the transcript; the transcript actors (Kenneth, Sarthak, Taran) are missing.",
+    "PRD marks many inferred statements with '(inferred)' but does not use the required bracket notation [] for inferred information.",
+    "PRD states \"All leads appear in one hub (Audio)\" whereas the transcript refers to the hub as the \"audio command center\" – terminology mismatch may cause confusion.",
+    "PRD lists BuzzAI integration as a connector, but the transcript describes BuzzAI as a LinkedIn automation tool that also needs to be linked to the audio hub; the PRD does not explicitly state the need for bidirectional linking."
+  ],
+  "missing_actors": [
+    "Kenneth Smythe (Automation/AI specialist)",
+    "Sarthak Mishra (Project Management / Product Discovery)",
+    "Taran Agarwal (Business stakeholder / sponsor)"
+  ],
+  "missing_features": [
+    "Lead ranking / scoring feature",
+    "Custom field definition and mapping UI",
+    "Apollo data import and conversion tool",
+    "Real‑time streaming / incremental sync of source data",
+    "Source‑priority conflict resolution for duplicate records",
+    "Weekly new‑lead detection and flagging mechanism",
+    "Detailed rate‑limit handling per source API"
+  ],
+  "missing_flows": [
+    "Lead ranking flow: after enrichment, apply ranking algorithm and present ordered list",
+    "Weekly new‑lead detection flow: ingest live SalesNavigator criteria, compare with existing hub, flag new entries",
+    "Source‑priority resolution flow when duplicate records have conflicting attribute values",
+    "Apollo migration flow: extract from Apollo, transform, load into Audio Hub"
+  ],
+  "unmarked_inferences": [
+    "Consolidate all source leads into Audio Hub (inferred but not bracketed)",
+    "Deduplicate before storage (inferred but not bracketed)",
+    "Enrich every lead with complete contact info before outreach (inferred but not bracketed)",
+    "Log every email, LinkedIn, and campaign touch (inferred but not bracketed)",
+    "Do not send cold outreach to a lead already contacted on any channel (inferred but not bracketed)",
+    "Flag leads that appear new each week based on live SalesNavigator criteria (inferred but not bracketed)",
+    "Campaigns include only leads meeting ICP criteria (inferred but not bracketed)",
+    "Respect source API rate limits (assumed but not bracketed)"
+  ],
+  "recommendations": [
+    "Add the missing actors (Kenneth, Sarthak, Taran) to the Personas section with their specific responsibilities.",
+    "Introduce a Lead Ranking feature with configurable scoring rules and include it in the MVP scope or as a near‑term enhancement.",
+    "Provide a Custom Field Management UI to allow admins to define additional attributes required by the business.",
+    "Specify an Apollo migration flow and include a connector for importing existing Apollo data.",
+    "Detail a real‑time streaming ingestion architecture (e.g., using Kafka) for continuous source sync.",
+    "Define source‑priority rules for duplicate resolution and document them as business rules.",
+    "Add a weekly new‑lead detection flow that flags leads added by live SalesNavigator criteria.",
+    "Mark all inferred statements with brackets [] as required, removing plain '(inferred)' tags.",
+    "Align terminology with the transcript (use \"audio command center\" consistently).",
+    "Expand the Business Rules section to explicitly list deduplication across channels, ranking, new‑lead flagging, and rate‑limit handling."
+  ],
+  "coverage_score": 78
+}

@@ -1,5 +1,6 @@
 import { Annotation } from "@langchain/langgraph";
 import { BaseMessage } from "@langchain/core/messages";
+import { StoreAnnotation } from "./store.js";
 
 export const AgentState = Annotation.Root({
   // Conversation history
@@ -46,10 +47,14 @@ export const AgentState = Annotation.Root({
   scope_v0_table: Annotation<any[]>(), // List of objects
   out_of_scope: Annotation<string[]>(),
   assumptions: Annotation<string[]>(),
+  full_prd: Annotation<string>(),
   
   // Agentic Loop & Control
   current_phase: Annotation<string>(), // "anchor", "requirements", "finalization", etc.
   missing_slots: Annotation<string[]>(),
   scope_quality_report: Annotation<string>(),
   is_complete: Annotation<boolean>(),
+  
+  // Memory Store
+  store: StoreAnnotation.store,
 });
