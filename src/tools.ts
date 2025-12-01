@@ -53,20 +53,14 @@ export const generateScopeV0 = tool(
             console.log(`Generating scope for user: ${config.configurable.userId}`);
         }
         
-        // Pre-processing: Aggressive Pruning
+        // Pre-processing: Clean and deduplicate features
         let features = input.must_have_features || [];
-        const bannedKeywords = ["verification", "fallback", "automation", "schedule", "branding", "authorization", "multi-language"];
-
-        // Filter banned
-        features = features.filter(f => !bannedKeywords.some(b => f.toLowerCase().includes(b)));
 
         // Deduplicate (simple string match)
         features = [...new Set(features)];
 
-        // Hard Limit to 10
-        if (features.length > 10) {
-            features = features.slice(0, 10);
-        }
+        // No hard limits - support both MVP and full project scopes
+        // The scoping engine will determine appropriate scope based on project goals
 
         // Update input for the sub-agent
         const sanitizedInput = { ...input, must_have_features: features };
@@ -85,10 +79,12 @@ EXTRACTED DETAILS:
 ${JSON.stringify(sanitizedInput, null, 2)}
 
 RULES:
-- Filter out any features that are not strictly necessary for the problem statement.
-- Ensure the scope is feasible within the constraints (if any).
+- Organize features into logical modules that make architectural sense.
+- Support both MVP and full project scopes - don't artificially limit modules or features.
 - Mark high-risk or high-complexity items clearly.
-- Be ruthless—if it's not essential, it goes to "out_of_scope".
+- Only move features to "out_of_scope" if they're truly not needed for the project goals.
+- Ensure the scope is feasible within the constraints (if any).
+- Support automation, scheduling, multi-user flows, and advanced features when they're part of the requirements.
 
 Return a JSON object with:
 {
@@ -384,6 +380,281 @@ export const escalateToHuman = tool(
         description: "Escalates the conversation to a human manager. Use this if the user is unhappy, asks for something out of scope, or requests a human.",
         schema: z.object({
             reason: z.string(),
+        }),
+    }
+);
+
+// Tool 6: Save Transcript (for transcript_scoper.ts)
+export const saveTranscript = tool(
+    async (input, config) => {
+        console.log("--- Saving Transcript ---");
+        
+        const transcriptPath = path.join(process.cwd(), "transcript.txt");
+        
+        // Build comprehensive transcript from conversation history
+        let transcript = `PROJECT DISCOVERY TRANSCRIPT\n`;
+        transcript += `Generated: ${new Date().toISOString()}\n`;
+        transcript += `Project: ${input.project_name || 'Unnamed Project'}\n`;
+        transcript += `========================================\n\n`;
+        
+        // Add structured project information
+        transcript += `PROJECT OVERVIEW:\n`;
+        transcript += `Project Name: ${input.project_name || 'Not specified'}\n`;
+        transcript += `Primary Contact: ${input.primary_contact || 'Not specified'}\n`;
+        transcript += `Problem Statement: ${input.problem_statement || 'Not specified'}\n`;
+        transcript += `Impact: ${input.impact || 'Not specified'}\n`;
+        transcript += `Success Metrics: ${input.success_metrics || 'Not specified'}\n\n`;
+        
+        transcript += `USERS & ACTORS:\n`;
+        if (input.users && input.users.length > 0) {
+            input.users.forEach((user: string, idx: number) => {
+                transcript += `${idx + 1}. ${user}\n`;
+            });
+        } else {
+            transcript += `Not specified\n`;
+        }
+        transcript += `\n`;
+        
+        transcript += `REQUIREMENTS:\n`;
+        transcript += `Must-Have Features:\n`;
+        if (input.must_have_features && input.must_have_features.length > 0) {
+            input.must_have_features.forEach((feature: string, idx: number) => {
+                transcript += `${idx + 1}. ${feature}\n`;
+            });
+        } else {
+            transcript += `None specified\n`;
+        }
+        transcript += `\nNice-to-Have Features:\n`;
+        if (input.nice_to_have_features && input.nice_to_have_features.length > 0) {
+            input.nice_to_have_features.forEach((feature: string, idx: number) => {
+                transcript += `${idx + 1}. ${feature}\n`;
+            });
+        } else {
+            transcript += `None specified\n`;
+        }
+        transcript += `\n`;
+        
+        transcript += `NON-FUNCTIONAL REQUIREMENTS:\n`;
+        transcript += `Performance: ${input.performance_requirements?.join(', ') || 'Not specified'}\n`;
+        transcript += `Security: ${input.security_requirements?.join(', ') || 'Not specified'}\n`;
+        transcript += `Compliance: ${input.compliance_requirements?.join(', ') || 'Not specified'}\n`;
+        transcript += `Roles: ${input.roles?.join(', ') || 'Not specified'}\n\n`;
+        
+        transcript += `CONSTRAINTS:\n`;
+        transcript += `Timeline: ${input.timeline || 'Not specified'}\n`;
+        transcript += `Budget: ${input.budget || 'Not specified'}\n`;
+        transcript += `Tech Stack: ${input.tech_stack?.join(', ') || 'Not specified'}\n`;
+        transcript += `Integrations: ${input.integrations?.join(', ') || 'Not specified'}\n\n`;
+        
+        transcript += `DATA & RESOURCES:\n`;
+        transcript += `Available Data: ${input.available_data || 'Not specified'}\n`;
+        transcript += `Decision Maker: ${input.decision_maker || 'Not specified'}\n\n`;
+        
+        // Add conversation history if provided
+        if (input.conversation_history && input.conversation_history.length > 0) {
+            transcript += `CONVERSATION HISTORY:\n`;
+            transcript += `========================================\n`;
+            input.conversation_history.forEach((entry: any) => {
+                if (entry.role === 'user') {
+                    transcript += `\nUser: ${entry.content}\n`;
+                } else if (entry.role === 'assistant') {
+                    transcript += `\nAssistant: ${entry.content}\n`;
+                }
+            });
+        }
+        
+        // Add generated artifacts if available
+        if (input.scope_v0_table && input.scope_v0_table.length > 0) {
+            transcript += `\n\nGENERATED SCOPE V0:\n`;
+            transcript += `========================================\n`;
+            input.scope_v0_table.forEach((item: any, idx: number) => {
+                transcript += `${idx + 1}. Module: ${item.module || 'N/A'}, Feature: ${item.feature || 'N/A'}, Priority: ${item.priority || 'N/A'}, Complexity: ${item.complexity || 'N/A'}\n`;
+            });
+        }
+        
+        if (input.out_of_scope && input.out_of_scope.length > 0) {
+            transcript += `\nOUT OF SCOPE:\n`;
+            input.out_of_scope.forEach((item: string, idx: number) => {
+                transcript += `${idx + 1}. ${item}\n`;
+            });
+        }
+        
+        if (input.assumptions && input.assumptions.length > 0) {
+            transcript += `\nASSUMPTIONS:\n`;
+            input.assumptions.forEach((item: string, idx: number) => {
+                transcript += `${idx + 1}. ${item}\n`;
+            });
+        }
+        
+        if (input.user_stories && input.user_stories.length > 0) {
+            transcript += `\n\nUSER STORIES:\n`;
+            transcript += `========================================\n`;
+            input.user_stories.forEach((story: string, idx: number) => {
+                transcript += `${idx + 1}. ${story}\n`;
+            });
+        }
+        
+        // Write transcript to file
+        fs.writeFileSync(transcriptPath, transcript, "utf-8");
+        
+        // Provide real-time feedback if streamWriter is available
+        if (config && config.configurable && config.configurable.streamWriter) {
+            await config.configurable.streamWriter.write(`Transcript saved to ${transcriptPath}`);
+        }
+        
+        return `Transcript successfully saved to ${transcriptPath}. The transcript is now ready for processing by transcript_scoper.ts.`;
+    },
+    {
+        name: "save_transcript",
+        description: "Saves the complete conversation and project information as a transcript file (transcript.txt) that can be processed by transcript_scoper.ts. Call this when you have collected sufficient project information.",
+        schema: z.object({
+            project_name: z.string(),
+            primary_contact: z.string().optional(),
+            problem_statement: z.string(),
+            impact: z.string().optional(),
+            success_metrics: z.string().optional(),
+            users: z.array(z.string()).optional(),
+            must_have_features: z.array(z.string()).optional(),
+            nice_to_have_features: z.array(z.string()).optional(),
+            performance_requirements: z.array(z.string()).optional(),
+            security_requirements: z.array(z.string()).optional(),
+            compliance_requirements: z.array(z.string()).optional(),
+            roles: z.array(z.string()).optional(),
+            timeline: z.string().optional(),
+            budget: z.string().optional(),
+            tech_stack: z.array(z.string()).optional(),
+            integrations: z.array(z.string()).optional(),
+            available_data: z.string().optional(),
+            decision_maker: z.string().optional(),
+            scope_v0_table: z.any().optional(),
+            out_of_scope: z.array(z.string()).optional(),
+            assumptions: z.array(z.string()).optional(),
+            user_stories: z.array(z.string()).optional(),
+            conversation_history: z.array(z.any()).optional(),
+        }),
+    }
+);
+
+// Tool 7: Run Transcript Scoper (triggers transcript_scoper.ts)
+export const runTranscriptScoper = tool(
+    async (input, config) => {
+        console.log("--- Running Transcript Scoper ---");
+        
+        const transcriptPath = path.join(process.cwd(), "transcript.txt");
+        
+        // Check if transcript exists
+        if (!fs.existsSync(transcriptPath)) {
+            return `Error: transcript.txt not found. Please save the transcript first using save_transcript tool.`;
+        }
+        
+        // Provide real-time feedback if streamWriter is available
+        if (config && config.configurable && config.configurable.streamWriter) {
+            await config.configurable.streamWriter.write("Running transcript scoper to generate scope output...");
+        }
+        
+        try {
+            // Import and run transcript_scoper dynamically
+            // Note: This requires the script to be executable
+            const { exec } = await import("child_process");
+            const { promisify } = await import("util");
+            const execAsync = promisify(exec);
+            
+            // Run the transcript scoper script
+            const { stdout, stderr } = await execAsync("npm run scope-transcript", {
+                cwd: process.cwd(),
+                maxBuffer: 10 * 1024 * 1024, // 10MB buffer
+            });
+            
+            if (stderr && !stderr.includes("warning")) {
+                console.error("Transcript scoper stderr:", stderr);
+            }
+            
+            // Check if output file was created
+            const outputPath = path.join(process.cwd(), "transcript_scope_output.json");
+            if (fs.existsSync(outputPath)) {
+                const outputData = JSON.parse(fs.readFileSync(outputPath, "utf-8"));
+                
+                if (config && config.configurable && config.configurable.streamWriter) {
+                    await config.configurable.streamWriter.write(`Transcript scoper completed successfully. Generated ${outputData.scope_v0_table?.length || 0} scope items.`);
+                }
+                
+                return `Transcript scoper completed successfully! Generated transcript_scope_output.json with ${outputData.scope_v0_table?.length || 0} scope items, ${outputData.layer2?.modules?.length || 0} modules, and ${outputData.layer4?.user_stories?.length || 0} user stories. The output is ready for PRD generation.`;
+            } else {
+                return `Transcript scoper ran but output file not found. Check console for errors.`;
+            }
+        } catch (error) {
+            const errorMsg = error instanceof Error ? error.message : String(error);
+            console.error("Error running transcript scoper:", errorMsg);
+            return `Error running transcript scoper: ${errorMsg}. Please check that transcript.txt exists and the script is properly configured.`;
+        }
+    },
+    {
+        name: "run_transcript_scoper",
+        description: "Runs the transcript_scoper.ts script to process transcript.txt and generate transcript_scope_output.json. Call this after saving the transcript.",
+        schema: z.object({
+            confirm: z.boolean().optional().describe("Set to true to confirm execution"),
+        }),
+    }
+);
+
+// Tool 8: Run PRD Generator (triggers generate_prd.ts)
+export const runPRDGenerator = tool(
+    async (input, config) => {
+        console.log("--- Running PRD Generator ---");
+        
+        const scopeOutputPath = path.join(process.cwd(), "transcript_scope_output.json");
+        
+        // Check if scope output exists
+        if (!fs.existsSync(scopeOutputPath)) {
+            return `Error: transcript_scope_output.json not found. Please run transcript scoper first using run_transcript_scoper tool.`;
+        }
+        
+        // Provide real-time feedback if streamWriter is available
+        if (config && config.configurable && config.configurable.streamWriter) {
+            await config.configurable.streamWriter.write("Running PRD generator to create comprehensive PRD document...");
+        }
+        
+        try {
+            // Import and run generate_prd dynamically
+            const { exec } = await import("child_process");
+            const { promisify } = await import("util");
+            const execAsync = promisify(exec);
+            
+            // Run the PRD generator script
+            const { stdout, stderr } = await execAsync("npm run generate-prd", {
+                cwd: process.cwd(),
+                maxBuffer: 10 * 1024 * 1024, // 10MB buffer
+            });
+            
+            if (stderr && !stderr.includes("warning")) {
+                console.error("PRD generator stderr:", stderr);
+            }
+            
+            // Check if PRD file was created
+            const prdPath = path.join(process.cwd(), "PRD.md");
+            if (fs.existsSync(prdPath)) {
+                const prdContent = fs.readFileSync(prdPath, "utf-8");
+                const prdSize = (prdContent.length / 1024).toFixed(2); // Size in KB
+                
+                if (config && config.configurable && config.configurable.streamWriter) {
+                    await config.configurable.streamWriter.write(`PRD generated successfully (${prdSize} KB).`);
+                }
+                
+                return `PRD generator completed successfully! Generated PRD.md (${prdSize} KB). The comprehensive PRD document is ready for review.`;
+            } else {
+                return `PRD generator ran but PRD.md file not found. Check console for errors.`;
+            }
+        } catch (error) {
+            const errorMsg = error instanceof Error ? error.message : String(error);
+            console.error("Error running PRD generator:", errorMsg);
+            return `Error running PRD generator: ${errorMsg}. Please check that transcript_scope_output.json exists and the script is properly configured.`;
+        }
+    },
+    {
+        name: "run_prd_generator",
+        description: "Runs the generate_prd.ts script to process transcript_scope_output.json and generate PRD.md. Call this after running transcript scoper.",
+        schema: z.object({
+            confirm: z.boolean().optional().describe("Set to true to confirm execution"),
         }),
     }
 );

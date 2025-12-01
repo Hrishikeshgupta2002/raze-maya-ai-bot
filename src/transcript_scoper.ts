@@ -269,16 +269,130 @@ function parseJsonResponse(content: unknown, context: string): any {
             jsonStr = JSON.stringify(content);
         }
 
-        const jsonMatch = jsonStr.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
-        if (jsonMatch) {
-            jsonStr = jsonMatch[0];
+        // Find the start of JSON (first { or [)
+        const jsonStart = jsonStr.search(/[\{\[]/);
+        if (jsonStart === -1) {
+            throw new Error("No JSON object or array found in response");
         }
 
-        return JSON.parse(jsonStr);
+        jsonStr = jsonStr.substring(jsonStart);
+
+        // Find matching closing brace/bracket by tracking depth
+        let depth = 0;
+        let inString = false;
+        let escapeNext = false;
+        let jsonEnd = -1;
+
+        for (let i = 0; i < jsonStr.length; i++) {
+            const char = jsonStr[i];
+            
+            if (escapeNext) {
+                escapeNext = false;
+                continue;
+            }
+            
+            if (char === '\\') {
+                escapeNext = true;
+                continue;
+            }
+            
+            if (char === '"') {
+                inString = !inString;
+                continue;
+            }
+            
+            if (!inString) {
+                if (char === '{' || char === '[') {
+                    depth++;
+                } else if (char === '}' || char === ']') {
+                    depth--;
+                    if (depth === 0) {
+                        jsonEnd = i + 1;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (jsonEnd > 0) {
+            jsonStr = jsonStr.substring(0, jsonEnd);
+        }
+
+        // Fix unescaped newlines in string values
+        // This regex finds string values that contain unescaped newlines
+        // Pattern: "text\nmore text" -> "text\\nmore text"
+        jsonStr = jsonStr.replace(/(:\s*")([^"]*?)(\n)([^"]*?)(")/g, '$1$2\\n$4$5');
+        
+        // Also handle newlines at the start or end of string values
+        jsonStr = jsonStr.replace(/(:\s*")(\n)([^"]*?)(")/g, '$1\\n$3$4');
+        jsonStr = jsonStr.replace(/(:\s*")([^"]*?)(\n)(")/g, '$1$2\\n$4');
+
+        // Remove trailing commas before closing braces/brackets
+        jsonStr = jsonStr.replace(/,(\s*[}\]])/g, '$1');
+
+        // Try parsing
+        try {
+            return JSON.parse(jsonStr);
+        } catch (parseError) {
+            // If parsing fails, try to fix common issues more aggressively
+            // Replace unescaped newlines that aren't in strings (outside quotes)
+            let fixedJson = jsonStr;
+            let inString2 = false;
+            let escapeNext2 = false;
+            let result = '';
+            
+            for (let i = 0; i < fixedJson.length; i++) {
+                const char = fixedJson[i];
+                
+                if (escapeNext2) {
+                    result += char;
+                    escapeNext2 = false;
+                    continue;
+                }
+                
+                if (char === '\\') {
+                    result += char;
+                    escapeNext2 = true;
+                    continue;
+                }
+                
+                if (char === '"') {
+                    inString2 = !inString2;
+                    result += char;
+                    continue;
+                }
+                
+                // If we're not in a string and find a newline, replace with space
+                if (!inString2 && char === '\n') {
+                    result += ' ';
+                } else {
+                    result += char;
+                }
+            }
+            
+            try {
+                return JSON.parse(result);
+            } catch (secondError) {
+                // Last resort: show more context in error
+                const preview = typeof content === 'string' 
+                    ? content.substring(Math.max(0, content.indexOf('{')), Math.min(content.length, content.indexOf('{') + 1000))
+                    : JSON.stringify(content).substring(0, 1000);
+                
+                throw new Error(
+                    `Failed to parse JSON response for ${context}: ${parseError instanceof Error ? parseError.message : String(parseError)}\n` +
+                    `Attempted fixes also failed: ${secondError instanceof Error ? secondError.message : String(secondError)}\n` +
+                    `JSON preview: ${preview}`
+                );
+            }
+        }
     } catch (error) {
+        const preview = typeof content === 'string' 
+            ? content.substring(0, 1000)
+            : JSON.stringify(content).substring(0, 1000);
+        
         throw new Error(
             `Failed to parse JSON response for ${context}: ${error instanceof Error ? error.message : String(error)}\n` +
-            `Raw content: ${typeof content === 'string' ? content.substring(0, 200) : JSON.stringify(content).substring(0, 200)}`
+            `Content preview: ${preview}`
         );
     }
 }
