@@ -1,84 +1,81 @@
 {
   "parsed_data": {
-    "overview": "The Entity Acquisition Automation Tool synchronizes with HubSpot, scrapes prospects, imports and scores leads using AI, prioritizes them on a dashboard, and runs automated email/SMS outreach sequences, while providing reporting, audit logging, and compliance controls for admin and operator users.",
+    "overview": "The platform enables freelancers and clients to register, log in, and collaborate on projects through task management, time logging, file sharing, and real‑time chat, with automated deadline reminders delivered via in‑app and email notifications.",
     "primary_flows": [
       {
-        "flow_name": "System Configuration",
-        "actor": "admin_user",
+        "flow_name": "User Registration & Login",
+        "actor": "primary_user / counterpart_user",
         "steps": [
-          "Log in via SSO or credentials",
-          "Navigate to Settings > Security & Compliance",
-          "Configure Role‑Based Access Control and encryption keys",
-          "Set up HubSpot API credentials and Phantombuster scraping parameters",
-          "Save configuration and verify connection status"
+          "Navigate to the web URL or open the mobile app",
+          "Select 'Sign Up' and fill registration form (email, password, role)",
+          "Submit form – Supabase Auth creates account and assigns role",
+          "Receive verification email and confirm",
+          "Log in with credentials to access role‑based dashboard"
         ],
-        "goal": "Establish secure system settings, user roles, and external integrations"
+        "goal": "Create a new account and gain authenticated access to the platform with appropriate permissions."
       },
       {
-        "flow_name": "Lead Acquisition & Import",
-        "actor": "operator_user",
+        "flow_name": "Task Creation & Assignment",
+        "actor": "primary_user (freelancer)",
         "steps": [
-          "Log in to the web portal",
-          "Open Lead Import module",
-          "Trigger daily Phantombuster scrape or upload CSV file",
-          "Map source fields to CRM fields",
-          "Run import job and confirm successful ingestion"
+          "From the dashboard, click 'Create Task'",
+          "Enter task details (title, description, due date, project link)",
+          "Select status (To‑Do) and optionally assign to a client project",
+          "Save task – task_management_module stores record in Postgres",
+          "System triggers notification_reminder_module to schedule deadline reminders"
         ],
-        "goal": "Bring up to 10k new prospect records into the platform each month"
+        "goal": "Create a new task linked to a client project and set up automated reminders."
       },
       {
-        "flow_name": "AI Lead Scoring & Prioritization",
-        "actor": "operator_user",
+        "flow_name": "Time Logging for a Task",
+        "actor": "primary_user (freelancer)",
         "steps": [
-          "Access Lead Scoring module",
-          "Review automatic SageMaker Autopilot scoring run on newly imported leads",
-          "Adjust scoring model parameters if needed",
-          "View prioritized leads on the Lead Prioritization dashboard",
-          "Tag or assign high‑score leads for outreach"
+          "Open a task detail view",
+          "Click 'Start Timer' or enter manual time entry",
+          "System records start time in time_logging_module",
+          "Click 'Stop Timer' or submit manual entry",
+          "Time log is saved and associated with the task"
         ],
-        "goal": "Generate AI‑driven scores and surface the most qualified prospects for follow‑up"
+        "goal": "Capture billable hours spent on a specific task."
       },
       {
-        "flow_name": "Automated Outreach Execution",
-        "actor": "operator_user",
+        "flow_name": "File Sharing within a Task or Chat",
+        "actor": "primary_user / counterpart_user",
         "steps": [
-          "Select a lead or lead list from the dashboard",
-          "Choose an email sequence (SendGrid) and optional SMS sequence (Twilio)",
-          "Customize message variables and schedule send time",
-          "Launch the outreach campaign",
-          "Monitor real‑time delivery and response status"
+          "Open task detail or chat window",
+          "Click 'Upload File' and select document",
+          "file_sharing_module uploads file to Supabase Storage and creates version record",
+          "File appears in the task attachments list or chat thread",
+          "Recipient downloads or views the file"
         ],
-        "goal": "Deliver personalized email/SMS sequences to qualified leads automatically"
+        "goal": "Exchange project documents securely and maintain version history."
       },
       {
-        "flow_name": "Reporting, Auditing & Compliance",
-        "actor": "admin_user",
+        "flow_name": "Real‑Time Chat & Deadline Notification",
+        "actor": "primary_user / counterpart_user",
         "steps": [
-          "Open Reporting Dashboard module",
-          "Review conversion metrics, outreach performance, and lead source attribution",
-          "Access Audit Logging to view all system actions and data changes",
-          "Process GDPR delete‑on‑request workflow for specific contacts",
-          "Export compliance reports for internal or external audit"
+          "Open the communication hub for a project",
+          "Send a message – real_time_chat_module broadcasts via Supabase Realtime",
+          "Receive instant message notification in UI",
+          "When a task deadline approaches, notification_reminder_module pushes in‑app and email alerts",
+          "User acknowledges or replies to the reminder"
         ],
-        "goal": "Provide visibility into campaign results, ensure traceability, and maintain regulatory compliance"
+        "goal": "Facilitate instant communication and keep users informed of upcoming deadlines."
       }
     ],
     "entry_points": [
-      "Web portal login page (username/password or SSO)",
-      "API token authentication for programmatic access",
-      "Direct link from HubSpot integration settings"
+      "Web browser accessing the platform URL (e.g., https://collab.example.com)",
+      "React Native mobile wrapper installed on iOS or Android devices",
+      "Direct deep link from email invitation or calendar reminder"
     ],
     "key_interactions": [
-      "User authentication and RBAC enforcement",
-      "Bidirectional sync with HubSpot CRM",
-      "Phantombuster prospect scraping and lead import",
-      "SageMaker Autopilot scoring engine execution",
-      "Email dispatch via SendGrid and SMS via Twilio",
-      "Real‑time dashboard updates for lead prioritization and reporting",
-      "Audit log generation for every data change or outreach action",
-      "Encryption handling via AWS KMS for data at rest and in transit",
-      "GDPR delete‑on‑request processing workflow"
+      "Authentication via Supabase Auth (sign‑up, login, role verification)",
+      "Task CRUD operations in task_management_module",
+      "Deadline scheduling and push/email delivery by notification_reminder_module",
+      "Message exchange through real_time_chat_module with realtime updates",
+      "File upload/download and version control via file_sharing_module",
+      "Start/stop timer and manual entry in time_logging_module"
     ]
   },
-  "timestamp": "2025-12-02T09:27:36.211Z"
+  "timestamp": "2025-12-02T11:23:08.121Z"
 }

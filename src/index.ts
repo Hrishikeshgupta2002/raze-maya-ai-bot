@@ -27,8 +27,11 @@ class RichCLI {
         console.log(chalk.gray("=".repeat(50)));
 
         const welcomeBox = boxen(
-            chalk.bold.white("🤖 Welcome to AI CTO - Your Universal PRD Schema Generator\n\n") +
-            chalk.white("Transform your ideas into comprehensive Product Requirements Documents with AI-powered analysis and intelligent scoping.\n\n") +
+            chalk.bold.white("🤖 AI CTO by begig - Your Universal PRD Schema Generator\n\n") +
+            chalk.white("Transform your ideas into comprehensive Product Requirements Documents with AI-powered analysis.\n\n") +
+            chalk.cyan("About begig:\n") +
+            chalk.white("begig is a freelancer tech marketplace connecting businesses with top technical talent.\n") +
+            chalk.white("This tool helps you define precise project scope so you can find the perfect developers and designers.\n\n") +
             chalk.cyan("✨ Features:\n") +
             chalk.white("  • Intelligent project scoping\n") +
             chalk.white("  • Universal PRD schema generation\n") +
@@ -313,7 +316,7 @@ async function startInteractiveChat() {
                         } else {
                             msgType = (msg as any).__type || (msg as any).type;
                         }
-                    } catch (e) {}
+                    } catch (e) { }
 
                     if (msgType === "ai" || msgType === "AIMessage" || msgType === "assistant") {
                         lastAIMessage = msg;

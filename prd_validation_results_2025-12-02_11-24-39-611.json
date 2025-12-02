@@ -1,0 +1,29 @@
+{
+  "is_complete": false,
+  "missing_requirements": [
+    "Time logging for tasks is listed as a Must‑Have feature in the transcript but is treated as Nice‑to‑Have in the PRD",
+    "Secure data storage via Supabase policies (mentioned in non‑functional requirements) is not addressed in the PRD"
+  ],
+  "inconsistencies": [
+    "Time logging classified as Nice‑to‑Have in the PRD despite being a Must‑Have in the transcript",
+    "The PRD includes duplicate feature entries (e.g., deadline reminders listed twice) that are not present in the transcript"
+  ],
+  "missing_actors": [],
+  "missing_features": [],
+  "missing_flows": [],
+  "unmarked_inferences": [
+    "All API calls require valid JWT",
+    "Email notifications require a verified domain",
+    "Token & Cost Management – No LLM or external token‑based APIs used (marked as inferred but not with brackets)",
+    "Assumed retry/back‑off strategies for SDK calls",
+    "Assumed fallback polling for realtime disconnects"
+  ],
+  "recommendations": [
+    "Reclassify Time Logging as a Must‑Have feature to align with the transcript",
+    "Add explicit mention of secure storage policies using Supabase in the security section",
+    "Mark all inferred statements with brackets [] as required by guidelines",
+    "Remove duplicate feature entries to avoid confusion",
+    "Ensure any assumptions or inferred details are clearly labeled as [inferred] or [assumed]"
+  ],
+  "coverage_score": 85
+}

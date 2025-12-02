@@ -1,613 +1,592 @@
 {
-  "project_name": "Entity Acquisition Automation Tool",
-  "problem_statement": "Achieve a minimum of 10 qualified interactions per month by automating data acquisition, AI‑based entity scoring, and communication sequences, with reporting for system users.",
-  "domain": "Marketplace",
-  "subdomain": "B2B Lead Generation for Tech Freelance Marketplace",
-  "product_type": "SaaS Lead Generation and Outreach Tool",
+  "project_name": "Generic Collaboration Platform",
+  "problem_statement": "Users need a simple, fast web application to create and track items, receive deadline reminders, log time, share documents, and communicate in real time with counterpart users.",
+  "domain": "SaaS",
+  "subdomain": "Freelance Project Management",
+  "product_type": "Web and mobile task management & communication app",
   "in_scope": {
     "must_have_features": [
       {
-        "feature": "Bidirectional HubSpot sync",
-        "module": "crm_sync_module",
+        "feature": "File sharing between freelancer and client",
+        "module": "file_sharing_module",
         "complexity": "Med",
-        "description": "Bidirectional HubSpot sync"
+        "description": "File sharing between freelancer and client"
       },
       {
-        "feature": "Automated daily lead imports",
-        "module": "lead_import_module",
+        "feature": "Deadline reminders and notifications",
+        "module": "notification_reminder_module",
+        "complexity": "Med",
+        "description": "Deadline reminders and notifications"
+      },
+      {
+        "feature": "Deadline reminders via in‑app push and email notifications",
+        "module": "notification_reminder_module",
+        "complexity": "Med",
+        "description": "Deadline reminders via in‑app push and email notifications"
+      },
+      {
+        "feature": "Client messaging and communication hub (real‑time chat)",
+        "module": "real_time_chat_module",
+        "complexity": "Med",
+        "description": "Client messaging and communication hub (real‑time chat)"
+      },
+      {
+        "feature": "Real‑time chat between freelancer and client (one‑to‑one)",
+        "module": "real_time_chat_module",
+        "complexity": "Med",
+        "description": "Real‑time chat between freelancer and client (one‑to‑one)"
+      },
+      {
+        "feature": "Create, edit, and delete tasks with status tracking (To‑Do, In‑Progress, Done)",
+        "module": "task_management_module",
         "complexity": "Low",
-        "description": "Automated daily lead imports"
+        "description": "Create, edit, and delete tasks with status tracking (To‑Do, In‑Progress, Done)"
       },
       {
-        "feature": "Prospect scraping via Phantombuster (10k leads/month)",
-        "module": "lead_import_module",
+        "feature": "Integration with Supabase services (Auth, Postgres, Storage, Realtime)",
+        "module": "task_management_module",
         "complexity": "High",
-        "description": "Prospect scraping via Phantombuster (10k leads/month)"
+        "description": "Integration with Supabase services (Auth, Postgres, Storage, Realtime)"
       },
       {
-        "feature": "AI‑based lead scoring using SageMaker Autopilot",
-        "module": "lead_scoring_module",
-        "complexity": "High",
-        "description": "AI‑based lead scoring using SageMaker Autopilot"
-      },
-      {
-        "feature": "Email outreach sequences via SendGrid",
-        "module": "outreach_email_module",
-        "complexity": "Med",
-        "description": "Email outreach sequences via SendGrid"
-      },
-      {
-        "feature": "Conversion reporting dashboard",
-        "module": "reporting_dashboard_module",
-        "complexity": "Med",
-        "description": "Conversion reporting dashboard"
-      },
-      {
-        "feature": "Lead prioritization dashboard",
-        "module": "reporting_dashboard_module",
-        "complexity": "Med",
-        "description": "Lead prioritization dashboard"
-      },
-      {
-        "feature": "Audit logging of all actions",
-        "module": "security_compliance_module",
+        "feature": "Task creation and status tracking",
+        "module": "task_management_module",
         "complexity": "Low",
-        "description": "Audit logging of all actions"
+        "description": "Task creation and status tracking"
       },
       {
-        "feature": "Encryption at rest and in transit (AWS KMS)",
-        "module": "security_compliance_module",
+        "feature": "User registration, login, and role‑based access (freelancer vs client)",
+        "module": "task_management_module",
         "complexity": "Med",
-        "description": "Encryption at rest and in transit (AWS KMS)"
-      },
-      {
-        "feature": "GDPR compliance (data handling, delete‑on‑request workflow)",
-        "module": "security_compliance_module",
-        "complexity": "Med",
-        "description": "GDPR compliance (data handling, delete‑on‑request workflow)"
-      },
-      {
-        "feature": "Role‑Based Access Control (Admin, SDR)",
-        "module": "security_compliance_module",
-        "complexity": "Low",
-        "description": "Role‑Based Access Control (Admin, SDR)"
+        "description": "User registration, login, and role‑based access (freelancer vs client)"
       }
     ],
     "nice_to_have_features": [
       {
-        "feature": "SMS outreach sequences via Twilio (optional)",
-        "module": "outreach_sms_module",
+        "feature": "Upload, download, and version files within a task or chat context",
+        "module": "file_sharing_module",
+        "complexity": "Med",
+        "description": "Upload, download, and version files within a task or chat context"
+      },
+      {
+        "feature": "Assign tasks to specific client projects and link time logs",
+        "module": "task_management_module",
+        "complexity": "Med",
+        "description": "Assign tasks to specific client projects and link time logs"
+      },
+      {
+        "feature": "Cross‑platform delivery (Web UI + React Native mobile wrapper)",
+        "module": "task_management_module",
+        "complexity": "High",
+        "description": "Cross‑platform delivery (Web UI + React Native mobile wrapper)"
+      },
+      {
+        "feature": "Log time spent on individual tasks (start/stop timer, manual entry)",
+        "module": "time_logging_module",
+        "complexity": "Med",
+        "description": "Log time spent on individual tasks (start/stop timer, manual entry)"
+      },
+      {
+        "feature": "Time logging for tasks",
+        "module": "time_logging_module",
         "complexity": "Low",
-        "description": "SMS outreach sequences via Twilio (optional)"
+        "description": "Time logging for tasks"
       }
     ]
   },
   "out_of_scope": [
-    "Custom AI model training beyond SageMaker Autopilot",
-    "Integration with CRMs other than HubSpot",
-    "Real‑time lead scoring (batch only)",
-    "Advanced predictive analytics beyond the provided dashboards"
+    "Advanced analytics dashboards",
+    "AI‑based task recommendation engine",
+    "Third‑party calendar integrations (Google, Outlook)",
+    "Multi‑language localization beyond English",
+    "Enterprise SSO / SAML support"
   ],
   "must_have_features": [
-    "Bidirectional HubSpot sync",
-    "Automated daily lead imports",
-    "Prospect scraping via Phantombuster (10k leads/month)",
-    "AI‑based lead scoring using SageMaker Autopilot",
-    "Email outreach sequences via SendGrid",
-    "Conversion reporting dashboard",
-    "Lead prioritization dashboard",
-    "Audit logging of all actions",
-    "Encryption at rest and in transit (AWS KMS)",
-    "GDPR compliance (data handling, delete‑on‑request workflow)",
-    "Role‑Based Access Control (Admin, SDR)"
+    "File sharing between freelancer and client",
+    "Deadline reminders and notifications",
+    "Deadline reminders via in‑app push and email notifications",
+    "Client messaging and communication hub (real‑time chat)",
+    "Real‑time chat between freelancer and client (one‑to‑one)",
+    "Create, edit, and delete tasks with status tracking (To‑Do, In‑Progress, Done)",
+    "Integration with Supabase services (Auth, Postgres, Storage, Realtime)",
+    "Task creation and status tracking",
+    "User registration, login, and role‑based access (freelancer vs client)"
   ],
   "nice_to_have_features": [
-    "SMS outreach sequences via Twilio (optional)"
+    "Upload, download, and version files within a task or chat context",
+    "Assign tasks to specific client projects and link time logs",
+    "Cross‑platform delivery (Web UI + React Native mobile wrapper)",
+    "Log time spent on individual tasks (start/stop timer, manual entry)",
+    "Time logging for tasks"
   ],
   "constraints": [
-    "Delivery must be completed within 3 months",
-    "Total budget limited to $20,000",
-    "Solution must operate within a cloud environment",
-    "All data must be encrypted at rest and in transit"
+    "Implementation timeline of 1 month",
+    "Support 1000+ daily active users with low latency responses",
+    "Secure data transmission (TLS) and storage policies",
+    "Dependence on external cloud services for authentication, database, storage, and real‑time messaging"
   ],
   "non_functional": [
-    "Performance: ingestion and scoring completed within 5 minutes of data receipt",
-    "Availability: 99.5% uptime",
-    "Security: encryption at rest and in transit, audit logging of all actions",
-    "Compliance: adherence to applicable data protection regulations and delete‑on‑request workflow",
-    "Scalability: handle growth in record volume without degradation"
+    "Performance: low latency, fast response times, support 1000+ daily active users",
+    "Security: encrypted transmission, role‑based access control, secure storage",
+    "Scalability: ability to add additional users and items without major redesign",
+    "Availability: high uptime through cloud service redundancy"
   ],
   "users": [
-    "admin_user",
-    "operator_user"
+    "primary_user",
+    "counterpart_user"
   ],
   "scope_v0_table": [
     {
-      "module": "crm_sync_module",
-      "feature": "Bidirectional HubSpot sync",
+      "module": "file_sharing_module",
+      "feature": "File sharing between freelancer and client",
       "priority": "Must",
       "complexity": "Med"
     },
     {
-      "module": "lead_import_module",
-      "feature": "Automated daily lead imports",
-      "priority": "Must",
-      "complexity": "Low"
-    },
-    {
-      "module": "lead_import_module",
-      "feature": "Prospect scraping via Phantombuster (10k leads/month)",
-      "priority": "Must",
-      "complexity": "High"
-    },
-    {
-      "module": "lead_scoring_module",
-      "feature": "AI‑based lead scoring using SageMaker Autopilot",
-      "priority": "Must",
-      "complexity": "High"
-    },
-    {
-      "module": "outreach_email_module",
-      "feature": "Email outreach sequences via SendGrid",
-      "priority": "Must",
-      "complexity": "Med"
-    },
-    {
-      "module": "outreach_sms_module",
-      "feature": "SMS outreach sequences via Twilio (optional)",
+      "module": "file_sharing_module",
+      "feature": "Upload, download, and version files within a task or chat context",
       "priority": "Nice",
+      "complexity": "Med"
+    },
+    {
+      "module": "notification_reminder_module",
+      "feature": "Deadline reminders and notifications",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "notification_reminder_module",
+      "feature": "Deadline reminders via in‑app push and email notifications",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "real_time_chat_module",
+      "feature": "Client messaging and communication hub (real‑time chat)",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "real_time_chat_module",
+      "feature": "Real‑time chat between freelancer and client (one‑to‑one)",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "task_management_module",
+      "feature": "Assign tasks to specific client projects and link time logs",
+      "priority": "Nice",
+      "complexity": "Med"
+    },
+    {
+      "module": "task_management_module",
+      "feature": "Create, edit, and delete tasks with status tracking (To‑Do, In‑Progress, Done)",
+      "priority": "Must",
       "complexity": "Low"
     },
     {
-      "module": "reporting_dashboard_module",
-      "feature": "Conversion reporting dashboard",
-      "priority": "Must",
-      "complexity": "Med"
+      "module": "task_management_module",
+      "feature": "Cross‑platform delivery (Web UI + React Native mobile wrapper)",
+      "priority": "Nice",
+      "complexity": "High"
     },
     {
-      "module": "reporting_dashboard_module",
-      "feature": "Lead prioritization dashboard",
+      "module": "task_management_module",
+      "feature": "Integration with Supabase services (Auth, Postgres, Storage, Realtime)",
       "priority": "Must",
-      "complexity": "Med"
+      "complexity": "High"
     },
     {
-      "module": "security_compliance_module",
-      "feature": "Audit logging of all actions",
+      "module": "task_management_module",
+      "feature": "Task creation and status tracking",
       "priority": "Must",
       "complexity": "Low"
     },
     {
-      "module": "security_compliance_module",
-      "feature": "Encryption at rest and in transit (AWS KMS)",
+      "module": "task_management_module",
+      "feature": "User registration, login, and role‑based access (freelancer vs client)",
       "priority": "Must",
       "complexity": "Med"
     },
     {
-      "module": "security_compliance_module",
-      "feature": "GDPR compliance (data handling, delete‑on‑request workflow)",
-      "priority": "Must",
+      "module": "time_logging_module",
+      "feature": "Log time spent on individual tasks (start/stop timer, manual entry)",
+      "priority": "Nice",
       "complexity": "Med"
     },
     {
-      "module": "security_compliance_module",
-      "feature": "Role‑Based Access Control (Admin, SDR)",
-      "priority": "Must",
+      "module": "time_logging_module",
+      "feature": "Time logging for tasks",
+      "priority": "Nice",
       "complexity": "Low"
     }
   ],
   "assumptions": [
-    "AWS account with necessary services (SageMaker, KMS, S3) is available",
-    "HubSpot API credentials and necessary permissions are provided",
-    "Phantombuster usage complies with target site terms of service",
-    "SendGrid and Twilio accounts (API keys) are provisioned",
-    "Compliance team will define GDPR delete‑on‑request workflow",
-    "Target of 10,000 leads/month is achievable with current scraping limits"
+    "Supabase will provide authentication, database, storage, and real‑time capabilities.",
+    "React Native wrapper will be used for mobile delivery without native code changes.",
+    "All users access the platform via modern browsers supporting WebSockets.",
+    "Roles are limited to two types: freelancer and client.",
+    "Initial deployment targets a single tenant (no multi‑tenant isolation)."
   ],
   "dependencies": [
-    "AWS infrastructure (SageMaker, KMS, IAM roles)",
-    "HubSpot API access for bidirectional sync",
-    "Phantombuster scripts and schedule",
-    "SendGrid API key for email outreach",
-    "Twilio API key for optional SMS outreach",
-    "Security review and approval for encryption and logging",
-    "Data schema agreement between system and external management platform"
+    "Supabase Auth for user registration and login.",
+    "Supabase Realtime for chat and notification push.",
+    "Supabase Storage for file upload/download.",
+    "PostgreSQL schema design for tasks, time logs, and notifications.",
+    "React (Web) and React Native (mobile) UI frameworks."
   ],
   "user_stories": [
-    "As an admin_user, I want to set up bidirectional HubSpot sync, so that contact and deal data stay consistent between our CRM and HubSpot in real time.",
-    "As an operator_user, I want to view AI‑based lead scores generated by SageMaker Autopilot, so that I can prioritize outreach to the highest‑value prospects.",
-    "As an operator_user, I want the system to run automated daily lead imports, so that my lead list is always up‑to‑date without manual effort.",
-    "As an operator_user, I want a lead prioritization dashboard that ranks leads by score and activity, so that I can focus my time on the most promising opportunities.",
-    "As an operator_user, I want to create and schedule email outreach sequences via SendGrid, so that I can automate personalized email campaigns at scale.",
-    "As an admin_user, I want a conversion reporting dashboard that visualizes funnel metrics, so that I can monitor campaign effectiveness and make data‑driven decisions.",
-    "As an admin_user, I want audit logging of all actions performed in the system, so that we have a complete trace for security reviews and compliance audits.",
-    "As an admin_user, I want role‑based access control (Admin, SDR) to be enforced, so that users only see and act on data appropriate to their responsibilities.",
-    "As an admin_user, I want all data to be encrypted at rest and in transit using AWS KMS, so that sensitive information is protected against unauthorized access.",
-    "As an operator_user, I want to launch SMS outreach sequences via Twilio, so that I can engage prospects through text messaging as an additional channel.",
-    "As an admin_user, I want a GDPR‑compliant delete‑on‑request workflow, so that we can promptly remove personal data when users exercise their rights.",
-    "As an admin_user, I want to configure prospect scraping via Phantombuster to collect up to 10,000 leads per month, so that we can continuously expand our prospect pool for outreach."
+    "As a primary_user, I want to create a new task with status To-Do, so that I can organize my work.",
+    "As a primary_user, I want to assign a task to a specific client project and link time logs, so that I can track effort per project.",
+    "As a primary_user, I want to log time on a task using a start/stop timer, so that I can accurately bill clients.",
+    "As a primary_user, I want to receive deadline reminders via in-app push notifications, so that I never miss a due date.",
+    "As a counterpart_user, I want to receive email notifications for upcoming task deadlines, so that I can plan my review schedule.",
+    "As a primary_user, I want to chat in real-time with the counterpart_user within a task, so that we can discuss details instantly.",
+    "As a primary_user, I want to upload a file to a task and have version control, so that the client can access the latest deliverable.",
+    "As a counterpart_user, I want to download the latest version of a file shared in a task, so that I can review the work."
   ],
   "layer0": {
-    "domain": "Marketplace",
-    "subdomain": "B2B Lead Generation for Tech Freelance Marketplace",
-    "product_type": "SaaS Lead Generation and Outreach Tool",
+    "domain": "SaaS",
+    "subdomain": "Freelance Project Management",
+    "product_type": "Web and mobile task management & communication app",
     "key_actors": [
-      "Admin",
-      "SDR (Sales Development Representative)",
-      "User (Decision Maker)",
-      "AI Lead Scoring Model (SageMaker Autopilot) (inferred from AI keywords)"
+      "Freelancer",
+      "Client",
+      "System (Supabase services)",
+      "Developer team"
     ],
     "key_problems": [
-      "Insufficient qualified conversations (target < 10 per month)",
-      "Manual prospecting is time‑consuming and error‑prone",
-      "No automated lead scoring or prioritization",
-      "Lack of integrated outreach and reporting for SDRs",
-      "Need to ensure GDPR compliance and data security"
+      "Freelancers lack a simple, fast tool to track tasks and communicate with clients",
+      "Existing solutions are either too heavyweight or missing real‑time collaboration features"
     ],
     "key_goals": [
-      "Automate prospect scraping to collect up to 10k leads/month via Phantombuster",
-      "Import leads daily and store them securely in AWS",
-      "Provide bidirectional sync with HubSpot CRM",
-      "Implement AI‑based lead scoring using SageMaker Autopilot (inferred from AI keywords) – rule‑based MVP initially",
-      "Create lead prioritization and conversion reporting dashboards",
-      "Enable email outreach sequences through SendGrid",
-      "Optionally support SMS outreach via Twilio",
-      "Maintain audit logging, RBAC (Admin, SDR), and encryption at rest/in transit (AWS KMS)",
-      "Achieve lead import and scoring within 5 minutes of ingestion and 99.5% system uptime",
-      "Deliver the MVP within 3 months and under a $20k budget"
+      "Enable task creation, status tracking, and deadline reminders",
+      "Provide real‑time chat between freelancer and client (inferred from AI keywords)",
+      "Allow file sharing within tasks and chat",
+      "Support time logging for accurate billing",
+      "Achieve low latency performance for 1000+ daily active users",
+      "Deliver both web UI and a thin React Native mobile wrapper"
     ],
     "constraints": [
-      "Timeline: 3 months",
-      "Budget: $20,000",
-      "Tech stack limited to Node.js, AWS (Aurora Serverless, KMS, Cognito, SageMaker (deferred), S3, CloudWatch), Phantombuster, HubSpot, SendGrid, optional Twilio",
-      "No existing system to integrate – full end‑to‑end build required",
-      "AI lead scoring is deferred to a later phase (inferred from AI keywords), but still listed as a Must‑Have for future releases",
-      "GDPR compliance must be built into data handling and delete‑on‑request workflow"
+      "Timeline of 1 month",
+      "Tech stack fixed to Supabase (Auth, Postgres, Storage, Realtime), React, React Native",
+      "No existing system to integrate with",
+      "Budget not specified but implied limited",
+      "Assumes reliable internet connectivity for all users"
     ],
     "hidden_motivations": [
-      "Reduce manual workload for SDRs and increase their productivity",
-      "Demonstrate AI capability to stakeholders for future expansion",
-      "Create a data foundation that can be leveraged for more advanced AI recommendations later",
-      "Position the freelance marketplace as a tech‑savvy, data‑driven platform to attract higher‑quality clients"
+      "Capture early‑adopter freelance market with a fast MVP",
+      "Leverage Supabase to minimize backend development effort",
+      "Validate product‑market fit quickly to reach 1000+ DAU"
     ],
     "conflicts": [
-      "AI‑based lead scoring is marked as a Must‑Have but is scheduled for a later phase, creating a contradiction between short‑term MVP scope and long‑term requirement",
-      "Budget of $20k may be insufficient for full SageMaker Autopilot model development and extensive third‑party API usage",
-      "Three‑month timeline is aggressive given the need for security reviews, GDPR compliance checks, and performance testing"
+      "High‑complexity real‑time chat (marked as high) must be delivered within a 1‑month timeline",
+      "Out‑of‑scope AI‑driven task suggestions vs AI detection flagging the system as AI‑powered"
     ],
     "timeline_mentions": [
-      "Overall project delivery: 3 months",
-      "Daily lead import schedule",
-      "Performance SLA: lead import and scoring within 5 minutes of ingestion",
-      "AI scoring implementation deferred to a later phase (no specific date provided)"
+      "Project must be delivered in 1 month"
     ],
     "risks": [
-      "Potential budget overrun due to AI model training and third‑party service costs",
-      "Delays in SageMaker model development could push AI scoring beyond the planned timeline",
-      "Integration failures with HubSpot or Phantombuster could halt lead flow",
-      "Non‑compliance with GDPR could result in legal penalties",
-      "Reliance on external services (Phantombuster, SendGrid, Twilio) may affect availability and SLA adherence",
-      "Performance targets may not be met if data volume or processing pipelines are not optimized"
+      "Tight schedule may lead to incomplete or low‑quality implementation of the communication hub",
+      "Reliance on Supabase Realtime and Storage could become a single point of failure",
+      "Scalability beyond 1000 daily active users not validated",
+      "Assumption of constant internet connectivity may exclude users with intermittent access",
+      "Limited to one‑to‑one freelancer‑client relationships; future multi‑freelancer collaboration will require re‑architecture"
     ],
-    "chronological_summary": "The project aims to build a SaaS Lead Generation and Outreach Tool for a tech freelance marketplace. The primary problem is the lack of at least 10 qualified conversations per month, caused by manual prospecting and no automated scoring. The solution starts with prospect scraping via Phantombuster to collect up to 10k leads each month, followed by automated daily imports into an AWS‑hosted datastore. A bidirectional sync with HubSpot CRM is required to keep contact data current. For the MVP, a rule‑based lead scoring system will be used, with a future AI‑based lead scoring model built on SageMaker Autopilot (inferred from AI keywords). Leads will be displayed on a prioritization dashboard, and conversion metrics will be tracked on a reporting dashboard. Email outreach sequences will be executed through SendGrid, and optional SMS outreach via Twilio may be added later. Security and compliance measures include audit logging, role‑based access control for Admins and SDRs, encryption at rest and in transit using AWS KMS, and full GDPR compliance with a delete‑on‑request workflow. Performance requirements dictate that lead import and scoring complete within 5 minutes of ingestion and the system maintain 99.5% uptime. The entire solution must be delivered within a 3‑month timeline and a $20k budget, using the specified tech stack. Key risks involve budget constraints, potential delays in AI model development, integration challenges, and compliance enforcement."
+    "chronological_summary": "Freelancers need a simple, fast web app to track tasks and communicate with clients efficiently. The primary actors are freelancers and clients. Must‑have features include task creation and status tracking, deadline reminders, real‑time chat (inferred from AI keywords), file sharing, and time logging. Non‑functional requirements call for low latency and support for 1000+ daily active users, with security via TLS and Supabase policies. The solution is a full end‑to‑end SaaS built on Supabase, React, and React Native, to be delivered in 1 month. Key assumptions are reliable internet for all users and that Supabase will handle authentication, database, storage, and realtime messaging without custom server code. Dependencies dictate that authentication, Supabase Realtime, and storage be set up before building the communication hub and file management. Out‑of‑scope items include advanced reporting, invoicing, calendar sync, multi‑client boards, AI‑driven suggestions, and offline‑first capabilities. Risks stem from the tight timeline versus the high complexity of the chat feature, reliance on a single backend provider, scalability concerns, and connectivity assumptions."
   },
   "layer1": {
-    "project_name": "Entity Acquisition Automation Tool",
-    "problem_statement": "Achieve a minimum of 10 qualified interactions per month by automating data acquisition, AI‑based entity scoring, and communication sequences, with reporting for system users.",
+    "project_name": "Generic Collaboration Platform",
+    "problem_statement": "Users need a simple, fast web application to create and track items, receive deadline reminders, log time, share documents, and communicate in real time with counterpart users.",
     "goals": [
-      "Automate acquisition of up to 10,000 records per month",
-      "Implement AI‑based scoring of acquired records",
-      "Provide bidirectional synchronization with an external management system",
-      "Enable automated email communication sequences and optional SMS sequences",
-      "Deliver dashboards for entity prioritization and conversion reporting",
-      "Ensure data encryption at rest and in transit",
-      "Maintain role‑based access control for system users",
-      "Meet performance targets for data ingestion and scoring within defined timeframes",
-      "Achieve 99.5% system availability"
+      "Enable creation, editing, and status tracking of items",
+      "Provide configurable deadline reminders and notifications",
+      "Support real‑time messaging between counterpart users",
+      "Allow document upload, download, and versioning within item contexts",
+      "Facilitate time logging for individual items"
     ],
-    "system_overview": "The system ingests records from an external acquisition service, stores them securely, synchronizes them with an external management platform, applies AI‑based scoring, and exposes prioritized views and communication workflows through user dashboards. Security, compliance, and performance controls are embedded throughout.",
+    "system_overview": "The system is a cross‑platform web and mobile application built on a cloud backend that offers authentication, data storage, real‑time messaging, and notification services. It exposes modules for user management, item management, time logging, notifications, messaging, and document handling.",
     "actors": [
-      "admin_user",
-      "operator_user"
+      "primary_user",
+      "counterpart_user"
     ],
     "constraints": [
-      "Delivery must be completed within 3 months",
-      "Total budget limited to $20,000",
-      "Solution must operate within a cloud environment",
-      "All data must be encrypted at rest and in transit"
+      "Implementation timeline of 1 month",
+      "Support 1000+ daily active users with low latency responses",
+      "Secure data transmission (TLS) and storage policies",
+      "Dependence on external cloud services for authentication, database, storage, and real‑time messaging"
     ],
     "risks": [
-      "Delay in integration of AI scoring component",
-      "Higher than expected data volume impacting performance",
-      "Failure of bidirectional synchronization with external platform",
-      "Non‑compliance with data protection regulations",
-      "Insufficient uptime affecting user productivity"
+      "Reliance on external cloud services may affect availability",
+      "Limited internet connectivity could degrade real‑time features",
+      "Single‑user per counterpart relationship restricts collaborative scaling",
+      "Performance may degrade if user count exceeds projected load"
     ],
     "assumptions": [
-      "External acquisition service can provide up to 10,000 records monthly",
-      "External management platform supports bidirectional data exchange",
-      "Users have reliable internet connectivity",
-      "AI scoring model can be trained with available data within the project timeline",
-      "Encryption services are available from the chosen cloud provider"
+      "All users have reliable internet connectivity for real‑time operations (inferred)",
+      "External cloud provider handles authentication, database, storage, and messaging without custom server development (assumed)",
+      "Email service for notifications is available via the cloud provider or a simple third‑party service (assumed)",
+      "Mobile application is a thin wrapper around the web codebase with no native feature divergence (assumed)"
     ],
     "non_functional": [
-      "Performance: ingestion and scoring completed within 5 minutes of data receipt",
-      "Availability: 99.5% uptime",
-      "Security: encryption at rest and in transit, audit logging of all actions",
-      "Compliance: adherence to applicable data protection regulations and delete‑on‑request workflow",
-      "Scalability: handle growth in record volume without degradation"
+      "Performance: low latency, fast response times, support 1000+ daily active users",
+      "Security: encrypted transmission, role‑based access control, secure storage",
+      "Scalability: ability to add additional users and items without major redesign",
+      "Availability: high uptime through cloud service redundancy"
     ],
     "out_of_scope": [
-      "Integration with optional SMS communication service beyond basic capability",
-      "Advanced AI scoring features beyond the initial rule‑based implementation",
-      "Support for additional external platforms beyond the primary management system",
-      "Custom on‑premise deployment options"
+      "Advanced analytics and reporting dashboards",
+      "Billing, invoicing, or payment processing features",
+      "Integration with external calendar services",
+      "Multi‑user collaboration beyond a single primary and counterpart user",
+      "AI‑driven suggestions or automated estimations",
+      "Offline‑first capabilities beyond basic caching"
     ]
   },
   "layer2": {
     "modules": [
-      "crm_sync_module",
-      "lead_import_module",
-      "lead_scoring_module",
-      "outreach_email_module",
-      "outreach_sms_module",
-      "reporting_dashboard_module",
-      "security_compliance_module"
+      "file_sharing_module",
+      "notification_reminder_module",
+      "real_time_chat_module",
+      "task_management_module",
+      "time_logging_module"
     ],
     "module_descriptions": {
-      "crm_sync_module": "Handles bidirectional synchronization of lead and contact data between the platform and HubSpot CRM, ensuring data consistency and status updates.",
-      "lead_import_module": "Automates daily scraping of prospects via Phantombuster and imports up to 10k leads into AWS storage, triggering downstream processing.",
-      "lead_scoring_module": "Applies rule‑based scoring to imported leads and provides a placeholder for future AI‑driven scoring using SageMaker Autopilot.",
-      "outreach_email_module": "Manages creation, scheduling, and execution of email outreach sequences through SendGrid, tracking opens and replies.",
-      "outreach_sms_module": "Enables optional SMS outreach campaigns via Twilio, including message templating and delivery status monitoring.",
-      "reporting_dashboard_module": "Aggregates lead conversion metrics and SDR performance data into visual dashboards for real‑time reporting and analysis.",
-      "security_compliance_module": "Implements audit logging, role‑based access control, encryption at rest/in transit, and GDPR‑compliant data handling and deletion workflows."
+      "file_sharing_module": "Handles uploading, storing, and retrieving project files within tasks and chat, leveraging Supabase Storage.",
+      "notification_reminder_module": "Generates deadline reminders and activity notifications to freelancers and clients via in‑app alerts and push notifications.",
+      "real_time_chat_module": "Provides one‑to‑one real‑time messaging between freelancer and client, using Supabase Realtime for low‑latency communication.",
+      "task_management_module": "Enables creation, assignment, status tracking, and deadline management of freelance tasks, with support for comments and tags.",
+      "time_logging_module": "Allows freelancers to log hours spent on tasks, producing billable time entries for client invoicing."
     }
   },
   "layer3": {
     "features": [
       {
-        "sentence_number": 15,
-        "sentence_text": "1. Prospect scraping via Phantombuster (10k leads/month)",
-        "feature": "Prospect scraping via Phantombuster (10k leads/month)",
-        "module": "lead_import_module"
+        "sentence_number": 1,
+        "sentence_text": "Task creation and status tracking",
+        "feature": "Task creation and status tracking",
+        "module": "task_management_module"
       },
       {
-        "sentence_number": 16,
-        "sentence_text": "2. Bidirectional HubSpot sync",
-        "feature": "Bidirectional HubSpot sync",
-        "module": "crm_sync_module"
+        "sentence_number": 2,
+        "sentence_text": "Deadline reminders and notifications",
+        "feature": "Deadline reminders and notifications",
+        "module": "notification_reminder_module"
       },
       {
-        "sentence_number": 17,
-        "sentence_text": "3. AI‑based lead scoring using SageMaker Autopilot (deferred to later phase, rule‑based for MVP)",
-        "feature": "AI‑based lead scoring using SageMaker Autopilot",
-        "module": "lead_scoring_module"
+        "sentence_number": 3,
+        "sentence_text": "Client messaging and communication hub (real‑time chat)",
+        "feature": "Client messaging and communication hub (real‑time chat)",
+        "module": "real_time_chat_module"
       },
       {
-        "sentence_number": 18,
-        "sentence_text": "4. Automated daily lead imports",
-        "feature": "Automated daily lead imports",
-        "module": "lead_import_module"
+        "sentence_number": 4,
+        "sentence_text": "File sharing between freelancer and client",
+        "feature": "File sharing between freelancer and client",
+        "module": "file_sharing_module"
       },
       {
-        "sentence_number": 19,
-        "sentence_text": "5. Lead prioritization dashboard",
-        "feature": "Lead prioritization dashboard",
-        "module": "reporting_dashboard_module"
+        "sentence_number": 5,
+        "sentence_text": "Time logging for tasks",
+        "feature": "Time logging for tasks",
+        "module": "time_logging_module"
       },
       {
-        "sentence_number": 20,
-        "sentence_text": "6. Email outreach sequences via SendGrid",
-        "feature": "Email outreach sequences via SendGrid",
-        "module": "outreach_email_module"
+        "sentence_number": 6,
+        "sentence_text": "User registration, login, and role‑based access (freelancer vs client)",
+        "feature": "User registration, login, and role‑based access (freelancer vs client)",
+        "module": "_unassigned"
       },
       {
-        "sentence_number": 21,
-        "sentence_text": "7. Conversion reporting dashboard",
-        "feature": "Conversion reporting dashboard",
-        "module": "reporting_dashboard_module"
+        "sentence_number": 7,
+        "sentence_text": "Create, edit, and delete tasks with status tracking (To‑Do, In‑Progress, Done)",
+        "feature": "Create, edit, and delete tasks with status tracking (To‑Do, In‑Progress, Done)",
+        "module": "task_management_module"
       },
       {
-        "sentence_number": 22,
-        "sentence_text": "8. Audit logging (all actions)",
-        "feature": "Audit logging of all actions",
-        "module": "security_compliance_module"
+        "sentence_number": 8,
+        "sentence_text": "Assign tasks to specific client projects and link time logs",
+        "feature": "Assign tasks to specific client projects and link time logs",
+        "module": "task_management_module"
       },
       {
-        "sentence_number": 23,
-        "sentence_text": "9. Role‑Based Access Control (Admin, SDR)",
-        "feature": "Role‑Based Access Control (Admin, SDR)",
-        "module": "security_compliance_module"
+        "sentence_number": 9,
+        "sentence_text": "Log time spent on individual tasks (start/stop timer, manual entry)",
+        "feature": "Log time spent on individual tasks (start/stop timer, manual entry)",
+        "module": "time_logging_module"
       },
       {
-        "sentence_number": 24,
-        "sentence_text": "10. Encryption at rest and in transit (AWS KMS)",
-        "feature": "Encryption at rest and in transit (AWS KMS)",
-        "module": "security_compliance_module"
+        "sentence_number": 10,
+        "sentence_text": "Deadline reminders via in‑app push and email notifications",
+        "feature": "Deadline reminders via in‑app push and email notifications",
+        "module": "notification_reminder_module"
       },
       {
-        "sentence_number": 26,
-        "sentence_text": "1. SMS outreach sequences via Twilio (optional)",
-        "feature": "SMS outreach sequences via Twilio (optional)",
-        "module": "outreach_sms_module"
+        "sentence_number": 11,
+        "sentence_text": "Real‑time chat between freelancer and client (one‑to‑one)",
+        "feature": "Real‑time chat between freelancer and client (one‑to‑one)",
+        "module": "real_time_chat_module"
       },
       {
-        "sentence_number": 29,
-        "sentence_text": "Security: Encryption at rest and in transit (AWS KMS), Audit logging of all actions, Role‑Based Access Control (Admin, SDR), GDPR compliance (data handling, delete‑on‑request workflow)",
-        "feature": "GDPR compliance (data handling, delete‑on‑request workflow)",
-        "module": "security_compliance_module"
+        "sentence_number": 12,
+        "sentence_text": "Upload, download, and version files within a task or chat context",
+        "feature": "Upload, download, and version files within a task or chat context",
+        "module": "file_sharing_module"
+      },
+      {
+        "sentence_number": 13,
+        "sentence_text": "Cross‑platform delivery (Web UI + React Native mobile wrapper)",
+        "feature": "Cross‑platform delivery (Web UI + React Native mobile wrapper)",
+        "module": "_unassigned"
+      },
+      {
+        "sentence_number": 14,
+        "sentence_text": "Integration with Supabase services (Auth, Postgres, Storage, Realtime)",
+        "feature": "Integration with Supabase services (Auth, Postgres, Storage, Realtime)",
+        "module": "_unassigned"
       }
     ]
   },
   "layer4": {
     "user_stories": [
       {
-        "story": "As an admin_user, I want to set up bidirectional HubSpot sync, so that contact and deal data stay consistent between our CRM and HubSpot in real time.",
-        "actor": "admin_user",
-        "module": "crm_sync_module",
-        "feature_reference": "Bidirectional HubSpot sync"
+        "story": "As a primary_user, I want to create a new task with status To-Do, so that I can organize my work.",
+        "actor": "primary_user",
+        "module": "task_management_module",
+        "feature_reference": "Create, edit, and delete tasks with status tracking (To‑Do, In‑Progress, Done)"
       },
       {
-        "story": "As an operator_user, I want to view AI‑based lead scores generated by SageMaker Autopilot, so that I can prioritize outreach to the highest‑value prospects.",
-        "actor": "operator_user",
-        "module": "lead_scoring_module",
-        "feature_reference": "AI‑based lead scoring using SageMaker Autopilot"
+        "story": "As a primary_user, I want to assign a task to a specific client project and link time logs, so that I can track effort per project.",
+        "actor": "primary_user",
+        "module": "task_management_module",
+        "feature_reference": "Assign tasks to specific client projects and link time logs"
       },
       {
-        "story": "As an operator_user, I want the system to run automated daily lead imports, so that my lead list is always up‑to‑date without manual effort.",
-        "actor": "operator_user",
-        "module": "lead_import_module",
-        "feature_reference": "Automated daily lead imports"
+        "story": "As a primary_user, I want to log time on a task using a start/stop timer, so that I can accurately bill clients.",
+        "actor": "primary_user",
+        "module": "time_logging_module",
+        "feature_reference": "Log time spent on individual tasks (start/stop timer, manual entry)"
       },
       {
-        "story": "As an operator_user, I want a lead prioritization dashboard that ranks leads by score and activity, so that I can focus my time on the most promising opportunities.",
-        "actor": "operator_user",
-        "module": "reporting_dashboard_module",
-        "feature_reference": "Lead prioritization dashboard"
+        "story": "As a primary_user, I want to receive deadline reminders via in-app push notifications, so that I never miss a due date.",
+        "actor": "primary_user",
+        "module": "notification_reminder_module",
+        "feature_reference": "Deadline reminders via in‑app push and email notifications"
       },
       {
-        "story": "As an operator_user, I want to create and schedule email outreach sequences via SendGrid, so that I can automate personalized email campaigns at scale.",
-        "actor": "operator_user",
-        "module": "outreach_email_module",
-        "feature_reference": "Email outreach sequences via SendGrid"
+        "story": "As a counterpart_user, I want to receive email notifications for upcoming task deadlines, so that I can plan my review schedule.",
+        "actor": "counterpart_user",
+        "module": "notification_reminder_module",
+        "feature_reference": "Deadline reminders and notifications"
       },
       {
-        "story": "As an admin_user, I want a conversion reporting dashboard that visualizes funnel metrics, so that I can monitor campaign effectiveness and make data‑driven decisions.",
-        "actor": "admin_user",
-        "module": "reporting_dashboard_module",
-        "feature_reference": "Conversion reporting dashboard"
+        "story": "As a primary_user, I want to chat in real-time with the counterpart_user within a task, so that we can discuss details instantly.",
+        "actor": "primary_user",
+        "module": "real_time_chat_module",
+        "feature_reference": "Real‑time chat between freelancer and client (one‑to‑one)"
       },
       {
-        "story": "As an admin_user, I want audit logging of all actions performed in the system, so that we have a complete trace for security reviews and compliance audits.",
-        "actor": "admin_user",
-        "module": "security_compliance_module",
-        "feature_reference": "Audit logging of all actions"
+        "story": "As a primary_user, I want to upload a file to a task and have version control, so that the client can access the latest deliverable.",
+        "actor": "primary_user",
+        "module": "file_sharing_module",
+        "feature_reference": "Upload, download, and version files within a task or chat context"
       },
       {
-        "story": "As an admin_user, I want role‑based access control (Admin, SDR) to be enforced, so that users only see and act on data appropriate to their responsibilities.",
-        "actor": "admin_user",
-        "module": "security_compliance_module",
-        "feature_reference": "Role‑Based Access Control (Admin, SDR)"
-      },
-      {
-        "story": "As an admin_user, I want all data to be encrypted at rest and in transit using AWS KMS, so that sensitive information is protected against unauthorized access.",
-        "actor": "admin_user",
-        "module": "security_compliance_module",
-        "feature_reference": "Encryption at rest and in transit (AWS KMS)"
-      },
-      {
-        "story": "As an operator_user, I want to launch SMS outreach sequences via Twilio, so that I can engage prospects through text messaging as an additional channel.",
-        "actor": "operator_user",
-        "module": "outreach_sms_module",
-        "feature_reference": "SMS outreach sequences via Twilio (optional)"
-      },
-      {
-        "story": "As an admin_user, I want a GDPR‑compliant delete‑on‑request workflow, so that we can promptly remove personal data when users exercise their rights.",
-        "actor": "admin_user",
-        "module": "security_compliance_module",
-        "feature_reference": "GDPR compliance (data handling, delete‑on‑request workflow)"
-      },
-      {
-        "story": "As an admin_user, I want to configure prospect scraping via Phantombuster to collect up to 10,000 leads per month, so that we can continuously expand our prospect pool for outreach.",
-        "actor": "admin_user",
-        "module": "lead_import_module",
-        "feature_reference": "Prospect scraping via Phantombuster (10k leads/month)"
+        "story": "As a counterpart_user, I want to download the latest version of a file shared in a task, so that I can review the work.",
+        "actor": "counterpart_user",
+        "module": "file_sharing_module",
+        "feature_reference": "Upload, download, and version files within a task or chat context"
       }
     ]
   },
   "user_flow": {
-    "overview": "The Entity Acquisition Automation Tool synchronizes with HubSpot, scrapes prospects, imports and scores leads using AI, prioritizes them on a dashboard, and runs automated email/SMS outreach sequences, while providing reporting, audit logging, and compliance controls for admin and operator users.",
+    "overview": "The platform enables freelancers and clients to register, log in, and collaborate on projects through task management, time logging, file sharing, and real‑time chat, with automated deadline reminders delivered via in‑app and email notifications.",
     "primary_flows": [
       {
-        "flow_name": "System Configuration",
-        "actor": "admin_user",
+        "flow_name": "User Registration & Login",
+        "actor": "primary_user / counterpart_user",
         "steps": [
-          "Log in via SSO or credentials",
-          "Navigate to Settings > Security & Compliance",
-          "Configure Role‑Based Access Control and encryption keys",
-          "Set up HubSpot API credentials and Phantombuster scraping parameters",
-          "Save configuration and verify connection status"
+          "Navigate to the web URL or open the mobile app",
+          "Select 'Sign Up' and fill registration form (email, password, role)",
+          "Submit form – Supabase Auth creates account and assigns role",
+          "Receive verification email and confirm",
+          "Log in with credentials to access role‑based dashboard"
         ],
-        "goal": "Establish secure system settings, user roles, and external integrations"
+        "goal": "Create a new account and gain authenticated access to the platform with appropriate permissions."
       },
       {
-        "flow_name": "Lead Acquisition & Import",
-        "actor": "operator_user",
+        "flow_name": "Task Creation & Assignment",
+        "actor": "primary_user (freelancer)",
         "steps": [
-          "Log in to the web portal",
-          "Open Lead Import module",
-          "Trigger daily Phantombuster scrape or upload CSV file",
-          "Map source fields to CRM fields",
-          "Run import job and confirm successful ingestion"
+          "From the dashboard, click 'Create Task'",
+          "Enter task details (title, description, due date, project link)",
+          "Select status (To‑Do) and optionally assign to a client project",
+          "Save task – task_management_module stores record in Postgres",
+          "System triggers notification_reminder_module to schedule deadline reminders"
         ],
-        "goal": "Bring up to 10k new prospect records into the platform each month"
+        "goal": "Create a new task linked to a client project and set up automated reminders."
       },
       {
-        "flow_name": "AI Lead Scoring & Prioritization",
-        "actor": "operator_user",
+        "flow_name": "Time Logging for a Task",
+        "actor": "primary_user (freelancer)",
         "steps": [
-          "Access Lead Scoring module",
-          "Review automatic SageMaker Autopilot scoring run on newly imported leads",
-          "Adjust scoring model parameters if needed",
-          "View prioritized leads on the Lead Prioritization dashboard",
-          "Tag or assign high‑score leads for outreach"
+          "Open a task detail view",
+          "Click 'Start Timer' or enter manual time entry",
+          "System records start time in time_logging_module",
+          "Click 'Stop Timer' or submit manual entry",
+          "Time log is saved and associated with the task"
         ],
-        "goal": "Generate AI‑driven scores and surface the most qualified prospects for follow‑up"
+        "goal": "Capture billable hours spent on a specific task."
       },
       {
-        "flow_name": "Automated Outreach Execution",
-        "actor": "operator_user",
+        "flow_name": "File Sharing within a Task or Chat",
+        "actor": "primary_user / counterpart_user",
         "steps": [
-          "Select a lead or lead list from the dashboard",
-          "Choose an email sequence (SendGrid) and optional SMS sequence (Twilio)",
-          "Customize message variables and schedule send time",
-          "Launch the outreach campaign",
-          "Monitor real‑time delivery and response status"
+          "Open task detail or chat window",
+          "Click 'Upload File' and select document",
+          "file_sharing_module uploads file to Supabase Storage and creates version record",
+          "File appears in the task attachments list or chat thread",
+          "Recipient downloads or views the file"
         ],
-        "goal": "Deliver personalized email/SMS sequences to qualified leads automatically"
+        "goal": "Exchange project documents securely and maintain version history."
       },
       {
-        "flow_name": "Reporting, Auditing & Compliance",
-        "actor": "admin_user",
+        "flow_name": "Real‑Time Chat & Deadline Notification",
+        "actor": "primary_user / counterpart_user",
         "steps": [
-          "Open Reporting Dashboard module",
-          "Review conversion metrics, outreach performance, and lead source attribution",
-          "Access Audit Logging to view all system actions and data changes",
-          "Process GDPR delete‑on‑request workflow for specific contacts",
-          "Export compliance reports for internal or external audit"
+          "Open the communication hub for a project",
+          "Send a message – real_time_chat_module broadcasts via Supabase Realtime",
+          "Receive instant message notification in UI",
+          "When a task deadline approaches, notification_reminder_module pushes in‑app and email alerts",
+          "User acknowledges or replies to the reminder"
         ],
-        "goal": "Provide visibility into campaign results, ensure traceability, and maintain regulatory compliance"
+        "goal": "Facilitate instant communication and keep users informed of upcoming deadlines."
       }
     ],
     "entry_points": [
-      "Web portal login page (username/password or SSO)",
-      "API token authentication for programmatic access",
-      "Direct link from HubSpot integration settings"
+      "Web browser accessing the platform URL (e.g., https://collab.example.com)",
+      "React Native mobile wrapper installed on iOS or Android devices",
+      "Direct deep link from email invitation or calendar reminder"
     ],
     "key_interactions": [
-      "User authentication and RBAC enforcement",
-      "Bidirectional sync with HubSpot CRM",
-      "Phantombuster prospect scraping and lead import",
-      "SageMaker Autopilot scoring engine execution",
-      "Email dispatch via SendGrid and SMS via Twilio",
-      "Real‑time dashboard updates for lead prioritization and reporting",
-      "Audit log generation for every data change or outreach action",
-      "Encryption handling via AWS KMS for data at rest and in transit",
-      "GDPR delete‑on‑request processing workflow"
+      "Authentication via Supabase Auth (sign‑up, login, role verification)",
+      "Task CRUD operations in task_management_module",
+      "Deadline scheduling and push/email delivery by notification_reminder_module",
+      "Message exchange through real_time_chat_module with realtime updates",
+      "File upload/download and version control via file_sharing_module",
+      "Start/stop timer and manual entry in time_logging_module"
     ]
   },
   "business_rules": {
     "rules": [
-      "Generate at least 10 qualified conversations per month",
-      "Scrape up to 10,000 leads per month via Phantombuster",
-      "Lead import and scoring must complete within 5 minutes of ingestion (scrape → store ≤2 min, scoring ≤1 min, dashboard refresh ≤2 min)",
-      "System uptime must be 99.5% monthly",
-      "All data must be encrypted at rest and in transit using AWS KMS",
-      "Audit logging of all actions is required",
-      "Role‑Based Access Control must enforce Admin and SDR permissions",
-      "GDPR compliance must be enforced, including delete‑on‑request workflow",
-      "Only HubSpot is supported as CRM integration",
-      "AI‑based lead scoring using SageMaker Autopilot is deferred; MVP uses rule‑based scoring"
+      "Role‑based access control differentiates Freelancer and Client permissions (inferred from User & Access Management module).",
+      "MVP supports a single freelancer per client; multi‑freelancer collaboration is deferred (explicit).",
+      "All users must have reliable internet connectivity for real‑time features (assumption).",
+      "Supabase handles authentication, database, storage, and realtime messaging without custom server development (assumption).",
+      "Deadline reminders are sent via in‑app push and email notifications (explicit).",
+      "File uploads are versioned and associated with a specific task or chat context (explicit).",
+      "Email service for notifications is provided by Supabase or a simple third‑party provider (assumption).",
+      "Mobile app is a thin React Native wrapper around the same web codebase with no native feature divergence (assumption)."
     ],
     "notes": ""
   },
@@ -615,456 +594,504 @@
     "entities": [
       {
         "name": "User",
-        "description": "System user, either Admin or SDR",
+        "description": "Represents a freelancer or client.",
         "fields": [
           {
-            "name": "user_id",
-            "type": "UUID",
+            "name": "id",
+            "type": "uuid",
             "description": "Primary key"
-          },
-          {
-            "name": "email",
-            "type": "string",
-            "description": "User email address"
-          },
-          {
-            "name": "role",
-            "type": "enum",
-            "description": "Admin or SDR"
-          },
-          {
-            "name": "created_at",
-            "type": "timestamp",
-            "description": "Record creation time"
-          }
-        ]
-      },
-      {
-        "name": "Lead",
-        "description": "Prospect data scraped from the web",
-        "fields": [
-          {
-            "name": "lead_id",
-            "type": "UUID",
-            "description": "Primary key"
-          },
-          {
-            "name": "source_url",
-            "type": "string",
-            "description": "URL where lead was scraped"
           },
           {
             "name": "name",
             "type": "string",
-            "description": "Prospect name"
+            "description": "Full name"
           },
           {
             "name": "email",
             "type": "string",
-            "description": "Prospect email"
+            "description": "Login email"
           },
           {
-            "name": "company",
-            "type": "string",
-            "description": "Prospect company"
-          },
-          {
-            "name": "scraped_at",
-            "type": "timestamp",
-            "description": "When the lead was scraped"
-          },
-          {
-            "name": "status",
+            "name": "role",
             "type": "enum",
-            "description": "e.g., new, contacted, qualified, converted"
+            "description": "Freelancer or Client"
           },
           {
-            "name": "assigned_to",
-            "type": "UUID",
-            "description": "FK to User (SDR)"
-          },
-          {
-            "name": "score",
-            "type": "float",
-            "description": "Lead score (rule‑based or AI)"
-          },
-          {
-            "name": "deleted",
-            "type": "boolean",
-            "description": "GDPR delete‑on‑request flag"
+            "name": "created_at",
+            "type": "timestamp",
+            "description": "Account creation time"
           }
         ]
       },
       {
-        "name": "OutreachSequence",
-        "description": "Email or SMS sequence configured for a lead",
+        "name": "Task",
+        "description": "Work item created by a freelancer for a client.",
         "fields": [
           {
-            "name": "sequence_id",
-            "type": "UUID",
+            "name": "id",
+            "type": "uuid",
             "description": "Primary key"
           },
           {
-            "name": "lead_id",
-            "type": "UUID",
-            "description": "FK to Lead"
-          },
-          {
-            "name": "type",
-            "type": "enum",
-            "description": "email or sms"
-          },
-          {
-            "name": "step_number",
-            "type": "int",
-            "description": "Order of the step"
-          },
-          {
-            "name": "template_id",
+            "name": "title",
             "type": "string",
-            "description": "Reference to email/SMS template"
+            "description": "Short description"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "description": "Detailed description"
+          },
+          {
+            "name": "status",
+            "type": "enum",
+            "description": "To‑Do, In‑Progress, Done"
+          },
+          {
+            "name": "deadline",
+            "type": "timestamp",
+            "description": "Due date/time"
+          },
+          {
+            "name": "freelancer_id",
+            "type": "uuid",
+            "description": "Owner (Freelancer)"
+          },
+          {
+            "name": "client_id",
+            "type": "uuid",
+            "description": "Associated client"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "description": "Creation time"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp",
+            "description": "Last update time"
+          }
+        ]
+      },
+      {
+        "name": "TimeLog",
+        "description": "Log of time spent on a task.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "description": "Primary key"
+          },
+          {
+            "name": "task_id",
+            "type": "uuid",
+            "description": "Related task"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid",
+            "description": "User who logged time"
+          },
+          {
+            "name": "start_time",
+            "type": "timestamp",
+            "description": "Timer start"
+          },
+          {
+            "name": "end_time",
+            "type": "timestamp",
+            "description": "Timer end"
+          },
+          {
+            "name": "duration_minutes",
+            "type": "integer",
+            "description": "Calculated duration"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "description": "Log creation time"
+          }
+        ]
+      },
+      {
+        "name": "Chat",
+        "description": "One‑to‑one real‑time conversation between a freelancer and a client.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "description": "Primary key"
+          },
+          {
+            "name": "freelancer_id",
+            "type": "uuid",
+            "description": "Participant"
+          },
+          {
+            "name": "client_id",
+            "type": "uuid",
+            "description": "Participant"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "description": "Conversation start"
+          }
+        ]
+      },
+      {
+        "name": "Message",
+        "description": "Individual chat message.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "description": "Primary key"
+          },
+          {
+            "name": "chat_id",
+            "type": "uuid",
+            "description": "Parent chat"
+          },
+          {
+            "name": "sender_id",
+            "type": "uuid",
+            "description": "Message author"
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "description": "Message body"
           },
           {
             "name": "sent_at",
             "type": "timestamp",
-            "description": "When the step was sent"
-          },
-          {
-            "name": "status",
-            "type": "enum",
-            "description": "pending, sent, failed"
+            "description": "Send time"
           }
         ]
       },
       {
-        "name": "AuditLog",
-        "description": "Record of system actions for compliance",
+        "name": "File",
+        "description": "Document uploaded within a task or chat context.",
         "fields": [
           {
-            "name": "log_id",
-            "type": "UUID",
+            "name": "id",
+            "type": "uuid",
+            "description": "Primary key"
+          },
+          {
+            "name": "uploader_id",
+            "type": "uuid",
+            "description": "User who uploaded"
+          },
+          {
+            "name": "task_id",
+            "type": "uuid",
+            "description": "(optional) Associated task"
+          },
+          {
+            "name": "chat_id",
+            "type": "uuid",
+            "description": "(optional) Associated chat"
+          },
+          {
+            "name": "filename",
+            "type": "string",
+            "description": "Original file name"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Supabase storage URL"
+          },
+          {
+            "name": "version",
+            "type": "integer",
+            "description": "Version number"
+          },
+          {
+            "name": "uploaded_at",
+            "type": "timestamp",
+            "description": "Upload time"
+          }
+        ]
+      },
+      {
+        "name": "Notification",
+        "description": "System‑generated alerts for users.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
             "description": "Primary key"
           },
           {
             "name": "user_id",
-            "type": "UUID",
-            "description": "User performing the action"
+            "type": "uuid",
+            "description": "Recipient"
           },
           {
-            "name": "action",
-            "type": "string",
-            "description": "Description of the action"
+            "name": "type",
+            "type": "enum",
+            "description": "e.g., deadline, message, file"
           },
           {
-            "name": "entity_type",
-            "type": "string",
-            "description": "Entity affected"
+            "name": "payload",
+            "type": "json",
+            "description": "Context data"
           },
           {
-            "name": "entity_id",
-            "type": "UUID",
-            "description": "ID of the affected entity"
-          },
-          {
-            "name": "timestamp",
+            "name": "sent_at",
             "type": "timestamp",
-            "description": "When the action occurred"
+            "description": "Dispatch time"
           },
           {
-            "name": "ip_address",
-            "type": "string",
-            "description": "Source IP (optional)"
+            "name": "channel",
+            "type": "enum",
+            "description": "in‑app, email, push"
           }
         ]
       }
     ],
     "relationships": [
       {
-        "from_entity": "Lead",
-        "to_entity": "User",
-        "relationship_type": "many-to-one",
-        "description": "Lead assigned to an SDR"
+        "from_entity": "User",
+        "to_entity": "Task",
+        "relationship_type": "one-to-many",
+        "description": "Freelancer creates tasks; client is linked to tasks"
       },
       {
-        "from_entity": "OutreachSequence",
-        "to_entity": "Lead",
-        "relationship_type": "many-to-one",
-        "description": "Sequence belongs to a lead"
+        "from_entity": "Task",
+        "to_entity": "TimeLog",
+        "relationship_type": "one-to-many",
+        "description": "Multiple time logs per task"
       },
       {
-        "from_entity": "AuditLog",
-        "to_entity": "User",
-        "relationship_type": "many-to-one",
-        "description": "Log entry records the acting user"
+        "from_entity": "User",
+        "to_entity": "TimeLog",
+        "relationship_type": "one-to-many",
+        "description": "User logs time"
       },
       {
-        "from_entity": "AuditLog",
-        "to_entity": "Lead",
-        "relationship_type": "optional",
-        "description": "Log may reference a lead"
+        "from_entity": "User",
+        "to_entity": "Chat",
+        "relationship_type": "one-to-many",
+        "description": "User participates in chats"
+      },
+      {
+        "from_entity": "Chat",
+        "to_entity": "Message",
+        "relationship_type": "one-to-many",
+        "description": "Chat contains messages"
+      },
+      {
+        "from_entity": "User",
+        "to_entity": "Message",
+        "relationship_type": "one-to-many",
+        "description": "User sends messages"
+      },
+      {
+        "from_entity": "Task",
+        "to_entity": "File",
+        "relationship_type": "one-to-many",
+        "description": "Files can be attached to tasks"
+      },
+      {
+        "from_entity": "Chat",
+        "to_entity": "File",
+        "relationship_type": "one-to-many",
+        "description": "Files can be shared in chats"
+      },
+      {
+        "from_entity": "User",
+        "to_entity": "Notification",
+        "relationship_type": "one-to-many",
+        "description": "User receives notifications"
       }
     ]
   },
   "system_architecture": {
     "components": [
       {
-        "name": "Phantombuster Scraper",
-        "type": "external_service",
-        "description": "Scrapes prospect data from target sites"
+        "name": "Web UI",
+        "type": "frontend",
+        "description": "React web application"
       },
       {
-        "name": "Ingestion Service",
-        "type": "nodejs_microservice",
-        "description": "Processes scraped data, stores in Aurora"
+        "name": "Mobile Wrapper",
+        "type": "frontend",
+        "description": "React Native thin wrapper around web code"
       },
       {
-        "name": "AWS Aurora Serverless",
+        "name": "Supabase Auth",
+        "type": "service",
+        "description": "User registration, login, and role‑based access"
+      },
+      {
+        "name": "Supabase Postgres",
         "type": "database",
-        "description": "Primary relational store for leads, users, sequences"
+        "description": "Stores Users, Tasks, TimeLogs, Chats, Messages, Files, Notifications"
       },
       {
-        "name": "Rule‑Based Scoring Engine",
-        "type": "nodejs_service",
-        "description": "Applies rule‑based lead scoring (MVP)"
+        "name": "Supabase Storage",
+        "type": "service",
+        "description": "File storage with versioning"
       },
       {
-        "name": "SageMaker Autopilot Scoring",
-        "type": "aws_service",
-        "description": "Deferred AI scoring component"
+        "name": "Supabase Realtime",
+        "type": "service",
+        "description": "Real‑time messaging for chat and notifications"
       },
       {
-        "name": "HubSpot Sync Service",
-        "type": "nodejs_microservice",
-        "description": "Bidirectional sync with HubSpot"
+        "name": "Email/Push Notification Service",
+        "type": "integration",
+        "description": "Sends email and in‑app push alerts (via Supabase or third‑party)"
       },
       {
-        "name": "SendGrid Email Service",
-        "type": "external_service",
-        "description": "Sends email outreach"
-      },
-      {
-        "name": "Twilio SMS Service",
-        "type": "external_service",
-        "description": "Optional SMS outreach"
-      },
-      {
-        "name": "Dashboard UI",
-        "type": "web_app",
-        "description": "Lead prioritization and conversion reporting"
-      },
-      {
-        "name": "AWS Cognito",
-        "type": "auth_service",
-        "description": "User authentication and RBAC"
-      },
-      {
-        "name": "AWS KMS",
-        "type": "security_service",
-        "description": "Encryption at rest and in transit"
-      },
-      {
-        "name": "Audit Logging Service",
-        "type": "nodejs_service",
-        "description": "Writes audit records to Aurora"
-      },
-      {
-        "name": "CloudWatch Monitoring",
-        "type": "monitoring_service",
-        "description": "Metrics, alerts, uptime tracking"
+        "name": "API Gateway (Supabase client SDK)",
+        "type": "api",
+        "description": "Client‑side SDK calls to Supabase services"
       }
     ],
-    "data_flow": "Phantombuster scrapes leads → Ingestion Service stores raw leads in Aurora → Daily import job triggers Rule‑Based Scoring Engine (or SageMaker later) → Scores are written back to Lead records → Dashboard reads scored leads for prioritization → SDR initiates Outreach Sequences → SendGrid/Twilio send messages → HubSpot Sync Service updates HubSpot contacts and activities → Audit Logging Service records each action; CloudWatch monitors performance and uptime.",
+    "data_flow": "User actions in Web UI or Mobile Wrapper invoke Supabase client SDK → Auth validates session → CRUD operations on Postgres tables → Realtime pushes updates to other clients (chat, task status, notifications) → Storage handles file uploads/downloads → Notification service dispatches email/push based on events.",
     "messaging": [
-      "REST API",
-      "Webhooks",
-      "Event‑driven (inferred via SQS or SNS)"
+      "Pub/Sub via Supabase Realtime for chat messages and live task updates",
+      "Push/email notifications for deadlines and new messages"
     ],
     "integrations": [
       {
-        "name": "Phantombuster",
-        "type": "scraping_api",
-        "description": "Provides prospect data"
+        "name": "Supabase",
+        "type": "backend-as-a-service",
+        "description": "Auth, Postgres, Storage, Realtime"
       },
       {
-        "name": "HubSpot",
-        "type": "crm_api",
-        "description": "Bidirectional contact and activity sync"
+        "name": "Email Provider",
+        "type": "third‑party",
+        "description": "SMTP or API used by Supabase for email notifications (assumed)"
       },
       {
-        "name": "SendGrid",
-        "type": "email_api",
-        "description": "Email outreach delivery"
-      },
-      {
-        "name": "Twilio",
-        "type": "sms_api",
-        "description": "Optional SMS outreach"
-      },
-      {
-        "name": "SageMaker Autopilot",
-        "type": "ml_service",
-        "description": "AI lead scoring (deferred)"
-      },
-      {
-        "name": "AWS KMS",
-        "type": "encryption_service",
-        "description": "Data encryption"
+        "name": "Push Notification Service",
+        "type": "built‑in",
+        "description": "In‑app push via Supabase Realtime or browser notifications"
       }
     ]
   },
   "notifications": {
     "notification_rules": [
       {
-        "when": "lead_scored",
-        "who": "SDR",
-        "channel": "email (inferred via SendGrid)",
-        "description": "Notify SDR when a new lead receives a score and is ready for outreach"
+        "when": "Task deadline approaches (e.g., 24h before)",
+        "who": "Assigned freelancer and client",
+        "channel": "email, in‑app push",
+        "description": "Deadline reminder"
       },
       {
-        "when": "outreach_step_sent",
-        "who": "SDR",
-        "channel": "email",
-        "description": "Confirmation that an email or SMS step has been sent"
+        "when": "New chat message received",
+        "who": "Recipient of the message",
+        "channel": "in‑app push, optional email",
+        "description": "Real‑time chat notification"
       },
       {
-        "when": "lead_converted",
-        "who": "Admin",
-        "channel": "email",
-        "description": "Alert Admin when a lead reaches 'qualified' or 'converted' status"
-      },
-      {
-        "when": "audit_log_entry_created",
-        "who": "Admin",
-        "channel": "dashboard",
-        "description": "Display recent audit events on Admin dashboard"
+        "when": "File uploaded to a task or chat",
+        "who": "All participants of the related task or chat",
+        "channel": "in‑app push",
+        "description": "File upload alert"
       }
     ]
   },
   "roles_permissions": {
     "roles": [
       {
-        "role_name": "Admin",
+        "role_name": "Freelancer",
         "permissions": [
-          "manage_users",
-          "configure_integrations",
-          "view_all_leads",
-          "edit_lead_assignments",
-          "access_audit_logs",
-          "view_dashboard",
-          "manage_rbac",
-          "trigger_data_import",
-          "override_scoring_rules"
+          "register/login",
+          "create/edit/delete tasks",
+          "log time on tasks",
+          "upload/download files",
+          "send/receive chat messages",
+          "receive deadline and activity notifications"
         ],
-        "description": "Full system control and compliance oversight"
+        "description": "Provides services to a client"
       },
       {
-        "role_name": "SDR",
+        "role_name": "Client",
         "permissions": [
-          "view_assigned_leads",
-          "run_outreach_sequences",
-          "update_lead_status",
-          "view_dashboard",
-          "access_audit_logs (read‑only)"
+          "register/login",
+          "view tasks assigned by freelancer",
+          "comment via chat",
+          "upload/download files",
+          "receive deadline and activity notifications"
         ],
-        "description": "Operates daily lead outreach and tracks conversions"
+        "description": "Receives services from a freelancer"
       }
     ]
   },
   "risks_mitigations": {
     "risks": [
       {
-        "risk": "Phantombuster API rate limits or downtime",
-        "mitigation": "Implement exponential backoff and cache recent results; have fallback manual import process",
-        "severity": "high"
-      },
-      {
-        "risk": "HubSpot bidirectional sync failures causing data inconsistency",
-        "mitigation": "Use idempotent sync jobs and reconciliation scripts; monitor sync health via CloudWatch",
-        "severity": "high"
-      },
-      {
-        "risk": "SendGrid/Twilio delivery failures",
-        "mitigation": "Track bounce and failure events, retry with exponential backoff, alert SDR on repeated failures",
+        "risk": "Supabase Realtime latency may affect chat responsiveness",
+        "mitigation": "Implement optimistic UI updates and fallback polling; monitor latency metrics",
         "severity": "medium"
       },
       {
-        "risk": "Rule‑based scoring may mis‑prioritize leads",
-        "mitigation": "Iteratively refine scoring rules based on conversion data; plan migration to SageMaker when budget allows",
+        "risk": "Performance degradation with 1000+ daily active users",
+        "mitigation": "Leverage Supabase indexing, enable caching, conduct load testing before launch",
+        "severity": "high"
+      },
+      {
+        "risk": "Single‑month timeline may lead to rushed implementation",
+        "mitigation": "Prioritize MVP core features, lock scope, use agile sprints with clear milestones",
+        "severity": "high"
+      },
+      {
+        "risk": "Data security breach if TLS or Supabase policies misconfigured",
+        "mitigation": "Enforce TLS everywhere, audit Supabase Row Level Security policies, conduct security testing",
+        "severity": "high"
+      },
+      {
+        "risk": "Email deliverability issues causing missed deadline reminders",
+        "mitigation": "Use verified domain, monitor bounce rates, provide in‑app fallback notifications",
         "severity": "medium"
       },
       {
-        "risk": "GDPR delete‑on‑request not honored due to process lag",
-        "mitigation": "Automate deletion workflow triggered by user request; audit logs verify completion within SLA",
-        "severity": "high"
-      },
-      {
-        "risk": "AWS service limits (e.g., Aurora capacity, SageMaker training jobs) exceed budget or timeline",
-        "mitigation": "Provision resources with auto‑scaling, monitor usage, request limit increases early",
-        "severity": "medium"
-      },
-      {
-        "risk": "System uptime below 99.5% due to infrastructure issues",
-        "mitigation": "Deploy across multiple AZs, use RDS Multi‑AZ, set up CloudWatch alarms and automated failover",
-        "severity": "high"
-      },
-      {
-        "risk": "Budget overrun ($20k limit)",
-        "mitigation": "Track spend weekly, prioritize must‑have features, use cost‑effective AWS pricing (serverless, reserved instances where possible)",
-        "severity": "high"
-      },
-      {
-        "risk": "Timeline slip beyond 3 months",
-        "mitigation": "Adopt MVP focus on core lead scraping, import, scoring, email outreach; defer SMS and AI scoring to later phase",
-        "severity": "high"
+        "risk": "File version conflicts when multiple users edit same document",
+        "mitigation": "Implement simple version increment and conflict warning UI",
+        "severity": "low"
       }
     ]
   },
   "analytics_metrics": {
     "metrics": [
       {
-        "metric_name": "qualified_conversations_per_month",
-        "description": "Number of qualified conversations generated",
-        "measurement": "count"
+        "metric_name": "Daily Active Users (DAU)",
+        "description": "Number of unique users active per day",
+        "measurement": "Count of distinct user IDs with any activity"
       },
       {
-        "metric_name": "lead_import_time",
-        "description": "Time from scrape completion to lead stored in DB",
-        "measurement": "seconds"
+        "metric_name": "Task Completion Rate",
+        "description": "Percentage of tasks moved to Done within deadline",
+        "measurement": "Completed tasks / total created tasks"
       },
       {
-        "metric_name": "scoring_time",
-        "description": "Time to compute lead score after import",
-        "measurement": "seconds"
+        "metric_name": "Average Time Logged per Task",
+        "description": "Mean duration of time logs per task",
+        "measurement": "Sum of time log durations / number of tasks"
       },
       {
-        "metric_name": "dashboard_refresh_latency",
-        "description": "Time for dashboard to reflect latest lead data",
-        "measurement": "seconds"
+        "metric_name": "Messages Sent per Day",
+        "description": "Volume of chat activity",
+        "measurement": "Count of Message records per day"
       },
       {
-        "metric_name": "system_uptime",
-        "description": "Percentage of time system is operational",
-        "measurement": "percentage"
+        "metric_name": "File Upload Count",
+        "description": "Number of files uploaded",
+        "measurement": "Count of File records created"
       },
       {
-        "metric_name": "email_delivery_rate",
-        "description": "Successful SendGrid email deliveries",
-        "measurement": "percentage"
-      },
-      {
-        "metric_name": "sms_delivery_rate",
-        "description": "Successful Twilio SMS deliveries (if enabled)",
-        "measurement": "percentage"
-      },
-      {
-        "metric_name": "conversion_rate",
-        "description": "Leads that move from contacted to qualified/converted",
-        "measurement": "percentage"
-      },
-      {
-        "metric_name": "audit_log_volume",
-        "description": "Number of audit entries generated per day",
-        "measurement": "count"
+        "metric_name": "Notification Delivery Success Rate",
+        "description": "Proportion of notifications successfully sent via email or push",
+        "measurement": "Successful notifications / total notifications generated"
       }
     ]
   },
@@ -1076,32 +1103,40 @@
       "naming_errors": [],
       "missing_fields": [],
       "contradictions": [
-        "AI‑based lead scoring is listed as a Must‑Have for the MVP but also described as deferred to a later phase, creating a scope contradiction.",
-        "Budget of $20k may be insufficient for the planned SageMaker Autopilot model and extensive third‑party API usage, conflicting with the 'must‑have' status of AI scoring.",
-        "Three‑month timeline is aggressive given required GDPR compliance, security reviews, and performance testing, which may conflict with delivery promises."
+        "The summary states \"security via TLS and Supabase policies\" which is not mentioned elsewhere in the document, creating an implicit claim not supported by other fields."
       ],
       "hallucination_risks": [
-        "Reference to \"AI Lead Scoring Model (SageMaker Autopilot) (inferred from AI keywords)\" may not be present in the original transcript.",
-        "Statements about \"rule‑based MVP initially\" and \"future AI‑based lead scoring\" could be extrapolations not explicitly mentioned.",
-        "Inclusion of specific services (Phantombuster, HubSpot, SendGrid, Twilio) and their integration details might be assumed rather than directly sourced."
+        "The phrase \"Provide real‑time chat between freelancer and client (inferred from AI keywords)\" appears to be an inference rather than a direct statement from the source transcript.",
+        "Mention of \"security via TLS and Supabase policies\" in the chronological_summary is not present in any other section and may be fabricated.",
+        "The statement \"Out‑of‑scope AI‑driven task suggestions vs AI detection flagging the system as AI‑powered\" mixes two unrelated AI concepts that may not originate from the original transcript."
       ],
       "recommendations": [
-        "Confirm whether AI lead scoring is truly a Must‑Have for the MVP or should be scoped as a future enhancement; adjust the goals and conflicts accordingly.",
-        "Re‑evaluate the $20k budget against the cost of SageMaker Autopilot, third‑party API usage, and compliance activities; consider reprioritising features or extending budget.",
-        "Provide a more realistic timeline or break the project into phased releases to align with security and GDPR compliance requirements.",
-        "Validate all referenced services and features against the source transcript to eliminate potential hallucinations.",
-        "If naming conventions apply (e.g., for modules or actors), ensure they follow the prescribed regex patterns."
+        "Verify that all claims (e.g., TLS security, Supabase policies) are explicitly present in the source material; remove or re‑phrase any inferred statements.",
+        "Ensure that any inferred features (such as real‑time chat) are clearly marked as assumptions or are removed if not supported by the transcript.",
+        "Maintain consistency across sections; if security requirements are important, add a dedicated field or mention them in constraints rather than only in the summary.",
+        "Re‑run validation after addressing the above points to achieve a fully valid output."
       ]
     },
     {
       "layer": "Layer 1",
-      "is_valid": true,
+      "is_valid": false,
       "schema_errors": [],
       "naming_errors": [],
       "missing_fields": [],
-      "contradictions": [],
-      "hallucination_risks": [],
-      "recommendations": []
+      "contradictions": [
+        "Assumption states \"All users have reliable internet connectivity for real‑time operations\" while a risk notes \"Limited internet connectivity could degrade real‑time features\", which are contradictory.",
+        "Assumption \"All users have reliable internet connectivity\" is marked as (inferred) without clear source, potentially conflicting with the risk about limited connectivity."
+      ],
+      "hallucination_risks": [
+        "Several assumptions are labeled as inferred or assumed without citation to a source transcript, indicating possible hallucination.",
+        "The detailed list of non‑functional requirements and out‑of‑scope items may not be directly traceable to the original transcript."
+      ],
+      "recommendations": [
+        "Resolve the contradiction between the reliable‑internet assumption and the limited‑connectivity risk; either adjust the assumption or reframe the risk.",
+        "Provide source references for each assumption, especially those marked as inferred, to ensure they are grounded in the transcript.",
+        "Review the non‑functional and out‑of‑scope sections to confirm they reflect statements made in the source material.",
+        "If naming conventions apply to module or actor names, verify they follow the required regex patterns."
+      ]
     },
     {
       "layer": "Layer 2",
@@ -1115,93 +1150,92 @@
     },
     {
       "layer": "Layer 3",
-      "is_valid": true,
+      "is_valid": false,
       "schema_errors": [],
-      "naming_errors": [],
+      "naming_errors": [
+        "Module name \"_unassigned\" does not conform to the expected naming pattern (should not start with an underscore)."
+      ],
       "missing_fields": [],
       "contradictions": [],
-      "hallucination_risks": [],
-      "recommendations": []
+      "hallucination_risks": [
+        "Features such as \"Cross‑platform delivery (Web UI + React Native mobile wrapper)\" and \"Integration with Supabase services (Auth, Postgres, Storage, Realtime)\" may not be present in the original transcript and could be hallucinated."
+      ],
+      "recommendations": [
+        "Rename \"_unassigned\" to a valid module identifier (e.g., \"unassigned\" or assign a proper module name).",
+        "Verify that all listed features are directly supported by the source transcript to eliminate hallucination risk.",
+        "If additional modules are required for unassigned features, create appropriately named modules following the naming convention."
+      ]
     },
     {
       "layer": "Layer 4",
       "is_valid": false,
       "schema_errors": [],
       "naming_errors": [
-        "Actor names do not match transcript definitions; transcript uses 'Admin' and 'SDR' while output uses 'admin_user' and 'operator_user'.",
-        "Module names are not defined in the transcript; while they follow snake_case, they should be aligned with the module naming conventions used in earlier layers (e.g., 'Data Ingestion', 'CRM Integration', etc.)."
+        "Module names use snake_case with a '_module' suffix that does not appear in the original scope (e.g., 'task_management_module' vs 'Task Management')."
       ],
       "missing_fields": [],
-      "contradictions": [],
+      "contradictions": [
+        "Actor identifiers 'primary_user' and 'counterpart_user' do not exist in the transcript; the transcript defines actors as 'Freelancers' and 'Clients'.",
+        "Feature reference strings are sometimes paraphrased and do not exactly match the wording in the transcript (e.g., 'Deadline reminders and notifications' vs 'Deadline reminders via in‑app push and email notifications')."
+      ],
       "hallucination_risks": [
-        "Use of 'operator_user' as an actor is not present in the original transcript; the correct actor should be 'SDR'.",
-        "Module identifiers such as 'lead_import_module' or 'security_compliance_module' are invented and not referenced in the transcript."
+        "Use of actor names not present in the source material may be hallucinated.",
+        "Derived module names that differ from the original module titles could be considered invented."
       ],
       "recommendations": [
-        "Replace 'admin_user' with 'Admin' and 'operator_user' with 'SDR' to match transcript actor terminology.",
-        "Align module names with those defined in the transcript (e.g., 'Data Ingestion', 'CRM Integration', 'Lead Scoring & Enrichment', 'Outreach', 'Reporting Dashboard', 'Security & Compliance').",
-        "If custom module identifiers are required, document their mapping to transcript module names for traceability.",
-        "Re‑validate after renaming to ensure all user stories remain traceable to the original requirements."
+        "Replace 'primary_user' with 'Freelancer' and 'counterpart_user' with 'Client' to align with the transcript.",
+        "Use module identifiers that directly reflect the names in the scope (e.g., 'task_management', 'time_tracking', 'notifications_reminders', 'communication_hub', 'file_management', 'infrastructure_platform').",
+        "Ensure feature_reference strings exactly match the phrasing in the original scope to avoid ambiguity.",
+        "Review the naming conventions for modules and actors to conform to any established regex patterns or naming guidelines."
       ]
     }
   ],
-  "generated_at": "2025-12-02T09:28:08.416Z",
+  "generated_at": "2025-12-02T11:23:39.413Z",
   "ai_system_analysis": {
-    "has_ai_system": true,
+    "has_ai_system": false,
     "detected_keywords": [
-      "AI‑based",
-      "SageMaker Autopilot"
+      "AI‑driven"
     ],
     "reasoning_chain": {
-      "step1_keyword_detection": "The transcript contains the phrase \"AI‑based lead scoring\" and references \"SageMaker Autopilot\", which is an AWS service for automated machine‑learning model creation. Both terms are strong indicators of a true AI/ML component rather than simple rule‑based logic.",
-      "step2_context_analysis": "The AI component is described for lead scoring and is planned to be implemented using SageMaker Autopilot. Although the MVP will initially use a rule‑based approach, the overall solution architecture includes a future AI‑driven scoring model, confirming the presence of a genuine AI system.",
+      "step1_keyword_detection": "The transcript contains the phrase \"AI‑driven task suggestions or automated estimations\" which includes the AI keyword \"AI\". No other AI/LLM terms such as GPT, Claude, language model, or conversational AI are present.",
+      "step2_context_analysis": "The AI mention appears in the \"Out of Scope\" section, indicating that AI-driven features are explicitly excluded from the project. There is no description of using language models, neural networks, or any machine learning components. The rest of the transcript describes standard web app functionality (task management, real‑time chat via Supabase Realtime, notifications, file storage) without AI context.",
       "step3_system_type": "AI/LLM-powered system",
       "step3_ai_confidence": "High",
       "step4_characteristics": {
         "is_ai_system": true,
-        "conversational_interface": false,
-        "llm_powered": false,
+        "conversational_interface": "Yes, real‑time chat is provided but it is a standard messaging implementation, not an AI chatbot.",
+        "llm_powered": true,
         "natural_language_processing": false,
         "rule_based_only": false,
-        "user_ai_interaction": "Admins and SDRs interact via dashboards, import pipelines, and outreach sequences. The AI component (SageMaker Autopilot) will automatically score leads, influencing prioritization and outreach decisions.",
+        "user_ai_interaction": "None; users interact with standard UI components for task tracking, messaging, and file sharing.",
         "other_characteristics": [
-          "Automated prospect scraping via Phantombuster",
-          "Bidirectional HubSpot synchronization",
-          "Email (SendGrid) and optional SMS (Twilio) outreach",
-          "Role‑Based Access Control and audit logging",
-          "AWS‑native security (KMS, encryption, compliance)",
-          "Performance SLA: lead import and scoring within 5 minutes"
+          "Uses Supabase Realtime for messaging",
+          "Push/email notifications",
+          "Role‑based access control",
+          "Time logging and deadline reminders"
         ]
       },
       "step5_inference_markers": {
         "inferences": [
           {
-            "inference": "Presence of AI‑based lead scoring",
-            "reasoning": "Explicit mention of \"AI‑based lead scoring using SageMaker Autopilot\" indicates a machine‑learning model will be used for scoring leads.",
+            "inference": "The system does not incorporate any true AI or LLM components.",
+            "reasoning": "AI keyword appears only in an out‑of‑scope statement, with no implementation details.",
             "confidence": "High",
-            "marker": "(inferred from AI keywords: [AI‑based, SageMaker Autopilot])"
+            "marker": "(assumed rule-based)"
           },
           {
-            "inference": "Future AI integration, current MVP rule‑based",
-            "reasoning": "The transcript notes the AI scoring is deferred to a later phase and that the MVP will use a rule‑based approach, showing a hybrid rollout strategy.",
-            "confidence": "Medium",
-            "marker": "(assumed rule-based for MVP, AI planned later)"
-          },
-          {
-            "inference": "No conversational or LLM component",
-            "reasoning": "There is no mention of language models, GPT, Claude, or conversational interfaces; the AI usage is limited to structured lead scoring.",
+            "inference": "Real‑time chat is a standard messaging feature, not an AI conversational agent.",
+            "reasoning": "Chat is described as \"real‑time chat\" using Supabase Realtime, with no mention of NLP or chatbot capabilities.",
             "confidence": "High",
-            "marker": "(inferred from lack of LLM/NLP keywords)"
+            "marker": "(assumed rule-based)"
           }
         ]
       }
     },
     "recommended_markers": [
-      "AI‑based lead scoring",
-      "SageMaker Autopilot",
-      "rule‑based MVP",
-      "future AI integration",
-      "automated ML scoring"
+      "rule-based system",
+      "standard real‑time messaging",
+      "no AI/LLM components"
     ]
   }
 }

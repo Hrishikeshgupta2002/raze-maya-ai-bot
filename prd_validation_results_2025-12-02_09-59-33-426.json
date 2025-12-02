@@ -1,0 +1,31 @@
+{
+  "is_complete": false,
+  "missing_requirements": [],
+  "inconsistencies": [
+    "Audit logging is listed as a Must‑Have feature in the PRD, but the transcript classifies it as Nice‑to‑Have.",
+    "Scalable low‑latency serverless architecture is listed as Must‑Have in the PRD, but the transcript lists it as Nice‑to‑Have.",
+    "High availability (multi‑AZ) deployment is listed as Must‑Have in the PRD, but the transcript lists it as Nice‑to‑Have."
+  ],
+  "missing_actors": [],
+  "missing_features": [],
+  "missing_flows": [
+    "One‑way HubSpot push flow (triggering after lead import) is not described as a user flow.",
+    "Bidirectional HubSpot sync flow (if enabled) is not described.",
+    "SMS outreach flow via Twilio is not described as a user flow."
+  ],
+  "unmarked_inferences": [
+    "All acceptance criteria, performance numbers, error handling details, retry logic, rate‑limit handling, and specific UI elements are inferred and not marked with brackets.",
+    "Technical architecture component list and data flow diagram details are inferred.",
+    "Specific user story IDs and acceptance criteria beyond the transcript are inferred.",
+    "Detailed security implementation (AWS KMS, TLS 1.2) is inferred.",
+    "Infrastructure deployment details (CloudFormation, multi‑AZ Lambda) are inferred."
+  ],
+  "recommendations": [
+    "Mark all inferred details with brackets or a clear indication that they are assumptions.",
+    "Align feature classification with the transcript: move audit logging, serverless architecture, and high availability to Nice‑to‑Have sections.",
+    "Add explicit user flows for HubSpot synchronization (both one‑way and bidirectional) and for SMS outreach via Twilio.",
+    "Review the PRD to ensure no additional unmarked assumptions are present.",
+    "Consider adding a concise summary table mapping each transcript requirement to its location in the PRD for traceability."
+  ],
+  "coverage_score": 93
+}

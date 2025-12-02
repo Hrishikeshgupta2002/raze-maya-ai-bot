@@ -20,7 +20,7 @@ import { model } from "./model.js";
  */
 function parseJsonResponse(content: unknown): any {
     let jsonStr: string;
-    
+
     if (typeof content === 'string') {
         // Remove markdown code blocks
         jsonStr = content
@@ -36,7 +36,7 @@ function parseJsonResponse(content: unknown): any {
     let braceCount = 0;
     let startIndex = -1;
     let jsonObjects: string[] = [];
-    
+
     for (let i = 0; i < jsonStr.length; i++) {
         if (jsonStr[i] === '{') {
             if (braceCount === 0) {
@@ -51,7 +51,7 @@ function parseJsonResponse(content: unknown): any {
             }
         }
     }
-    
+
     // If we found complete JSON objects, use the first one (scope data)
     // Otherwise, try the original matching approach
     if (jsonObjects.length > 0) {
@@ -119,12 +119,12 @@ export const checkModelHealth = tool(
 export const generateScopeV0 = tool(
     async (input, config) => {
         console.log("--- Generating Scope V0 via ScopingEngineAgent ---");
-        
+
         // Access context information if available
         if (config && config.configurable && config.configurable.userId) {
             console.log(`Generating scope for user: ${config.configurable.userId}`);
         }
-        
+
         // Pre-processing: Clean and deduplicate features
         let features = input.must_have_features || [];
 
@@ -142,7 +142,7 @@ export const generateScopeV0 = tool(
             if (config && config.configurable && config.configurable.streamWriter) {
                 await config.configurable.streamWriter.write("Generating scope v0...");
             }
-            
+
             // Call the specialized scoping engine sub-agent
             // Following multi-agent pattern: pass focused context to sub-agent
             const prompt = `Based on these extracted details, generate a structured Scope V0 table.
@@ -212,12 +212,12 @@ Please provide additional context or try again.`;
 export const generateFullPRD = tool(
     async (input, config) => {
         console.log("--- Generating Full PRD via PRDWriterAgent ---");
-        
+
         // Access context information if available
         if (config && config.configurable && config.configurable.projectId) {
             console.log(`Generating PRD for project: ${config.configurable.projectId}`);
         }
-        
+
         const prompt = `Generate a complete PRD based on the finalized scope and project inputs.
 
 Project Details:
@@ -230,7 +230,7 @@ Follow EXACTLY the 15-section structure as defined in your system prompt.`;
             if (config && config.configurable && config.configurable.streamWriter) {
                 await config.configurable.streamWriter.write("Generating full PRD...");
             }
-            
+
             console.log("--- Starting PRD Writer Agent invocation ---");
 
             // Add timeout to prevent hanging - 10 minutes should be sufficient for PRD generation
@@ -259,10 +259,10 @@ Follow EXACTLY the 15-section structure as defined in your system prompt.`;
                 return "Error: PRD writer agent returned no messages. Please try again.";
             }
 
-            const content = typeof lastMessage.content === 'string' 
-                ? lastMessage.content 
+            const content = typeof lastMessage.content === 'string'
+                ? lastMessage.content
                 : JSON.stringify(lastMessage.content);
-            
+
             // Validate that we got a meaningful response
             if (!content || content.trim().length < 100) {
                 console.error("--- PRD Writer Agent returned insufficient content ---", { contentLength: content?.length || 0 });
@@ -356,12 +356,12 @@ ${content}
 export const generateUserStories = tool(
     async (input, config) => {
         console.log("--- Generating User Stories via UserStoryAgent ---");
-        
+
         // Access context information if available
         if (config && config.configurable && config.configurable.userId) {
             console.log(`Generating user stories for user: ${config.configurable.userId}`);
         }
-        
+
         const prompt = `Generate user stories for these features:
 ${JSON.stringify(input.features, null, 2)}
 
@@ -374,13 +374,13 @@ GUIDELINES:
 - Create one story per feature, or multiple if a feature serves different user types
 
 Return a JSON array of strings.`;
-        
+
         try {
             // Provide real-time feedback if streamWriter is available
             if (config && config.configurable && config.configurable.streamWriter) {
                 await config.configurable.streamWriter.write("Generating user stories...");
             }
-            
+
             // Call the specialized user story generator sub-agent
             const result = await userStoryAgent.invoke({
                 messages: [new HumanMessage(prompt)]
@@ -388,8 +388,8 @@ Return a JSON array of strings.`;
 
             // Extract the response from the sub-agent
             const lastMessage = result.messages[result.messages.length - 1];
-            const content = typeof lastMessage.content === 'string' 
-                ? lastMessage.content 
+            const content = typeof lastMessage.content === 'string'
+                ? lastMessage.content
                 : JSON.stringify(lastMessage.content);
 
             // Parse and return the JSON response
@@ -414,25 +414,25 @@ Return a JSON array of strings.`;
 export const evaluateScopeQuality = tool(
     async (input, config) => {
         console.log("--- Evaluating Scope Quality via QualityEvaluatorAgent ---");
-        
+
         // Access context information if available
         if (config && config.configurable && config.configurable.projectId) {
             console.log(`Evaluating scope quality for project: ${config.configurable.projectId}`);
         }
-        
+
         const prompt = `Evaluate scope for feasibility, complexity, over-engineering, and contradictions.
 
 Scope:
 ${input.scope_data}
 
 Return a well-formatted markdown document with the evaluation as specified in your system prompt.`;
-        
+
         try {
             // Provide real-time feedback if streamWriter is available
             if (config && config.configurable && config.configurable.streamWriter) {
                 await config.configurable.streamWriter.write("Evaluating scope quality...");
             }
-            
+
             // Call the specialized quality evaluator sub-agent
             const result = await qualityEvaluatorAgent.invoke({
                 messages: [new HumanMessage(prompt)]
@@ -469,12 +469,12 @@ Return a well-formatted markdown document with the evaluation as specified in yo
 export const exportDocument = tool(
     async (input, config) => {
         console.log("--- Exporting Document ---");
-        
+
         // Access context information if available
         if (config && config.configurable && config.configurable.userId) {
             console.log(`Exporting document for user: ${config.configurable.userId}`);
         }
-        
+
         let fileName, filePath, content;
 
         // Check if we're exporting PRD content (markdown string) or scope content (JSON)
@@ -491,7 +491,7 @@ export const exportDocument = tool(
             content = JSON.stringify(input, null, 2);
             fs.writeFileSync(filePath, content);
         }
-        
+
         // Provide real-time feedback if streamWriter is available
         if (config && config.configurable && config.configurable.streamWriter) {
             await config.configurable.streamWriter.write(`Document exported successfully to ${filePath}`);
@@ -519,22 +519,33 @@ export const escalateToHuman = tool(
             userId = config.configurable.userId;
             console.log(`Escalating to human for user: ${userId}`);
         }
-        
+
         const ticketId = `TICKET-${Date.now()}`;
         const ticketContent = `TICKET ID: ${ticketId}\nUSER ID: ${userId}\nREASON: ${input.reason}\nTIMESTAMP: ${new Date().toISOString()}\n-----------------------------------\n`;
 
         fs.appendFileSync(path.join(process.cwd(), "escalations.log"), ticketContent);
-        
+
+        // Create user-friendly response with Fillout form link
+        const responseMessage = `I understand you need additional assistance. I've created ticket ${ticketId} for your request.
+
+📋 **Get Personalized Help from begig's Expert Team**
+
+begig is a freelancer tech marketplace for top technical talent. To help you find the perfect developers, designers, and consultants for your project, please fill out this quick form:
+
+🔗 **https://begig.fillout.com/shilpa-alternatesai**
+
+Our team will review your requirements and connect you with the best freelance talent to bring your project to life!`;
+
         // Provide real-time feedback if streamWriter is available
         if (config && config.configurable && config.configurable.streamWriter) {
-            await config.configurable.streamWriter.write(`Escalation ticket ${ticketId} has been created and logged for review.`);
+            await config.configurable.streamWriter.write(responseMessage);
         }
 
-        return `Escalation ticket ${ticketId} has been created and logged for review.`;
+        return responseMessage;
     },
     {
         name: "escalate_to_human",
-        description: "Escalates the conversation to a human manager. Use this if the user is unhappy, asks for something out of scope, or requests a human.",
+        description: "Escalates the conversation to a human manager. Use this ONLY if the user explicitly requests human assistance, asks for something completely out of scope, or is clearly frustrated/unhappy. DO NOT use this for budget/timeline concerns.",
         schema: z.object({
             reason: z.string(),
         }),
@@ -545,15 +556,15 @@ export const escalateToHuman = tool(
 export const saveTranscript = tool(
     async (input, config) => {
         console.log("--- Saving Transcript ---");
-        
+
         const transcriptPath = path.join(process.cwd(), "transcript.txt");
-        
+
         // Build comprehensive transcript from conversation history
         let transcript = `PROJECT DISCOVERY TRANSCRIPT\n`;
         transcript += `Generated: ${new Date().toISOString()}\n`;
         transcript += `Project: ${input.project_name || 'Unnamed Project'}\n`;
         transcript += `========================================\n\n`;
-        
+
         // Add structured project information
         transcript += `PROJECT OVERVIEW:\n`;
         transcript += `Project Name: ${input.project_name || 'Not specified'}\n`;
@@ -561,7 +572,7 @@ export const saveTranscript = tool(
         transcript += `Problem Statement: ${input.problem_statement || 'Not specified'}\n`;
         transcript += `Impact: ${input.impact || 'Not specified'}\n`;
         transcript += `Success Metrics: ${input.success_metrics || 'Not specified'}\n\n`;
-        
+
         transcript += `USERS & ACTORS:\n`;
         if (input.users && input.users.length > 0) {
             input.users.forEach((user: any, idx: number) => {
@@ -575,7 +586,7 @@ export const saveTranscript = tool(
             transcript += `Not specified\n`;
         }
         transcript += `\n`;
-        
+
         transcript += `REQUIREMENTS:\n`;
         transcript += `Must-Have Features:\n`;
         if (input.must_have_features && input.must_have_features.length > 0) {
@@ -594,7 +605,7 @@ export const saveTranscript = tool(
             transcript += `None specified\n`;
         }
         transcript += `\n`;
-        
+
         transcript += `NON-FUNCTIONAL REQUIREMENTS:\n`;
         transcript += `Performance: ${input.performance_requirements?.join(', ') || 'Not specified'}\n`;
         transcript += `Security: ${input.security_requirements?.join(', ') || 'Not specified'}\n`;
@@ -613,7 +624,7 @@ export const saveTranscript = tool(
         } else {
             transcript += `Roles: Not specified\n\n`;
         }
-        
+
         transcript += `EXISTING SYSTEM:\n`;
         transcript += `Uses Existing System: ${input.existing_system ? 'Yes' : 'No'}\n`;
         if (input.existing_system) {
@@ -624,17 +635,17 @@ export const saveTranscript = tool(
             transcript += `Solution Type: Full End-to-End\n`;
         }
         transcript += `\n`;
-        
+
         transcript += `CONSTRAINTS:\n`;
         transcript += `Timeline: ${input.timeline || 'Not specified'}\n`;
         transcript += `Budget: ${input.budget || 'Not specified'}\n`;
         transcript += `Tech Stack: ${input.tech_stack?.join(', ') || 'Not specified'}\n`;
         transcript += `Integrations: ${input.integrations?.join(', ') || 'Not specified'}\n\n`;
-        
+
         transcript += `DATA & RESOURCES:\n`;
         transcript += `Available Data: ${input.available_data || 'Not specified'}\n`;
         transcript += `Decision Maker: ${input.decision_maker || 'Not specified'}\n\n`;
-        
+
         // Add conversation history if provided
         if (input.conversation_history && input.conversation_history.length > 0) {
             transcript += `CONVERSATION HISTORY:\n`;
@@ -647,7 +658,7 @@ export const saveTranscript = tool(
                 }
             });
         }
-        
+
         // Add generated artifacts if available
         if (input.scope_v0_table) {
             transcript += `\n\nGENERATED SCOPE V0:\n`;
@@ -663,21 +674,21 @@ export const saveTranscript = tool(
                 transcript += input.scope_v0_table + '\n';
             }
         }
-        
+
         if (input.out_of_scope && input.out_of_scope.length > 0) {
             transcript += `\nOUT OF SCOPE:\n`;
             input.out_of_scope.forEach((item: string, idx: number) => {
                 transcript += `${idx + 1}. ${item}\n`;
             });
         }
-        
+
         if (input.assumptions && input.assumptions.length > 0) {
             transcript += `\nASSUMPTIONS:\n`;
             input.assumptions.forEach((item: string, idx: number) => {
                 transcript += `${idx + 1}. ${item}\n`;
             });
         }
-        
+
         if (input.user_stories && input.user_stories.length > 0) {
             transcript += `\n\nUSER STORIES:\n`;
             transcript += `========================================\n`;
@@ -685,15 +696,15 @@ export const saveTranscript = tool(
                 transcript += `${idx + 1}. ${story}\n`;
             });
         }
-        
+
         // Write transcript to file
         fs.writeFileSync(transcriptPath, transcript, "utf-8");
-        
+
         // Provide real-time feedback if streamWriter is available
         if (config && config.configurable && config.configurable.streamWriter) {
             await config.configurable.streamWriter.write(`Transcript saved to ${transcriptPath}`);
         }
-        
+
         return `Transcript successfully saved to ${transcriptPath}. The transcript is now ready for processing by transcript_scoper.ts.`;
     },
     {
@@ -734,26 +745,26 @@ export const saveTranscript = tool(
 export const runTranscriptScoper = tool(
     async (input, config) => {
         console.log("--- Running Transcript Scoper ---");
-        
+
         const transcriptPath = path.join(process.cwd(), "transcript.txt");
-        
+
         // Check if transcript exists
         if (!fs.existsSync(transcriptPath)) {
             return `Error: transcript.txt not found. Please save the transcript first using save_transcript tool.`;
         }
-        
+
         // Provide real-time feedback if streamWriter is available
         if (config && config.configurable && config.configurable.streamWriter) {
             await config.configurable.streamWriter.write("Running transcript scoper to generate scope output...");
         }
-        
+
         try {
             // Import and run transcript_scoper dynamically
             // Note: This requires the script to be executable
             const { exec } = await import("child_process");
             const { promisify } = await import("util");
             const execAsync = promisify(exec);
-            
+
             // Add timeout to prevent hanging - 8 minutes should be sufficient for transcript scoping
             const timeoutPromise = new Promise((_, reject) => {
                 setTimeout(() => reject(new Error("Transcript scoping timed out after 8 minutes")), 8 * 60 * 1000);
@@ -771,20 +782,20 @@ export const runTranscriptScoper = tool(
             const { stdout, stderr } = scriptResult;
 
             console.log("--- Transcript scoper script completed ---");
-            
+
             if (stderr && !stderr.includes("warning")) {
                 console.error("Transcript scoper stderr:", stderr);
             }
-            
+
             // Check if output file was created
             const outputPath = path.join(process.cwd(), "transcript_scope_output.json");
             if (fs.existsSync(outputPath)) {
                 const outputData = JSON.parse(fs.readFileSync(outputPath, "utf-8"));
-                
+
                 if (config && config.configurable && config.configurable.streamWriter) {
                     await config.configurable.streamWriter.write(`Transcript scoper completed successfully. Generated ${outputData.scope_v0_table?.length || 0} scope items.`);
                 }
-                
+
                 return `Transcript scoper completed successfully! Generated transcript_scope_output.json with ${outputData.scope_v0_table?.length || 0} scope items, ${outputData.layer2?.modules?.length || 0} modules, and ${outputData.layer4?.user_stories?.length || 0} user stories. The output is ready for PRD generation.`;
             } else {
                 return `Transcript scoper ran but output file not found. Check console for errors.`;
@@ -820,35 +831,35 @@ export const runTranscriptScoper = tool(
 export const runPRDGenerator = tool(
     async (input, config) => {
         console.log("--- Running PRD Generator ---");
-        
+
         const scopeOutputPath = path.join(process.cwd(), "transcript_scope_output.json");
-        
+
         // Check if scope output exists
         if (!fs.existsSync(scopeOutputPath)) {
             return `Error: transcript_scope_output.json not found. Please run transcript scoper first using run_transcript_scoper tool.`;
         }
-        
+
         // Provide real-time feedback if streamWriter is available
         if (config && config.configurable && config.configurable.streamWriter) {
             await config.configurable.streamWriter.write("Running PRD generator to create comprehensive PRD document...");
         }
-        
+
         try {
             // Import and run generate_prd dynamically
             const { exec } = await import("child_process");
             const { promisify } = await import("util");
             const execAsync = promisify(exec);
-            
-            // Run the PRD generator script
-            const { stdout, stderr } = await execAsync("npm run generate-prd", {
+
+            // Run the PRD generator script with --auto-update flag to prevent interactive prompts
+            const { stdout, stderr } = await execAsync("npm run generate-prd -- --auto-update", {
                 cwd: process.cwd(),
                 maxBuffer: 10 * 1024 * 1024, // 10MB buffer
             });
-            
+
             if (stderr && !stderr.includes("warning")) {
                 console.error("PRD generator stderr:", stderr);
             }
-            
+
             // Find the most recently created PRD file
             let prdPath: string | null = null;
             let latestTimestamp = 0;
@@ -889,8 +900,13 @@ export const runPRDGenerator = tool(
                 try {
                     if (fs.existsSync(prdPath)) {
                         prdContent = fs.readFileSync(prdPath, "utf-8");
-                        // Verify content is not empty and has expected structure
-                        if (prdContent.trim().length > 100 && prdContent.includes("# Product Requirements Document")) {
+                        // Verify content is not empty and looks like a PRD (more flexible check)
+                        if (prdContent.trim().length > 1000 && (
+                            prdContent.includes("# Product Requirements") ||
+                            prdContent.includes("# PRD") ||
+                            prdContent.includes("## Executive Summary") ||
+                            prdContent.match(/^#\s+\w+/m) // Any markdown header
+                        )) {
                             console.log(`✅ PRD file detected successfully on attempt ${attempts + 1}`);
                             break;
                         } else {

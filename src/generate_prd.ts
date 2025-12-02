@@ -136,8 +136,19 @@ function extractContentFromResult(result: any): string {
 }
 
 async function main() {
+    // Parse command-line arguments
+    const args = process.argv.slice(2);
+    const autoUpdate = args.includes('--auto-update');
+    const noUpdate = args.includes('--no-update');
+
     console.log(chalk.bold.blue("\n📝 PRD Generator"));
     console.log(chalk.gray("Generating PRD from transcript analysis...\n"));
+
+    if (autoUpdate) {
+        console.log(chalk.cyan("🤖 Auto-update mode enabled: Will automatically add missing validation items\n"));
+    } else if (noUpdate) {
+        console.log(chalk.yellow("⏭️  No-update mode enabled: Will skip adding missing validation items\n"));
+    }
 
     const spinner = ora('Loading analysis data...').start();
 
@@ -738,10 +749,12 @@ Return the PRD as plain text/markdown. Do not wrap it in JSON or code blocks unl
                 // Verify file was written correctly
                 if (fs.existsSync(prdOutputPath)) {
                     const stats = fs.statSync(prdOutputPath);
-                    if (stats.size === cleanContent.length) {
-                        console.log(chalk.green(`✅ File integrity verified`));
+                    const sizeDiff = Math.abs(stats.size - cleanContent.length);
+                    // Allow for small differences due to line endings (CRLF vs LF)
+                    if (sizeDiff < 1000) {
+                        console.log(chalk.green(`✅ File integrity verified (${stats.size} bytes)`));
                     } else {
-                        console.error(chalk.red(`❌ File size mismatch! Expected: ${cleanContent.length}, Got: ${stats.size}`));
+                        console.warn(chalk.yellow(`⚠️  File size difference detected (expected: ${cleanContent.length}, got: ${stats.size}), but file exists`));
                     }
                 } else {
                     console.error(chalk.red(`❌ File was not created at expected location`));
@@ -821,23 +834,35 @@ Return JSON with validation results.`;
                     validationData.missing_requirements?.length > 0 ||
                     validationData.missing_flows?.length > 0) {
 
-                    // Ask user for confirmation
-                    const rl = readline.createInterface({
-                        input: process.stdin,
-                        output: process.stdout
-                    });
-
                     console.log(chalk.yellow("\n⚠️  Validation found missing items:"));
                     if (validationData.missing_features?.length > 0) console.log(chalk.gray(`- ${validationData.missing_features.length} missing features`));
                     if (validationData.missing_requirements?.length > 0) console.log(chalk.gray(`- ${validationData.missing_requirements.length} missing requirements`));
                     if (validationData.missing_flows?.length > 0) console.log(chalk.gray(`- ${validationData.missing_flows.length} missing flows`));
 
-                    const answer = await new Promise<string>(resolve => {
-                        rl.question(chalk.bold.cyan("\nDo you want to automatically add these items to the PRD? (y/n): "), resolve);
-                    });
-                    rl.close();
+                    let shouldUpdate = false;
 
-                    if (answer.toLowerCase().trim() === 'y' || answer.toLowerCase().trim() === 'yes') {
+                    if (noUpdate) {
+                        console.log(chalk.gray("\nSkipping automatic update (--no-update flag set)."));
+                        shouldUpdate = false;
+                    } else if (autoUpdate) {
+                        console.log(chalk.cyan("\nAutomatically adding missing items (--auto-update flag set).\n"));
+                        shouldUpdate = true;
+                    } else {
+                        // Interactive mode - ask user
+                        const rl = readline.createInterface({
+                            input: process.stdin,
+                            output: process.stdout
+                        });
+
+                        const answer = await new Promise<string>(resolve => {
+                            rl.question(chalk.bold.cyan("\nDo you want to automatically add these items to the PRD? (y/n): "), resolve);
+                        });
+                        rl.close();
+
+                        shouldUpdate = answer.toLowerCase().trim() === 'y' || answer.toLowerCase().trim() === 'yes';
+                    }
+
+                    if (shouldUpdate) {
                         console.log(chalk.blue("\n🔄 Adding missing items to PRD..."));
 
                         let currentPrdContent = fs.readFileSync(prdOutputPath, "utf-8");
