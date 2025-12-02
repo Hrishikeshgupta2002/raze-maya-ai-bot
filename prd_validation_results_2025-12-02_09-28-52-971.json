@@ -1,0 +1,32 @@
+{
+  "is_complete": false,
+  "missing_requirements": [
+    "Lead import must complete within 2 minutes of scrape (scrape → store ≤2 min) as specified in performance requirements",
+    "Explicit mention of S3 in the tech stack",
+    "Detailed bidirectional sync acceptance criteria for HubSpot → system direction"
+  ],
+  "inconsistencies": [
+    "Performance requirement: transcript specifies lead import ≤2 min, PRD states import completes ≤3 min",
+    "PRD lists import time of ≤3 min which conflicts with the transcript's stricter ≤2 min target"
+  ],
+  "missing_actors": [],
+  "missing_features": [],
+  "missing_flows": [],
+  "unmarked_inferences": [
+    "Placeholder API endpoint for SageMaker Autopilot (future AI) not marked with brackets",
+    "Redis caching for deduplication",
+    "Batch sizes and concurrency limits for ingestion, scoring, and outreach",
+    "Additional fields in data model (source_url, status, assigned_to, deleted) not present in transcript",
+    "Future token & cost management section",
+    "Assumptions about AWS account provisioning and consultant availability"
+  ],
+  "recommendations": [
+    "Add explicit performance metric for scrape‑to‑store ≤2 min to match transcript",
+    "Include S3 as part of the listed AWS services in the architecture",
+    "Mark all inferred details with brackets or a clear 'Assumption' label",
+    "Provide acceptance criteria for HubSpot → system sync direction to fully satisfy bidirectional requirement",
+    "Review and align import timing statements across PRD sections for consistency",
+    "Consider consolidating inferred technical details into an 'Assumptions' section with proper notation"
+  ],
+  "coverage_score": 90
+}

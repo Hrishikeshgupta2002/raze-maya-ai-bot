@@ -1,8 +1,9 @@
 import { createAgent, createMiddleware } from "langchain";
-import { SystemMessage } from "@langchain/core/messages";
+import { SystemMessage, ToolMessage } from "@langchain/core/messages";
 import { MemorySaver } from "@langchain/langgraph";
 import { model } from "./model.js";
 import {
+    checkModelHealth,
     generateScopeV0,
     generateUserStories,
     evaluateScopeQuality,
@@ -18,6 +19,7 @@ import { z } from "zod";
 
 // Define the tools array
 const tools = [
+    checkModelHealth,
     generateScopeV0,
     generateUserStories,
     evaluateScopeQuality,
@@ -162,13 +164,14 @@ CONVERSATION FLOW - MANDATORY PROGRESSION:
 4. **Features (Question 4-5)**: Ask about must-have features. Once user confirms features → MOVE TO STEP 5
 5. **Constraints (Question 6)**: Ask about timeline, budget, tech stack. Once answered → MOVE TO STEP 6
 6. **Success Metrics (Question 7)**: Ask about success metrics. If user says "I don't know", suggest defaults → MOVE TO STEP 7
-7. **Scope Generation**: Call generate_scope_v0 when you have: problem, existing system info, user, features, and at least one constraint
-8. **Quality Check**: Call evaluate_scope_quality after generating scope (only run once)
-9. **PRD Generation**: After evaluation is complete, call these tools in sequence:
+7. **Model Health Check**: Before running any long operations (scope generation, PRD generation), call check_model_health to ensure the model is responsive
+8. **Scope Generation**: Call generate_scope_v0 when you have: problem, existing system info, user, features, and at least one constraint
+9. **Quality Check**: Call evaluate_scope_quality after generating scope (only run once)
+11. **PRD Generation**: After evaluation is complete, call these tools in sequence:
    - First: save_transcript tool (saves conversation to transcript.txt)
    - Second: run_transcript_scoper tool (processes transcript into transcript_scope_output.json)
-   - Third: run_prd_generator tool (generates PRD.md using same process as generate_prd.ts)
-   - Display the PRD content directly in your response
+   - Third: run_prd_generator tool (generates PRD.md using same process as generate_prd.ts) - Use this for production-quality PRDs
+   - The tool will return the complete PRD content formatted for display in the UI
 
 CRITICAL: After asking about a topic 2-3 times and getting answers, ASSUME you have enough information and MOVE TO THE NEXT TOPIC. Don't keep asking about the same thing.
 
@@ -248,6 +251,7 @@ EXISTING SYSTEM HANDLING - CRITICAL:
 - Document the solution type (customized vs full end-to-end) in assumptions and scope notes`;
 
 // Create custom state schema for additional fields beyond messages
+// Following LangGraph best practices for typed state management
 const customStateSchema = z.object({
     project_name: z.string().optional(),
     primary_contact: z.string().optional(),
@@ -279,12 +283,16 @@ const customStateSchema = z.object({
     store: z.any().optional(),
 });
 
+// Define typed state interface for better type safety
+type CustomState = z.infer<typeof customStateSchema>;
+
 // Create middleware for PRD prompting (removed scope enforcement to support full projects)
+// Following LangChain middleware best practices with proper typing
 const scopeEnforcementMiddleware = createMiddleware({
     name: "ScopeEnforcement",
     stateSchema: customStateSchema,
     beforeModel: (state, runtime) => {
-        // Access context information if available
+        // Access context information if available with proper typing
         let userId = "unknown";
         let projectId = "unknown";
         if (runtime?.context) {
@@ -300,10 +308,27 @@ const scopeEnforcementMiddleware = createMiddleware({
         // The system prompt now handles appropriate scoping without artificial limits
 
         // Check if scope evaluation is complete and automatically trigger PRD generation
-        const scopeV0Table = (state as any).scope_v0_table;
-        const scopeQualityReport = (state as any).scope_quality_report;
-        const fullPrd = (state as any).full_prd;
-        if (scopeV0Table && scopeV0Table.length > 0 && scopeQualityReport && (!fullPrd || fullPrd === "")) {
+        // Using properly typed state access
+        const customState = state as CustomState;
+        const scopeV0Table = customState.scope_v0_table;
+        const scopeQualityReport = customState.scope_quality_report;
+        const fullPrd = customState.full_prd;
+
+        // Check if PRD generation just completed
+        const lastToolMessage = messages.filter((m: any) => m._getType?.() === "tool").pop();
+        if (lastToolMessage && lastToolMessage.name === "run_prd_generator") {
+            // PRD generation completed - extract content and update state
+            const prdContent = typeof lastToolMessage.content === 'string' ? lastToolMessage.content : JSON.stringify(lastToolMessage.content);
+            if (prdContent && prdContent.includes("# 🎉 PRD Generation Complete!")) {
+                // Update the state to mark PRD as complete
+                (state as any).full_prd = prdContent;
+                updatedMessages.push(new SystemMessage(
+                    `PRD generation is complete! Here's the comprehensive Product Requirements Document:\n\n${prdContent}\n\nThe PRD has been saved to file and is ready for development. This completes the full AI CTO workflow from requirements gathering to production-ready documentation.`
+                ));
+            }
+        }
+        // Only trigger PRD generation if it hasn't been done yet
+        else if (scopeV0Table && scopeV0Table.length > 0 && scopeQualityReport && (!fullPrd || fullPrd === "")) {
             // Check if the last AI message contains evaluation results
             const lastAIMessage = messages.filter((m: any) => m._getType?.() === "ai").pop();
             if (lastAIMessage && typeof lastAIMessage.content === 'string' &&

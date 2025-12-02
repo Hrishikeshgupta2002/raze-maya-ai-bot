@@ -1,80 +1,84 @@
 {
   "parsed_data": {
-    "overview": "The Automation Platform enables admins to configure system settings and users, managers to source leads, build segmented lists, create personalized email and LinkedIn outreach campaigns, and launch them automatically, while analysts monitor performance through dashboards. All actions respect compliance rules and role‑based access controls.",
+    "overview": "The Entity Acquisition Automation Tool synchronizes with HubSpot, scrapes prospects, imports and scores leads using AI, prioritizes them on a dashboard, and runs automated email/SMS outreach sequences, while providing reporting, audit logging, and compliance controls for admin and operator users.",
     "primary_flows": [
       {
-        "flow_name": "User Authentication & Role Assignment",
+        "flow_name": "System Configuration",
         "actor": "admin_user",
         "steps": [
-          "Admin accesses the login page via web portal or SSO",
-          "Admin enters credentials and passes multi‑factor authentication",
-          "System validates credentials and loads admin dashboard",
-          "Admin assigns roles (manager, analyst) to new users in user_access_control_module"
+          "Log in via SSO or credentials",
+          "Navigate to Settings > Security & Compliance",
+          "Configure Role‑Based Access Control and encryption keys",
+          "Set up HubSpot API credentials and Phantombuster scraping parameters",
+          "Save configuration and verify connection status"
         ],
-        "goal": "Securely grant appropriate system access to all users"
+        "goal": "Establish secure system settings, user roles, and external integrations"
       },
       {
-        "flow_name": "Lead Import & List Building",
-        "actor": "manager_user",
+        "flow_name": "Lead Acquisition & Import",
+        "actor": "operator_user",
         "steps": [
-          "Manager navigates to lead_management_module",
-          "Manager selects import method (CSV upload, web‑scraping connector, LinkedIn search)",
-          "System validates and enriches imported contacts",
-          "Manager applies tags, creates dynamic segments, and saves the lead list"
+          "Log in to the web portal",
+          "Open Lead Import module",
+          "Trigger daily Phantombuster scrape or upload CSV file",
+          "Map source fields to CRM fields",
+          "Run import job and confirm successful ingestion"
         ],
-        "goal": "Create a qualified, segmented prospect list ready for outreach"
+        "goal": "Bring up to 10k new prospect records into the platform each month"
       },
       {
-        "flow_name": "Campaign Creation & Launch",
-        "actor": "manager_user",
+        "flow_name": "AI Lead Scoring & Prioritization",
+        "actor": "operator_user",
         "steps": [
-          "Manager opens email_campaign_module or linkedin_outreach_module",
-          "Manager selects a lead list, edits or creates message templates with dynamic fields",
-          "Manager configures scheduling, A/B test variants, and compliance settings (opt‑out handling)",
-          "Manager launches the campaign; system queues automated LinkedIn requests/DMs and email sends"
+          "Access Lead Scoring module",
+          "Review automatic SageMaker Autopilot scoring run on newly imported leads",
+          "Adjust scoring model parameters if needed",
+          "View prioritized leads on the Lead Prioritization dashboard",
+          "Tag or assign high‑score leads for outreach"
         ],
-        "goal": "Initiate automated, personalized outreach to the selected prospects"
+        "goal": "Generate AI‑driven scores and surface the most qualified prospects for follow‑up"
       },
       {
-        "flow_name": "Performance Analytics Review",
-        "actor": "analyst_user",
+        "flow_name": "Automated Outreach Execution",
+        "actor": "operator_user",
         "steps": [
-          "Analyst logs in and accesses performance_analytics_module",
-          "Analyst selects a campaign or date range",
-          "System displays metrics: open rates, click rates, response rates, connection acceptance, conversion tracking",
-          "Analyst exports reports or creates dashboards for stakeholders"
+          "Select a lead or lead list from the dashboard",
+          "Choose an email sequence (SendGrid) and optional SMS sequence (Twilio)",
+          "Customize message variables and schedule send time",
+          "Launch the outreach campaign",
+          "Monitor real‑time delivery and response status"
         ],
-        "goal": "Evaluate outreach effectiveness and inform future strategy"
+        "goal": "Deliver personalized email/SMS sequences to qualified leads automatically"
       },
       {
-        "flow_name": "System Compliance & Audit Logging",
+        "flow_name": "Reporting, Auditing & Compliance",
         "actor": "admin_user",
         "steps": [
-          "Admin opens compliance_management_module",
-          "Admin reviews GDPR/CCPA opt‑out lists and CAN‑SPAM settings",
-          "Admin configures data encryption policies and audit log retention",
-          "System enforces compliance rules during lead import, campaign execution, and data storage"
+          "Open Reporting Dashboard module",
+          "Review conversion metrics, outreach performance, and lead source attribution",
+          "Access Audit Logging to view all system actions and data changes",
+          "Process GDPR delete‑on‑request workflow for specific contacts",
+          "Export compliance reports for internal or external audit"
         ],
-        "goal": "Ensure all platform activities meet regulatory requirements and are auditable"
+        "goal": "Provide visibility into campaign results, ensure traceability, and maintain regulatory compliance"
       }
     ],
     "entry_points": [
-      "Web portal login page (browser access)",
-      "Single Sign‑On (SAML/OIDC) integration",
+      "Web portal login page (username/password or SSO)",
       "API token authentication for programmatic access",
-      "Mobile app login (if applicable)"
+      "Direct link from HubSpot integration settings"
     ],
     "key_interactions": [
-      "Credential entry and multi‑factor authentication",
-      "Role‑based access control checks on each module",
-      "Lead import validation and enrichment",
-      "Template editor with dynamic field insertion",
-      "Campaign scheduling and compliance rule enforcement",
-      "Automated LinkedIn connection request and DM dispatch",
-      "Cold email sending with deliverability tracking",
-      "Analytics dashboard data refresh and report export",
-      "Audit log generation for user actions and system events"
+      "User authentication and RBAC enforcement",
+      "Bidirectional sync with HubSpot CRM",
+      "Phantombuster prospect scraping and lead import",
+      "SageMaker Autopilot scoring engine execution",
+      "Email dispatch via SendGrid and SMS via Twilio",
+      "Real‑time dashboard updates for lead prioritization and reporting",
+      "Audit log generation for every data change or outreach action",
+      "Encryption handling via AWS KMS for data at rest and in transit",
+      "GDPR delete‑on‑request processing workflow"
     ]
   },
-  "timestamp": "2025-12-01T16:14:29.061Z"
+  "timestamp": "2025-12-02T09:27:36.211Z"
 }

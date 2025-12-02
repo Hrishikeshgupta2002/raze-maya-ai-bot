@@ -1,432 +1,422 @@
 # Product Requirements Document (PRD)  
-**Project Name:** Automation Platform  
-**Domain:** Marketing Automation – B2B Lead Generation & Outreach  
+**Project Name:** Mom Companion App  
 
----  
+---
 
-## 1. Executive Summary  
-The Automation Platform automates prospect generation, LinkedIn outreach, and cold‑email campaigns. It reduces manual effort, improves conversion rates, and ensures regulatory compliance. The MVP will be delivered in three months within a $30‑$50k budget.
+## 1. Executive Summary
+The Mom Companion App is an iOS‑only application that provides daily companionship, communication, and health support for an elderly mother. Family members use secondary accounts to share content, set reminders, and monitor wellbeing. The app delivers conversation prompts, voice‑enabled chat, photo sharing, reminders, entertainment, and health check‑ins while staying within a $10 k budget and a 3‑month timeline.
 
----  
+---
 
-## 2. Current Business State  
+## 2. Current Business State
+- **Loneliness:** Elderly mother experiences limited daily engagement.  
+- **Communication Gap:** No convenient, personalized way to converse or receive updates.  
+- **Health Monitoring:** Family cannot easily check mother’s health status remotely.  
+- **Constraints:**  
+  - Development timeline = 3 months (explicit)  
+  - Budget = $10 k (explicit)  
+  - Target devices = iOS 14 or later (explicit)  
+  - Internet connectivity required for cloud services (explicit)  
 
-| Aspect | Details |
-|--------|---------|
-| **Problems** | • Manual outreach is time‑consuming and error‑prone.<br>• Low lead conversion and engagement rates.<br>• No centralized tool for LinkedIn connection requests, DMs, and cold‑email campaigns.<br>• Compliance handling (GDPR, CCPA, CAN‑SPAM) is ad‑hoc. |
-| **Constraints** | • Implementation timeline: 3 months.<br>• Budget: $30k‑$50k.<br>• No mandated technology stack.<br>• Integrations limited to data import/export formats. |
-| **Pain Points** | • Teams spend excessive hours on repetitive data entry.<br>• Inconsistent messaging leads to poor response rates.<br>• Risk of regulatory violations due to manual opt‑out handling. |
-| **Missing Data** | Current state analysis of existing tool usage is **to be determined**. |
+---
 
----  
+## 3. Problem Statement
+Provide companionship for an elderly mother through a dedicated iOS app.  
 
-## 3. Problem Statement  
-The organization cannot efficiently generate qualified contacts nor engage them at scale. Manual processes cause low conversion, high error rates, and compliance risk. A unified, automated platform is required to centralize lead management, automate LinkedIn and email outreach, and provide real‑time analytics while meeting GDPR/CCPA/CAN‑SPAM rules.
+---
 
----  
+## 4. Desired Outcome
+- Mother feels happy and engaged using the app.  
+- Daily conversation prompts, voice chat, photo sharing, reminders, entertainment, and health check‑ins are available.  
+- Family members can share content and monitor reminders.  
+- Success measured by self‑reported happiness, usage metrics, and health‑check frequency.  
 
-## 4. Desired Outcome  
+---
 
-*Automated prospect generation and outreach* will:  
+## 5. Goals & Objectives
+- Increase primary user happiness and sense of companionship.  
+- Deliver daily conversation prompts.  
+- Enable hands‑free voice‑enabled chat.  
+- Facilitate photo sharing.  
+- Provide reliable reminder notifications.  
+- Offer entertainment (music/video).  
+- Support health check‑ins via Apple HealthKit.  
 
-* Reduce manual outreach time by ≥ 80 % (target).  
-* Increase lead conversion rate to ≥ 15 % (target).  
-* Achieve daily system usage of at least one session per user (target).  
-* Deliver emergency alerts (e.g., “Help” command) within 5 seconds (target).  
-* Provide compliance‑ready audit logs and encrypted data.  
+---
 
-Success will be measured by the metrics in Section 17.  
-
----  
-
-## 5. Goals & Objectives  
-
-| Goal | Objective |
-|------|-----------|
-| **Automation** | Generate qualified leads and launch LinkedIn/email campaigns without manual steps. |
-| **Performance** | Process campaign actions within acceptable latency (see NFRs). |
-| **Compliance** | Enforce GDPR, CCPA, and CAN‑SPAM rules automatically. |
-| **Analytics** | Deliver dashboards that show conversion, open, click, and acceptance rates. |
-| **User Adoption** | Reach ≥ 1 session per day per active user. |
-| **Safety** | Ensure “Help” alerts are delivered ≤ 5 seconds. |
-
----  
-
-## 6. User Personas & Actors  
-
+## 6. User Personas & Actors
 | Actor | Role | Primary Need |
-|-------|------|--------------|
-| **admin_user** | Administrator | Manage users, system settings, audit logs, and compliance configuration. |
-| **manager_user** | Campaign Manager | Import leads, create/edit templates, launch LinkedIn and email campaigns, view own analytics. |
-| **analyst_user** | Analyst | View all analytics, export reports, monitor compliance status. |
+|------|------|--------------|
+| **Elderly Mother** (Primary User) | End‑user who receives prompts, chats, photos, reminders, entertainment, and health check‑ins. | Stay mentally active, feel connected, manage daily tasks. |
+| **Family Member** (Secondary User) | Caregiver who creates reminders, shares photos, and monitors health data. | Support mother’s routine and wellbeing. |
 
-*No additional actors were mentioned in the source transcript.*  
+*(Both actors are explicitly mentioned in the transcript.)*
 
----  
+---
 
 ## 7. Scope V0 (MVP)
 
 ### 7.1 Must‑Have Features (In Scope – Required for MVP)
-
-| Module | Feature | Complexity |
-|--------|---------|------------|
-| compliance_management_module | Data encryption at rest and in transit, role‑based access control, and audit logging. | High |
-| compliance_management_module | GDPR/CCPA opt‑out handling and CAN‑SPAM compliance. | Med |
-| email_campaign_module | Personalized cold email campaign management (template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, real‑time analytics). | High |
-| lead_management_module | Generate qualified leads and automatically engage prospects via LinkedIn connection requests, direct messages, and personalized cold email campaigns. | High |
-| lead_management_module | Lead list management and segmentation with tags, dynamic segments, and bulk edit. | Med |
-| lead_management_module | Prospect sourcing and list building via CSV import, web‑scraping connectors, and LinkedIn search integration. | High |
-| linkedin_outreach_module | Automated LinkedIn connection request sending using unofficial tools. | High |
-| linkedin_outreach_module | Automated LinkedIn direct message outreach using unofficial tools. | High |
-| performance_analytics_module | Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking. | Med |
-| user_access_control_module | Admin has full access to all features, user management, and system settings. | Med |
-| user_access_control_module | Campaign Manager can import leads, edit templates, launch campaigns, and view analytics. | Med |
+| Feature | Module | Complexity |
+|---------|--------|------------|
+| Provide companionship for an elderly mother through a dedicated iOS app | activity_monitoring_module | Med |
+| Daily conversation prompts | conversation_prompt_module | Low |
+| Voice‑enabled chat | voice_chat_module | High |
+| Photo sharing | photo_sharing_module | Med |
+| Reminders | reminder_management_module | Low |
+| Health check‑ins | health_checkin_module | Med |
 
 ### 7.2 Nice‑to‑Have Features (In Scope – Optional)
-
-| Module | Feature | Complexity |
-|--------|---------|------------|
-| user_access_control_module | Analyst can view analytics and reports. | Low |
+| Feature | Module | Complexity |
+|---------|--------|------------|
+| Entertainment content | activity_monitoring_module | Med |
+| Share photos and monitor reminders | reminder_management_module | Low |
 
 ### 7.3 Out of Scope (Not Included in MVP)
+- Social media integration beyond basic photo sharing  
+- Advanced analytics/dashboard for caregivers  
+- Multi‑language support  
+- Wearable device integration  
 
-* “Platform must provide prospect sourcing, list management, high‑personalization email campaigns, LinkedIn connection requests and DMs, basic analytics, and compliance features (summary statement, not a distinct feature).” – **This is NOT built in this version**.  
+These items will NOT be built in this version to keep scope within budget and timeline.
 
----  
+---
 
 ## 8. Features & Requirements  
 
-### 8.1 Compliance Management Module  
-
-**Feature:** Data encryption at rest and in transit, RBAC, audit logging  
-- **Behavior:** System encrypts all stored data with AES‑256. All API traffic uses TLS 1.2+. RBAC checks run on every request. Every user action creates an audit log entry.  
-- **Inputs:** User request (API call, UI action).  
-- **Outputs:** Encrypted data storage, audit log record.  
+### 8.1 Provide Companionship (Overall System Requirement)
+- **Behavior:** The app must be installable on iOS 14+ devices and launch a personalized home screen for the primary user.  
+- **Inputs:** User authentication token, device OS version.  
+- **Outputs:** Home UI showing daily prompt, reminder badge, health summary.  
 - **Acceptance Criteria:**  
-  - 100 % of data at rest is encrypted (verified by security scan).  
-  - 100 % of inbound/outbound traffic uses TLS 1.2+.  
-  - Audit log contains user_id, action, entity, entity_id, timestamp for every request.  
+  - App launches within 2 seconds on iPhone 12 (baseline device).  
+  - Home screen displays at least one prompt or reminder within 1 second of login.  
 - **Error Cases:**  
-  - Encryption key missing → system returns 500 error, logs “Encryption key unavailable”.  
-  - RBAC denial → 403 response, no audit entry for denied action.  
-- **Performance:** No measurable latency impact (to be measured).  
+  - If OS < 14, show “Upgrade required” message and block access.  
+  - If authentication fails, display “Login failed – try again” and allow retry up to 3 times.  
+- **Performance:** Launch latency ≤ 2 s, CPU usage ≤ 15 % during idle.  
 
-**Feature:** GDPR/CCPA opt‑out handling and CAN‑SPAM compliance  
-- **Behavior:** System stores opt‑out flags per contact. Email sends check flag before dispatch. CAN‑SPAM required fields (physical address, unsubscribe link) are mandatory in templates.  
-- **Inputs:** Contact opt‑out request, email template.  
-- **Outputs:** Suppressed send, audit log of opt‑out.  
+### 8.2 Daily Conversation Prompts
+- **Behavior:** Backend generates one text prompt per day per primary user at 09:00 local time.  
+- **Inputs:** User ID, date.  
+- **Processing:** Prompt generation function (could use AI; not specified) stores prompt in Firestore.  
+- **Outputs:** Prompt text displayed in the app; push notification sent.  
 - **Acceptance Criteria:**  
-  - Opt‑out flag prevents any future email or LinkedIn message to that contact.  
-  - All sent emails contain required CAN‑SPAM fields.  
+  - Prompt delivered to 100 % of active users each day.  
+  - Prompt response recorded within 5 seconds of user submission.  
 - **Error Cases:**  
-  - Missing opt‑out flag → system treats as not opted‑out (acceptable).  
-  - Template missing required fields → campaign launch blocked with error “Missing CAN‑SPAM fields”.  
+  - If prompt generation fails, retry up to 3 times with exponential backoff (1 s, 2 s, 4 s).  
+  - If still fails, send “No prompt today – try tomorrow” notification.  
+- **Performance:** Generation latency ≤ 1 s (assumed based on typical cloud function).  
 
-### 8.2 Email Campaign Module  
-
-**Feature:** Personalized cold email campaign management  
-- **Behavior:** Manager creates a campaign, selects a lead segment, chooses a template with dynamic fields, configures schedule, and optional A/B variants. System expands dynamic fields per lead, queues emails to ESP, tracks opens/clicks via ESP webhooks.  
-- **Inputs:** Campaign definition, lead segment, template, schedule, A/B variants.  
-- **Outputs:** Queued email jobs, ESP delivery IDs, analytics records.  
+### 8.3 Voice‑Enabled Chat
+- **Behavior:** Users can start a voice chat session; speech is transcribed to text and optionally synthesized back to speech.  
+- **Inputs:** Microphone audio stream, target user ID.  
+- **Processing:** Apple Speech framework transcribes audio → text; optional Text‑to‑Speech for playback.  
+- **Outputs:** Real‑time transcript displayed; audio sent to remote participant via WebRTC (implementation TBD).  
 - **Acceptance Criteria:**  
-  - 100 % of emails use the selected template with all dynamic fields resolved.  
-  - A/B test split respects configured percentage (e.g., 50/50).  
-  - Delivery status updates are recorded within 30 seconds of ESP webhook receipt.  
+  - Speech‑to‑text accuracy ≥ 85 % for typical elderly voice (assumed based on Apple Speech).  
+  - End‑to‑end latency ≤ 2 seconds from spoken word to remote audio.  
+  - Session logs stored with duration and participants.  
 - **Error Cases:**  
-  - ESP API failure → retry up to 3 times with exponential backoff (1 s, 2 s, 4 s). After retries, mark email as “failed” and log error.  
-  - Template rendering error → campaign launch blocked, error “Dynamic field missing for lead X”.  
+  - If transcription fails, fallback to manual text entry.  
+  - If network drops, attempt reconnection 3 times; on failure, end session with “Connection lost” message.  
+- **Performance:** CPU usage ≤ 20 % during active call on iPhone 12.  
 
-### 8.3 Lead Management Module  
-
-**Feature:** Generate qualified leads and automatic engagement  
-- **Behavior:** System imports leads, enriches with optional third‑party data, tags, and stores. When a campaign runs, system automatically sends LinkedIn connection requests and/or emails based on campaign type.  
-- **Inputs:** Imported lead file, enrichment service response, campaign trigger.  
-- **Outputs:** Lead records, outbound LinkedIn requests, outbound emails.  
+### 8.4 Photo Sharing
+- **Behavior:** Secondary user uploads a photo; primary user receives notification and can view it.  
+- **Inputs:** Image file (≤ 5 MB), optional caption, uploader ID, recipient ID.  
+- **Processing:** Upload to Firebase Storage; metadata stored in Firestore.  
+- **Outputs:** Push notification to recipient; in‑app photo viewer loads image URL.  
 - **Acceptance Criteria:**  
-  - 100 % of imported CSV rows are validated; invalid rows are rejected with error report.  
-  - LinkedIn request rate does not exceed 100 requests per hour per account (rate‑limit enforced).  
-  - Email send respects opt‑out flag.  
+  - Upload completes within 3 seconds for 5 MB image on 4G (assumed).  
+  - Notification delivered within 2 seconds of upload.  
+  - Photo view loads within 2 seconds.  
 - **Error Cases:**  
-  - CSV parsing error → reject file, return error “Invalid CSV format”.  
-  - LinkedIn tool error → retry 3 times, then log “LinkedIn request failed for lead X”.  
+  - If upload fails, retry 2 times with backoff (2 s, 4 s).  
+  - If storage quota exceeded, notify uploader “Storage limit reached”.  
+- **Performance:** Storage bandwidth ≤ 2 Mbps per upload (assumed).  
 
-**Feature:** Lead list management and segmentation  
-- **Behavior:** Manager can add tags, create static or dynamic segments using filter criteria. Dynamic segments evaluate on each campaign run.  
+### 8.5 Reminders
+- **Behavior:** Secondary user creates a reminder; primary user receives push notification at scheduled time.  
+- **Inputs:** Title, datetime, optional voice/text note, owner ID, target user ID.  
+- **Processing:** Store in Firestore; schedule local notification via APNs.  
+- **Outputs:** Notification with title and note; UI to acknowledge.  
 - **Acceptance Criteria:**  
-  - Segment definition saved and reusable.  
-  - Dynamic segment returns correct lead set (verified by test query).  
-
-**Feature:** Prospect sourcing via CSV, web‑scraping, LinkedIn search  
-- **Behavior:** System accepts CSV upload, runs web‑scraping connectors, or calls LinkedIn search wrapper. All sources produce lead records with required fields.  
+  - Reminder fires at scheduled time with ≤ 5 seconds variance.  
+  - Acknowledgement updates status in Firestore within 2 seconds.  
 - **Error Cases:**  
-  - Web‑scraper timeout → retry 2 times, then log “Scraper timeout for source Y”.  
+  - If scheduling fails, fallback to local device alarm.  
+  - If notification delivery fails, log error and retry once.  
+- **Performance:** Notification latency ≤ 5 seconds.  
 
-### 8.4 LinkedIn Outreach Module  
-
-**Feature:** Automated LinkedIn connection request sending  
-- **Behavior:** For each lead in the target segment, system sends a connection request using the unofficial tool, inserting personalization tokens.  
+### 8.6 Health Check‑Ins
+- **Behavior:** At configured times, the app prompts the primary user to complete a health questionnaire and reads data from Apple HealthKit.  
+- **Inputs:** HealthKit permissions, questionnaire responses.  
+- **Processing:** Aggregate HealthKit metrics (steps, heart rate, sleep) and store in Firestore.  
+- **Outputs:** Summary view for primary and secondary users; alert if out‑of‑range.  
 - **Acceptance Criteria:**  
-  - Connection request sent within 5 seconds of queue dequeue (to be measured).  
-  - Rate‑limit of 100 requests per hour enforced.  
+  - Health data read within 2 seconds of request.  
+  - Questionnaire submission stored within 1 second.  
+  - Alert sent to secondary user if any metric exceeds predefined thresholds (e.g., heart rate > 120 bpm).  
 - **Error Cases:**  
-  - Tool returns “blocked” → stop further requests for that account, log “Account blocked”.  
+  - If HealthKit permission denied, show “Enable Health permissions” and skip data collection.  
+  - If read fails, retry once; on second failure, log and continue without data.  
+- **Performance:** Data sync latency ≤ 3 seconds.  
 
-**Feature:** Automated LinkedIn direct message outreach  
-- **Behavior:** After connection acceptance, system sends a direct message using the same tool, with dynamic fields resolved.  
-- **Acceptance Criteria:**  
-  - Message sent within 5 seconds of acceptance detection.  
-- **Error Cases:**  
-  - Message send failure → retry 3 times, then log “Message failed for lead X”.  
+### 8.7 Entertainment Content (Nice‑to‑Have)
+- **Behavior:** Primary user can browse and play curated videos/music.  
+- **Inputs:** Content selection, playback request.  
+- **Processing:** Stream from CDN (provider not specified).  
+- **Outputs:** Media playback UI.  
+- **Acceptance Criteria:** Playback starts within 2 seconds of selection.  
+- **Error Cases:** If streaming fails, show “Unable to load content – try later”.  
+- **Performance:** Buffering ≤ 3 seconds.  
 
-### 8.5 Performance Analytics Module  
-
-**Feature:** Basic performance analytics and reporting  
-- **Behavior:** System aggregates opens, clicks, responses, LinkedIn acceptance, and conversion data per campaign. Data refreshed every 5 minutes.  
-- **Acceptance Criteria:**  
-  - Dashboard shows metrics with ≤ 5 minute lag.  
-  - Exported CSV matches on‑screen data.  
-
-### 8.6 User Access Control Module  
-
-**Feature:** Admin full access, manager limited access, analyst read‑only  
-- **Behavior:** RBAC checks enforce permissions on every API endpoint.  
-- **Acceptance Criteria:**  
-  - Admin can create, edit, delete any object.  
-  - Manager cannot access audit logs.  
-  - Analyst cannot launch campaigns.  
-
----  
+---
 
 ## 9. User Stories & Use Cases  
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
-| US‑01 | As an **admin_user**, I want to manage user roles and permissions, so that I can control access securely. | • Admin can create, edit, delete users.<br>• Role changes take effect immediately.<br>• All changes generate an audit log entry. |
-| US‑02 | As an **admin_user**, I want to configure system‑wide settings and audit logs, so that compliance policies are enforced. | • Settings page saves changes.<br>• Audit log records every change with user_id and timestamp. |
-| US‑03 | As a **manager_user**, I want to import prospect lists via CSV and web‑scraping connectors, so that I can quickly build qualified lead databases. | • CSV upload validates required columns.<br>• Successful import shows count of new leads.<br>• Errors listed per row. |
-| US‑04 | As a **manager_user**, I want to tag and segment leads dynamically, so that I can target specific audiences. | • Tags can be added/removed.<br>• Dynamic segment criteria saved and applied on campaign run. |
-| US‑05 | As a **manager_user**, I want to create and edit email templates with dynamic fields and schedule sends, so that I can run personalized cold email campaigns at optimal times. | • Template editor saves subject, body, dynamic field list.<br>• Scheduler stores future send time.<br>• Missing dynamic field for a lead blocks launch. |
-| US‑06 | As a **manager_user**, I want to launch A/B tests on email variants and view real‑time deliverability metrics, so that I can improve performance. | • A/B split respects configured percentages.<br>• Dashboard shows open/click rates per variant within 5 minutes. |
-| US‑07 | As a **manager_user**, I want to automatically send LinkedIn connection requests to leads, so that I can expand my network efficiently. | • Connection request sent per lead.<br>• Rate‑limit enforced.<br>• Failures logged. |
-| US‑08 | As a **manager_user**, I want to automatically send LinkedIn direct messages to connected prospects, so that I can nurture relationships at scale. | • Message sent after connection acceptance.<br>• Dynamic fields resolved.<br>• Failures retried up to 3 times. |
-| US‑09 | As an **analyst_user**, I want to view dashboards showing open, click, and response rates across email and LinkedIn campaigns, so that I can assess outreach effectiveness. | • Dashboard loads within 3 seconds (to be measured).<br>• Data matches backend records. |
-| US‑10 | As an **analyst_user**, I want to generate conversion tracking reports linking leads to sales outcomes, so that I can measure ROI. | • Report includes lead_id, campaign_id, conversion flag.<br>• Exportable as CSV. |
+| US‑01 | As a **primary_user**, I want daily conversation prompts, so I stay mentally engaged. | Prompt appears each day; user can submit a response; response stored. |
+| US‑02 | As a **primary_user**, I want voice‑enabled chat, so I can talk hands‑free with my family and feel connected. | Call connects; speech transcribed; both parties hear each other; call duration logged. |
+| US‑03 | As a **primary_user**, I want medication and appointment reminders, so I never miss important health tasks. | Reminder notification arrives at correct time; user can acknowledge; status updates. |
+| US‑04 | As a **primary_user**, I want to share photos with my family, so we stay updated on each other's lives. | Photo upload succeeds; recipient receives notification; photo view works. |
+| US‑05 | As a **primary_user**, I want regular health check‑ins, so my caregiver can monitor my wellbeing. | Health questionnaire appears; data saved; alerts sent if abnormal. |
+| US‑06 | As a **primary_user**, I want entertainment content like music and videos, so I can enjoy leisure activities. | Content list loads; playback starts within 2 seconds. |
+| US‑07 | As a **primary_user**, I want companionship through a dedicated iOS app, so I feel less isolated and more supported. | All core features (prompt, chat, photo, reminder, health) function together daily. |
+| US‑08 | As a **secondary_user**, I want to share photos and monitor reminders for the primary_user, so I can support their routine and wellbeing. | Can upload photos, create reminders; both actions trigger notifications to primary_user. |
 
----  
+---
 
 ## 10. User Flows  
 
-### 10.1 User Authentication & Role Assignment  
-1. Admin opens login page (web portal or SSO).  
-2. Admin enters credentials and completes multi‑factor authentication.  
-3. System validates credentials, issues JWT token, and loads admin dashboard.  
-4. Admin navigates to **User Access Control** module.  
-5. Admin creates new user, selects role (manager or analyst), and saves.  
-6. System stores user record, sends welcome email, and logs action.  
+### 10.1 Daily Conversation Engagement
+1. System sends push notification at 09:00.  
+2. Primary user opens app (or taps notification).  
+3. App displays today’s prompt (retrieved from Firestore).  
+4. User selects **Text** or **Voice** response.  
+5. If Voice, Apple Speech transcribes to text.  
+6. User submits response.  
+7. Response stored; activity log updated.  
+8. Success message shown.  
 
-### 10.2 Lead Import & List Building  
-1. Manager selects **Lead Management** module.  
-2. Manager chooses import method: CSV upload, web‑scraping connector, or LinkedIn search.  
-3. System validates file format or connector response.  
-4. System enriches contacts (optional) and stores lead records.  
-5. Manager adds tags, creates a dynamic segment, and saves the list.  
+### 10.2 Voice Chat Interaction Flow
+1. Either user taps **Voice Chat** button.  
+2. App initiates connection via voice_chat_module.  
+3. Apple Speech starts listening; streams audio to remote participant.  
+4. Remote participant hears audio; can reply similarly.  
+5. Call ends when either user taps **End**.  
+6. Call duration logged in activity_monitoring_module.  
 
-### 10.3 Campaign Creation & Launch  
-1. Manager opens **Email Campaign** or **LinkedIn Outreach** module.  
-2. Manager selects target lead list or segment.  
-3. Manager creates or selects a template, inserts dynamic fields, and configures schedule.  
-4. Manager sets compliance options (opt‑out handling, CAN‑SPAM fields).  
-5. Manager launches campaign.  
-6. Scheduler queues jobs; Email Delivery Service or LinkedIn Automation Service processes each job.  
+### 10.3 Photo Sharing Flow
+1. Secondary user opens **Photo Sharing** screen.  
+2. Selects or captures image (≤ 5 MB).  
+3. Adds optional caption.  
+4. Press **Share** → upload to Firebase Storage.  
+5. Metadata written to Firestore.  
+6. Push notification sent to primary user.  
+7. Primary user opens notification, views photo in app.  
 
-### 10.4 Performance Analytics Review  
-1. Analyst logs in and opens **Performance Analytics** module.  
-2. Analyst selects a campaign or date range.  
-3. System displays metrics: open rate, click rate, response rate, connection acceptance, conversion tracking.  
-4. Analyst exports report or creates a dashboard view.  
+### 10.4 Reminder Creation & Notification Flow
+1. Secondary user logs in, navigates to **Reminders**.  
+2. Taps **Create**, enters title, date/time, optional note.  
+3. Saves → reminder stored in Firestore.  
+4. Cloud Function schedules APNs push for the specified time.  
+5. At scheduled time, primary user receives push.  
+6. User taps notification, views reminder, taps **Acknowledge**.  
+7. Acknowledgement updates reminder status in Firestore.  
 
-### 10.5 System Compliance & Audit Logging  
-1. Admin opens **Compliance Management** module.  
-2. Admin reviews opt‑out lists and CAN‑SPAM settings.  
-3. Admin configures data encryption policies and audit log retention period.  
-4. System enforces these rules during lead import, campaign execution, and data storage.  
+### 10.5 Entertainment Content Consumption Flow
+1. Primary user selects **Entertainment** tab.  
+2. List of videos/music loads from CDN (provider not specified).  
+3. User taps an item.  
+4. Media player streams content; playback starts within 2 seconds.  
+5. User can pause, stop, or exit.  
 
----  
+### 10.6 Health Check‑In Flow
+1. At configured time, push notification prompts health check‑in.  
+2. User opens app, sees questionnaire and recent HealthKit metrics.  
+3. User answers questions (e.g., mood, pain).  
+4. App reads HealthKit data (steps, heart rate).  
+5. All data stored in HealthCheckIn collection.  
+6. If any metric exceeds predefined thresholds, Cloud Function sends alert to secondary user.  
+
+---
 
 ## 11. Technical Architecture  
 
-**Components** (inferred from source data):  
+### 11.1 Components
+| Component | Type | Description |
+|-----------|------|-------------|
+| iOS Mobile App | Client | SwiftUI front‑end for primary and secondary users. |
+| Firebase Authentication | Service | Handles user login and token issuance. |
+| Firestore Database | Service | Stores users, prompts, messages, photos metadata, reminders, health data. |
+| Firebase Cloud Functions | Service | Backend logic for notifications, prompt generation, health scheduling. |
+| Firebase Storage | Service | Stores photo binaries and voice recordings. |
+| Apple Speech Framework | Library | Performs speech‑to‑text and text‑to‑speech locally. |
+| Apple HealthKit Integration | Library | Reads health metrics from device. |
+| Push Notification Service (APNs) | Service | Delivers push notifications. |
 
-- **Web Frontend** – SPA (React/Vue) for UI.  
-- **Backend API** – RESTful service handling business logic.  
-- **Auth Service** – OAuth2/JWT for authentication and RBAC.  
-- **Scheduler Service** – Cron/queue worker for timed campaign execution.  
-- **Email Delivery Service** – Third‑party ESP integration.  
-- **LinkedIn Automation Service** – Wrapper around unofficial LinkedIn tools.  
-- **Data Store** – Relational DB (PostgreSQL).  
-- **Audit Logger** – Append‑only log.  
-- **Analytics Engine** – Reporting service aggregating metrics.  
-- **Integration Connectors** – CSV import/export, web‑scraping, LinkedIn search.  
-- **Message Queue** – Managed queue (e.g., AWS SQS).  
+### 11.2 Data Flow & Error Handling
+1. **User Action → App UI** – UI sends request to Cloud Function via HTTPS.  
+2. **Cloud Function → Firestore/Storage** – Writes/reads data.  
+3. **Firestore → Real‑time Listener** – UI updates instantly.  
+4. **Apple Speech** – Processes audio locally; on failure, fallback to manual text entry.  
+5. **HealthKit** – Reads data; if permission denied, UI prompts user to enable.  
+6. **Push Notification** – Cloud Function triggers APNs; if APNs returns error, retry 2 times with exponential backoff (1 s, 2 s).  
 
-**Data Flow & Error Handling** (inferred):  
+*External services not used in this project (e.g., SERP API, large language models) are **not applicable** (explicit).*
 
-1. UI → Backend API → Auth Service (token validation).  
-2. Auth Service → Data Store (read/write).  
-3. Scheduler → Message Queue → Email/LinkedIn services.  
-4. External service failures trigger **retry logic**: up to 3 attempts with exponential backoff (1 s, 2 s, 4 s).  
-5. If retries exhausted, job marked **failed**, error logged, and notification sent to admin.  
+### 11.3 Retry & Fallback Strategies
+- **Cloud Functions:** Retry on transient errors up to 3 times (backoff 1 s, 2 s, 4 s).  
+- **Firebase Storage Uploads:** Retry 2 times (2 s, 4 s).  
+- **Apple Speech:** If transcription fails, present manual text entry field.  
+- **APNs:** If push fails, schedule a local notification as backup.  
 
-**External Dependency Handling** (inferred):  
+### 11.4 Performance & Scalability (Assumed)
+- **Latency:** UI actions ≤ 2 seconds; backend processing ≤ 1 second.  
+- **Throughput:** Support up to 500 concurrent users (assumed based on modest family network).  
+- **Scalability:** Firebase auto‑scales; no manual provisioning required.  
 
-- **API Rate Limits** – Queue throttles requests; back‑off applied on 429 responses.  
-- **Model Non‑Determinism** – Not applicable (no AI model used in this product).  
-- **Token Cost Management** – Not applicable (no LLM usage).  
-- **Batching Constraints** – Jobs processed in batches of ≤ 100 items to stay within rate limits.  
-- **Caching** – Lead lookup results cached for 10 minutes (inferred).  
-- **Deduplication** – Duplicate lead IDs ignored during import (inferred).  
-
----  
+---
 
 ## 12. Data Model  
+*(Entities and relationships are taken directly from source data.)*  
 
-Entities and fields are taken directly from the source data.  
+### 12.1 Entities
+- **User** – fields: user_id, name, role (PrimaryUser/FamilyMember), email, created_at.  
+- **ConversationPrompt** – fields: prompt_id, text, date.  
+- **ChatMessage** – fields: message_id, sender_id, receiver_id, content, voice_blob_url (optional), timestamp.  
+- **Photo** – fields: photo_id, uploader_id, url, caption, uploaded_at.  
+- **Reminder** – fields: reminder_id, owner_id, title, datetime, is_recurring.  
+- **EntertainmentContent** – fields: content_id, type (video/music/game), url, title.  
+- **HealthCheckIn** – fields: checkin_id, user_id, timestamp, metrics (map).  
 
-- **User**, **Lead**, **Segment**, **Campaign**, **Template**, **AnalyticsRecord**, **AuditLog** (see source).  
+### 12.2 Relationships
+- User ↔︎ ChatMessage (one‑to‑many)  
+- User ↔︎ Photo (one‑to‑many)  
+- User ↔︎ Reminder (one‑to‑many)  
+- User ↔︎ HealthCheckIn (one‑to‑many)  
+- User ↔︎ ConversationPrompt (one‑to‑many)  
+- User ↔︎ EntertainmentContent (many‑to‑many)  
 
-**Relationships** (as defined, with inferred note):  
+*(All relationships are explicit in source.)*
 
-- User creates Campaign.  
-- Campaign uses Template.  
-- Campaign targets Segment.  
-- Segment contains Lead.  
-- Campaign generates AnalyticsRecord.  
-- User produces AuditLog.  
-- Lead associated with AnalyticsRecord *(inferred)*.  
+---
 
----  
+## 13. Business Rules
+- App runs on iOS 14+ (explicit).  
+- Internet required for all Firebase services (explicit).  
+- Budget ≤ $10 k (explicit).  
+- Project delivery ≤ 3 months (explicit).  
+- No HIPAA/GDPR compliance required (explicit).  
+- Primary user is a single elderly mother; family members have limited interaction (explicit).  
+- All data stored in Firebase; authentication via Firebase Auth (explicit).  
+- Voice‑enabled chat must use Apple Speech framework (explicit).  
+- Health check‑ins must integrate with Apple HealthKit (explicit).  
 
-## 13. Business Rules  
+---
 
-- All data at rest encrypted with AES‑256.  
-- All data in transit uses TLS 1.2+.  
-- RBAC enforced for every feature.  
-- Audit logging captures all user actions.  
-- GDPR/CCPA opt‑out handling must be supported.  
-- CAN‑SPAM compliance enforced for email campaigns.  
-- LinkedIn automation must use unofficial tools with rate‑limiting safeguards.  
-- Only email and LinkedIn channels are permitted (no SMS/phone).  
-- No AI‑generated content allowed for emails or LinkedIn messages *(inferred from “No advanced AI‑generated content” rule)*.  
-- Integration limited to CSV import/export (no CRM sync).  
-- Project must be delivered within 3 months and budget $30k‑$50k.  
-- System must provide basic performance analytics and reporting.  
-
----  
-
-## 14. Non‑Functional Requirements (NFRs)  
+## 14. Non‑Functional Requirements (NFRs)
 
 | NFR | Requirement | Note |
 |-----|-------------|------|
-| **Latency** | Emergency “Help” alerts delivered ≤ 5 seconds. | Explicit success metric. |
-| **Throughput** | Process minimum 100 lead records per batch. | (assumed based on typical batch size). |
-| **Cost Ceiling** | Maximum third‑party API cost ≤ $5,000 per month. | (assumed based on budget). |
-| **Retry Logic** | Retry failed external API calls up to 3 times with exponential backoff (1 s, 2 s, 4 s). | |
-| **Rate‑Limit Handling** | Queue requests when external service returns 429; back‑off 60 seconds. | |
-| **Uptime** | System availability ≥ 99 % during business hours (9 am‑5 pm EST). | (assumed). |
-| **Security** | API keys stored only in environment variables; never in code or logs. | |
-| **Error Handling** | All errors logged with context; user receives friendly error message. | |
-| **Scalability** | Architecture uses managed queue and auto‑scaling workers to handle load spikes. | (inferred). |
-| **Data Retention** | Audit logs retained for 12 months. | (assumed). |
+| **Latency** | UI actions (prompt load, photo view, reminder ack) ≤ 2 seconds. | (assumed based on typical mobile UX) |
+| **Availability** | System uptime ≥ 99 % during 9 am‑5 pm EST. | (assumed) |
+| **Security** | All data at rest encrypted (Firebase default). API keys stored in environment variables only. | (explicit for Firebase) |
+| **Privacy** | Health data stored encrypted; transmitted over TLS. | (assumed) |
+| **Scalability** | Support up to 500 concurrent users without degradation. | (assumed) |
+| **Cost Ceiling** | Monthly Firebase spend ≤ $500; total ≤ $10 k for project. | (explicit budget) |
+| **Retry Logic** | External calls (Firebase, APNs) retry up to 3 times with exponential backoff. | (explicit) |
+| **Rate‑Limit Handling** | Respect Firebase rate limits; queue requests if limit reached, backoff 60 s. | (assumed) |
+| **Error Logging** | All errors logged with context to Firebase Crashlytics. | (assumed) |
+| **Device Compatibility** | iPhone 8 and newer (iOS 14+). | (inferred from OS requirement) |
+| **Accessibility** | UI supports VoiceOver and larger text sizes. | (assumed based on senior audience) |
 
----  
+---
 
-## 15. Notifications  
+## 15. Notifications
+| Trigger | Recipient | Channel | Description |
+|---------|-----------|---------|-------------|
+| Reminder time reached | Primary User | Push notification | Alert user to perform scheduled activity |
+| Daily conversation prompt generated | Primary User | Push notification | Notify user of new prompt |
+| Family member shares a photo | Primary User | Push notification | Inform user a new photo is available |
+| Health check‑in scheduled time | Primary User | Push notification | Prompt user to complete health check‑in |
+| Health alert (out‑of‑range metric) | Secondary User | Push notification | Notify caregiver of potential issue |
 
-| Event | Recipient | Channel | Description |
-|-------|-----------|---------|-------------|
-| Campaign scheduled | Campaign Manager | Email | Notify when a campaign is successfully scheduled. |
-| Campaign completed | Campaign Manager | Email | Notify when a campaign finishes and provide summary metrics. |
-| Performance threshold breached | Admin | Email | Alert if open rate, click rate, or connection acceptance falls below predefined thresholds. |
-| System error | Admin | Email | Critical system or integration failure notification. |
+*(All triggers are explicit in source.)*
 
----  
+---
 
-## 16. Roles & Permissions  
-
+## 16. Roles & Permissions
 | Role | Permissions |
 |------|-------------|
-| **Admin** | manage_users, configure_system_settings, view_all_analytics, create_edit_delete_campaigns, access_audit_logs, manage_integrations |
-| **Campaign Manager** | import_leads, create_edit_campaigns, launch_campaigns, edit_templates, view_own_analytics, access_basic_reports |
-| **Analyst** | view_all_analytics, export_reports |
+| **PrimaryUser** | view_conversation_prompts, participate_in_voice_chat, view_photos, receive_and_acknowledge_reminders, access_entertainment_content, perform_health_check_ins |
+| **FamilyMember** | upload_photos, set_or_modify_reminders, send_voice_chat_messages, view_conversation_prompts, view_entertainment_content |
 
----  
+*(Roles and permissions are taken directly from source.)*
 
-## 17. Success Metrics  
+---
 
+## 17. Success Metrics
 | Metric | Baseline | Target | Tolerance | Measurement Source |
 |--------|----------|--------|-----------|--------------------|
-| Lead conversion rate | To be determined | ≥ 15 % | ± 2 % | AnalyticsRecord (conversion flag) |
-| Email open rate | To be determined | ≥ 25 % | ± 3 % | ESP webhook data |
-| Email click rate | To be determined | ≥ 10 % | ± 2 % | ESP webhook data |
-| LinkedIn connection acceptance rate | To be determined | ≥ 20 % | ± 3 % | LinkedIn Automation Service logs |
-| Response rate (email + LinkedIn) | To be determined | ≥ 12 % | ± 2 % | AnalyticsRecord |
-| Campaign ROI | To be determined | ≥ 200 % (revenue ≥ 3× cost) | ± 10 % | Finance integration (manual entry) |
-| **Mom happiness** | Not measured | Positive self‑report of increased happiness and reduced loneliness | N/A | Survey sent to Mom after using the platform (inferred from transcript) |
-| Daily usage frequency | Not measured | ≥ 1 session per day per active user | N/A | Frontend session logs |
-| Emergency alert latency | Not measured | ≤ 5 seconds from “Help” command to alert delivery | N/A | System timing logs |
+| Daily Active Users (DAU) | To be determined | ≥ 80 % of enrolled primary users daily | ± 5 % | Firebase Analytics |
+| Prompt Completion Rate | To be determined | ≥ 70 % of daily prompts answered | ± 5 % | Firestore prompt interaction logs |
+| Reminder Acknowledgement Rate | To be determined | ≥ 90 % of reminders acknowledged | ± 3 % | Firestore reminder status |
+| Health Check‑In Frequency | To be determined | ≥ 3 check‑ins per week per user | ± 1 % | HealthCheckIn records |
+| User Satisfaction (Qualitative) | To be determined | Average Likert score ≥ 4 (out of 5) | ± 0.5 | Post‑beta survey |
 
----  
+*(Baseline, target, and tolerance values are **To be determined** during design phase.)*
 
-## 18. Dependencies  
+---
 
-- Auth Service and RBAC must be ready before any role‑specific features.  
-- LinkedIn Automation Service must be set up before LinkedIn outreach features.  
-- Email ESP integration must be completed before email campaign management.  
-- Web‑scraping connectors must be operational before prospect sourcing.  
-- Encryption library and key management must be in place before compliance features.  
-- Analytics Engine must be ready before performance dashboards.  
+## 18. Dependencies
+- **Firebase Authentication, Firestore, Cloud Functions, Storage** – required for backend.  
+- **Apple Speech framework** – required for voice processing.  
+- **Apple HealthKit** – required for health data.  
+- **Third‑party media CDN** – for entertainment content (optional).  
+- **Design assets & UI guidelines** – to be provided by design team (To be determined).  
 
----  
+---
 
-## 19. Assumptions  
+## 19. Assumptions
+- App will be built exclusively for iOS using Swift/SwiftUI. *(explicit)*  
+- Users have reliable internet connectivity. *(explicit)*  
+- Third‑party services will be used for speech‑to‑text, media storage, and health data integration. *(explicit)*  
+- Family members can create secondary accounts for sharing content and monitoring reminders. *(explicit)*  
+- $10 k budget includes third‑party service fees and basic backend hosting. *(explicit)*  
+- No regulatory compliance (HIPAA, GDPR) is required for health data. *(explicit)*  
 
-- **Budget** of $30‑$50k covers third‑party API usage (OpenAI, Apple Music, SMS gateway) and necessary developer licenses. *(as listed in validation feedback)*  
-- Project team has expertise in Swift, iOS development, and the listed Apple frameworks. *(as listed)*  
-- Apple Developer Program enrollment and necessary entitlements (Music, HealthKit, etc.) are already provisioned. *(as listed)*  
-- OpenAI API access with sufficient quota for expected daily conversation volume. *(as listed)*  
-- No regulatory changes affecting HIPAA/GDPR compliance during the 3‑4 month timeline. *(as listed)*  
-- Users will have an iPhone running iOS 15 or later with internet connectivity for most features. *(as listed)*  
-- Third‑party ESP, LinkedIn unofficial tools, and web‑scraping connectors will remain available for the project duration. *(assumed based on current contracts)*  
-- All required SSL/TLS certificates can be obtained before launch. *(assumed)*  
+---
 
----  
+## 20. Risks & Mitigations
+1. **Budget constraint may limit testing and polish** – *Severity: Medium*  
+   *Mitigation:* Prioritize core MVP features; use automated Firebase test labs; allocate contingency for critical bugs.  
 
-## 20. Risks & Mitigations  
+2. **Reliance on constant internet connectivity for Firebase services** – *Severity: High*  
+   *Mitigation:* Implement graceful offline handling with local cache and sync when connection restores.  
 
-1. **LinkedIn unofficial automation tools may be blocked or cause account restrictions** – *Severity: High*  
-   *Mitigation:* Implement strict rate‑limiting, randomize intervals, provide easy disable switch, monitor account health.  
+3. **Firebase service outage could disrupt app functionality** – *Severity: Medium*  
+   *Mitigation:* Add retry logic and fallback UI messages; monitor Firebase status dashboard.  
 
-2. **Email deliverability issues (spam filters, bounces)** – *Severity: Medium*  
-   *Mitigation:* Use reputable ESP, enforce CAN‑SPAM compliance, include unsubscribe link, monitor bounce rates.  
+4. **Apple Speech framework may misinterpret elderly voice patterns** – *Severity: Low*  
+   *Mitigation:* Provide manual text entry fallback; tune speech recognition settings; conduct user testing with target demographic.  
 
-3. **Non‑compliance with GDPR/CCPA opt‑out requests** – *Severity: High*  
-   *Mitigation:* Integrate standard opt‑out handling libraries, store consent flags, purge data on request.  
+5. **Health data handling without compliance may expose privacy concerns** – *Severity: Medium*  
+   *Mitigation:* Store health metrics locally when possible; encrypt any transmitted data; include clear consent UI.  
 
-4. **Scaling constraints within 3‑month timeline** – *Severity: Medium*  
-   *Mitigation:* Leverage cloud managed services (auto‑scaling queues, serverless workers), keep MVP scope narrow.  
+6. **iOS version fragmentation (iOS 14+ devices)** – *Severity: Low*  
+   *Mitigation:* Test on minimum supported version and latest version; use SwiftUI features compatible with iOS 14.  
 
-5 **Budget overruns due to third‑party licensing fees** – *Severity: Low*  
-   *Mitigation:* Assume budget covers ESP licensing (as per assumptions), track spend weekly, prioritize core features.  
+7. **Push notification delivery failures (APNs) leading to missed reminders** – *Severity: Medium*  
+   *Mitigation:* Schedule local notifications as backup; log delivery status for monitoring.  
 
-6. **Integration failures with CSV import or web scrapers** – *Severity: Low*  
-   *Mitigation:* Validate file formats, provide clear error messages, implement retry logic for scrapers.  
+8. **Timeline of 3 months may be insufficient for thorough beta testing** – *Severity: High*  
+   *Mitigation:* Adopt iterative development with early user feedback; limit scope to core features for beta.  
 
-7. **Data breach or unauthorized access** – *Severity: High*  
-   *Mitigation:* Encrypt data at rest and in transit, enforce RBAC, maintain audit logs, conduct regular security reviews.  
-
-8. **Inaccurate analytics due to missing event callbacks** – *Severity: Medium*  
-   *Mitigation:* Use reliable webhook endpoints, implement idempotent processing, fallback polling for ESP metrics.  
-
----  
+--- 
 
 *End of Document*  

@@ -696,10 +696,71 @@ Return the PRD as plain text/markdown. Do not wrap it in JSON or code blocks unl
 
         console.log(cleanContent);
 
-        // Optionally save to file
-        const prdOutputPath = path.join(process.cwd(), "PRD.md");
-        fs.writeFileSync(prdOutputPath, cleanContent, "utf-8");
-        console.log(chalk.green(`\n✅ PRD also saved to: ${chalk.bold(prdOutputPath)}`));
+        // Generate unique filename with timestamp
+        const timestamp = new Date().toISOString().replace(/[:.]/g, '-').replace('T', '_').replace('Z', '');
+        const prdFilename = `PRD_${timestamp}.md`;
+        const prdOutputPath = path.join(process.cwd(), prdFilename);
+
+        try {
+            // Ensure the directory exists
+            const dir = path.dirname(prdOutputPath);
+            if (!fs.existsSync(dir)) {
+                fs.mkdirSync(dir, { recursive: true });
+            }
+
+            // Check if file is currently being written by another process
+            const lockFile = prdOutputPath + '.lock';
+            const maxWaitTime = 5000; // 5 seconds
+            const startTime = Date.now();
+
+            while (fs.existsSync(lockFile) && (Date.now() - startTime) < maxWaitTime) {
+                console.log(chalk.yellow(`⏳  Waiting for PRD file lock to be released...`));
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+
+            if (fs.existsSync(lockFile)) {
+                console.warn(chalk.yellow(`⚠️  PRD file appears to be locked by another process, proceeding anyway`));
+            }
+
+            // Create lock file
+            fs.writeFileSync(lockFile, `Locked by generate_prd.ts at ${new Date().toISOString()}`);
+
+            try {
+                // Write file with atomic operation (create temp file first)
+                const tempPath = prdOutputPath + '.tmp';
+                fs.writeFileSync(tempPath, cleanContent, "utf-8");
+
+                // Atomic rename to prevent race conditions
+                fs.renameSync(tempPath, prdOutputPath);
+
+                console.log(chalk.green(`\n✅ PRD saved to: ${chalk.bold(prdFilename)} (${(cleanContent.length / 1024).toFixed(2)} KB)`));
+
+                // Verify file was written correctly
+                if (fs.existsSync(prdOutputPath)) {
+                    const stats = fs.statSync(prdOutputPath);
+                    if (stats.size === cleanContent.length) {
+                        console.log(chalk.green(`✅ File integrity verified`));
+                    } else {
+                        console.error(chalk.red(`❌ File size mismatch! Expected: ${cleanContent.length}, Got: ${stats.size}`));
+                    }
+                } else {
+                    console.error(chalk.red(`❌ File was not created at expected location`));
+                }
+            } finally {
+                // Always remove lock file
+                try {
+                    if (fs.existsSync(lockFile)) {
+                        fs.unlinkSync(lockFile);
+                    }
+                } catch (lockError) {
+                    console.warn(chalk.yellow(`⚠️  Could not remove lock file: ${lockError instanceof Error ? lockError.message : String(lockError)}`));
+                }
+            }
+
+        } catch (error) {
+            console.error(chalk.red(`❌ Failed to save PRD file: ${error instanceof Error ? error.message : String(error)}`));
+            // Continue with validation even if file save fails
+        }
 
         // ====================================================================
         // Validate PRD against original transcript
@@ -750,8 +811,9 @@ Return JSON with validation results.`;
                     validationData = { is_complete: false, error: "Failed to parse validation" };
                 }
 
-                // Save validation results
-                const validationOutputPath = path.join(process.cwd(), "prd_validation_results.json");
+                // Save validation results with timestamp
+                const validationFilename = `prd_validation_results_${timestamp}.json`;
+                const validationOutputPath = path.join(process.cwd(), validationFilename);
                 fs.writeFileSync(validationOutputPath, JSON.stringify(validationData, null, 2), "utf-8");
 
                 // Auto-update PRD with missing items (User Request: features, requirements, flows ONLY)
@@ -893,7 +955,7 @@ Return JSON with validation results.`;
                     }
                 }
 
-                console.log(chalk.blue(`\n📄 Full validation results saved to: ${chalk.bold(validationOutputPath)}`));
+                console.log(chalk.blue(`\n📄 Full validation results saved to: ${chalk.bold(validationFilename)}`));
 
                 // Offer to regenerate PRD with validation feedback
                 if (!validationData.is_complete && validationData.coverage_score < 80) {
@@ -901,7 +963,8 @@ Return JSON with validation results.`;
                     console.log(chalk.yellow("Consider regenerating the PRD to incorporate missing requirements."));
 
                     // Save a feedback-enhanced prompt for manual regeneration
-                    const feedbackPromptPath = path.join(process.cwd(), "prd_regeneration_prompt.txt");
+                    const feedbackPromptFilename = `prd_regeneration_prompt_${timestamp}.txt`;
+                    const feedbackPromptPath = path.join(process.cwd(), feedbackPromptFilename);
                     const feedbackPrompt = `REGENERATE PRD WITH VALIDATION FEEDBACK
 
 The initial PRD had a coverage score of ${validationData.coverage_score}%. Please regenerate the PRD incorporating the following feedback:
@@ -938,7 +1001,7 @@ INSTRUCTIONS:
 Use the same PRD generation process but with this feedback incorporated.`;
 
                     fs.writeFileSync(feedbackPromptPath, feedbackPrompt, "utf-8");
-                    console.log(chalk.blue(`💡 Feedback prompt saved to: ${chalk.bold(feedbackPromptPath)}`));
+                    console.log(chalk.blue(`💡 Feedback prompt saved to: ${chalk.bold(feedbackPromptFilename)}`));
                     console.log(chalk.gray("   You can use this to manually regenerate the PRD with improvements."));
                 }
             } catch (error) {

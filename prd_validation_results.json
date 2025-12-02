@@ -1,41 +1,34 @@
 {
   "is_complete": false,
   "missing_requirements": [
-    "Bulk edit capability for lead list management (mentioned in Must‑Have features)",
-    "Explicit listing of Out‑of‑Scope items (AI content generation, multi‑channel beyond email/LinkedIn, mobile apps, CRM integrations beyond CSV)",
-    "Assumptions section (budget sufficiency, LinkedIn tool permissibility, cloud provider auto‑scaling, compliance libraries, team staffing)",
-    "Overall campaign ROI metric (success metric mentioned in transcript)",
-    "Lead conversion rate metric (explicitly listed in transcript success metrics)"
+    "Entertainment content is listed as a Must‑Have feature in the transcript but appears as Nice‑to‑Have in the PRD",
+    "Out of Scope items missing from PRD: Multi‑user family admin panel, Offline‑first data sync beyond basic caching, Compliance certifications (HIPAA, GDPR), Performance tuning beyond baseline requirements"
   ],
   "inconsistencies": [
-    "Project name in PRD is \"Automation Platform\" whereas transcript calls it \"LeadGen Automation Platform\"",
-    "PRD adds a \"Help\"/emergency alert feature with 5‑second SLA, which is not in transcript and is not marked as inferred",
-    "Analyst role is treated as a Nice‑to‑Have feature in PRD, but transcript defines Analyst as a core actor with view analytics access",
-    "Out‑of‑Scope description in PRD is vague and contradicts the explicit out‑of‑scope list from transcript",
-    "PRD includes a performance NFR section despite transcript not specifying performance requirements"
+    "Entertainment content classification differs (Must‑Have vs Nice‑to‑Have)",
+    "PRD includes out‑of‑scope items not mentioned in transcript (Multi‑language support, Wearable device integration)",
+    "PRD adds performance and hardware assumptions (e.g., launch on iPhone 12, CPU usage limits) that were not specified in the transcript",
+    "PRD introduces modules and terminology (activity_monitoring_module, voice_chat_module, etc.) not present in the transcript"
   ],
   "missing_actors": [],
-  "missing_features": [
-    "Bulk edit for lead list management"
-  ],
-  "missing_flows": [
-    "Complete end‑to‑end campaign creation and launch flow (PRD truncates the flow description)",
-    "Analyst view‑only analytics/reporting flow"
-  ],
+  "missing_features": [],
+  "missing_flows": [],
   "unmarked_inferences": [
-    "\"Help\"/emergency alert feature with 5‑second SLA",
-    "Statement that there is \"No mandated technology stack\"",
-    "Performance expectations (e.g., latency) not present in transcript"
+    "Performance metrics such as launch latency ≤ 2 s, CPU usage ≤ 15 % during idle",
+    "Assumed baseline device (iPhone 12) for performance testing",
+    "Assumed latency values for cloud functions, uploads, notifications, and media buffering",
+    "Assumed concurrency capacity (up to 500 concurrent users)",
+    "Assumed retry/backoff strategies for various services",
+    "Assumed that voice chat uses WebRTC (implementation TBD)",
+    "Assumed that entertainment content streams from an unspecified CDN"
   ],
   "recommendations": [
-    "Add missing bulk edit functionality to Lead List Management feature list",
-    "Include an explicit Out‑of‑Scope section that lists the four items from the transcript",
-    "Add an Assumptions section mirroring the transcript assumptions",
-    "Mark any inferred or added features (e.g., Help alerts, performance expectations) with brackets or an explicit 'Assumed' label",
-    "Align the project name with the transcript and ensure Analyst role is treated as a core actor, not a nice‑to‑have feature",
-    "Expand the User Flows section to fully describe campaign creation, launch, and analyst reporting flows",
-    "Incorporate all success metrics from the transcript, including overall campaign ROI and lead conversion rate",
-    "Review and remove any contradictory statements in the Out‑of‑Scope section"
+    "Reclassify Entertainment content as a Must‑Have feature to align with the transcript",
+    "Add the missing out‑of‑scope items (Multi‑user family admin panel, Offline‑first sync, Compliance certifications, Performance tuning) to the PRD's Out of Scope section",
+    "Mark all inferred performance numbers, device assumptions, and architectural details with brackets or an explicit 'Assumption' label",
+    "Remove or clearly label any out‑of‑scope features that were not mentioned in the transcript (e.g., Multi‑language support, Wearable integration)",
+    "Ensure that any new terminology or modules introduced are either derived from the transcript or clearly marked as inferred",
+    "Consider adding a concise section that lists all assumptions from the transcript for easier traceability"
   ],
-  "coverage_score": 78
+  "coverage_score": 83
 }

@@ -373,10 +373,10 @@ app.post("/chat/stream", async (req: Request, res: Response) => {
                 // Detect tool results (ToolMessage)
                 if (msgType === "tool" || msgType === "ToolMessage") {
                     const toolName = (messageChunk as any).name || "unknown_tool";
-                    const toolContent = typeof (messageChunk as any).content === 'string' 
-                        ? (messageChunk as any).content 
+                    const toolContent = typeof (messageChunk as any).content === 'string'
+                        ? (messageChunk as any).content
                         : JSON.stringify((messageChunk as any).content);
-                    
+
                     // Stream tool result information
                     res.write(`data: ${JSON.stringify({
                         type: "tool-result",
@@ -384,6 +384,17 @@ app.post("/chat/stream", async (req: Request, res: Response) => {
                         tool_content: toolContent.substring(0, 500), // Limit preview length
                         thread_id: threadId
                     })}\n\n`);
+
+                    // If this is a tool that generates final output (like PRD generation),
+                    // send a completion signal
+                    if (toolName === "run_prd_generator" || toolName === "generateFullPRD") {
+                        res.write(`data: ${JSON.stringify({
+                            type: "tool-complete",
+                            tool_name: toolName,
+                            message: "Tool execution completed successfully",
+                            thread_id: threadId
+                        })}\n\n`);
+                    }
                 }
             }
         }
@@ -410,6 +421,13 @@ app.post("/chat/stream", async (req: Request, res: Response) => {
             res.write(`data: ${JSON.stringify({
                 type: "message",
                 content: sanitizedFinalContent,
+                thread_id: threadId
+            })}\n\n`);
+
+            // Send completion status
+            res.write(`data: ${JSON.stringify({
+                type: "complete",
+                message: "All processing completed successfully",
                 thread_id: threadId
             })}\n\n`);
 

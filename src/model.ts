@@ -13,4 +13,5 @@ export const model = new ChatOpenAI({
     temperature: 0,
     maxTokens: 8192, // Context window size
     timeout: 300000, // 5 minutes timeout for large models (120B model may need more time)
+    maxRetries: 2, // Retry failed requests up to 2 times
 });

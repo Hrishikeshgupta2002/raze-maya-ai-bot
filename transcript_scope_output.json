@@ -1,590 +1,613 @@
 {
-  "project_name": "Automation Platform",
-  "problem_statement": "The organization requires a system to generate qualified contacts and automatically engage them through network connection requests, direct messages, and highly personalized communication workflows, reducing manual outreach effort and improving conversion efficiency.",
-  "domain": "Marketing Automation",
-  "subdomain": "B2B Lead Generation & Outreach",
-  "product_type": "Lead generation automation platform",
+  "project_name": "Entity Acquisition Automation Tool",
+  "problem_statement": "Achieve a minimum of 10 qualified interactions per month by automating data acquisition, AI‑based entity scoring, and communication sequences, with reporting for system users.",
+  "domain": "Marketplace",
+  "subdomain": "B2B Lead Generation for Tech Freelance Marketplace",
+  "product_type": "SaaS Lead Generation and Outreach Tool",
   "in_scope": {
     "must_have_features": [
       {
-        "feature": "Data encryption at rest and in transit, role‑based access control, and audit logging.",
-        "module": "compliance_management_module",
-        "complexity": "High",
-        "description": "Data encryption at rest and in transit, role‑based access control, and audit logging."
-      },
-      {
-        "feature": "GDPR/CCPA opt‑out handling and CAN‑SPAM compliance.",
-        "module": "compliance_management_module",
+        "feature": "Bidirectional HubSpot sync",
+        "module": "crm_sync_module",
         "complexity": "Med",
-        "description": "GDPR/CCPA opt‑out handling and CAN‑SPAM compliance."
+        "description": "Bidirectional HubSpot sync"
       },
       {
-        "feature": "Personalized cold email campaign management including template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, and real-time analytics.",
-        "module": "email_campaign_module",
+        "feature": "Automated daily lead imports",
+        "module": "lead_import_module",
+        "complexity": "Low",
+        "description": "Automated daily lead imports"
+      },
+      {
+        "feature": "Prospect scraping via Phantombuster (10k leads/month)",
+        "module": "lead_import_module",
         "complexity": "High",
-        "description": "Personalized cold email campaign management including template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, and real-time analytics."
+        "description": "Prospect scraping via Phantombuster (10k leads/month)"
       },
       {
-        "feature": "Generate qualified leads and automatically engage prospects via LinkedIn connection requests, direct messages, and personalized cold email campaigns.",
-        "module": "lead_management_module",
+        "feature": "AI‑based lead scoring using SageMaker Autopilot",
+        "module": "lead_scoring_module",
         "complexity": "High",
-        "description": "Generate qualified leads and automatically engage prospects via LinkedIn connection requests, direct messages, and personalized cold email campaigns."
+        "description": "AI‑based lead scoring using SageMaker Autopilot"
       },
       {
-        "feature": "Lead list management and segmentation with tags, dynamic segments, and bulk edit.",
-        "module": "lead_management_module",
+        "feature": "Email outreach sequences via SendGrid",
+        "module": "outreach_email_module",
         "complexity": "Med",
-        "description": "Lead list management and segmentation with tags, dynamic segments, and bulk edit."
+        "description": "Email outreach sequences via SendGrid"
       },
       {
-        "feature": "Prospect sourcing and list building via CSV import, web scraping connectors, and LinkedIn search integration.",
-        "module": "lead_management_module",
-        "complexity": "High",
-        "description": "Prospect sourcing and list building via CSV import, web scraping connectors, and LinkedIn search integration."
-      },
-      {
-        "feature": "Automated LinkedIn connection request sending using unofficial tools.",
-        "module": "linkedin_outreach_module",
-        "complexity": "High",
-        "description": "Automated LinkedIn connection request sending using unofficial tools."
-      },
-      {
-        "feature": "Automated LinkedIn direct message outreach using unofficial tools.",
-        "module": "linkedin_outreach_module",
-        "complexity": "High",
-        "description": "Automated LinkedIn direct message outreach using unofficial tools."
-      },
-      {
-        "feature": "Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking.",
-        "module": "performance_analytics_module",
+        "feature": "Conversion reporting dashboard",
+        "module": "reporting_dashboard_module",
         "complexity": "Med",
-        "description": "Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking."
+        "description": "Conversion reporting dashboard"
       },
       {
-        "feature": "Admin has full access to all features, user management, and system settings.",
-        "module": "user_access_control_module",
+        "feature": "Lead prioritization dashboard",
+        "module": "reporting_dashboard_module",
         "complexity": "Med",
-        "description": "Admin has full access to all features, user management, and system settings."
+        "description": "Lead prioritization dashboard"
       },
       {
-        "feature": "Campaign Manager can import leads, edit templates, launch campaigns, and view analytics.",
-        "module": "user_access_control_module",
+        "feature": "Audit logging of all actions",
+        "module": "security_compliance_module",
+        "complexity": "Low",
+        "description": "Audit logging of all actions"
+      },
+      {
+        "feature": "Encryption at rest and in transit (AWS KMS)",
+        "module": "security_compliance_module",
         "complexity": "Med",
-        "description": "Campaign Manager can import leads, edit templates, launch campaigns, and view analytics."
+        "description": "Encryption at rest and in transit (AWS KMS)"
+      },
+      {
+        "feature": "GDPR compliance (data handling, delete‑on‑request workflow)",
+        "module": "security_compliance_module",
+        "complexity": "Med",
+        "description": "GDPR compliance (data handling, delete‑on‑request workflow)"
+      },
+      {
+        "feature": "Role‑Based Access Control (Admin, SDR)",
+        "module": "security_compliance_module",
+        "complexity": "Low",
+        "description": "Role‑Based Access Control (Admin, SDR)"
       }
     ],
     "nice_to_have_features": [
       {
-        "feature": "Analyst can view analytics and reports.",
-        "module": "user_access_control_module",
+        "feature": "SMS outreach sequences via Twilio (optional)",
+        "module": "outreach_sms_module",
         "complexity": "Low",
-        "description": "Analyst can view analytics and reports."
+        "description": "SMS outreach sequences via Twilio (optional)"
       }
     ]
   },
   "out_of_scope": [
-    "Platform must provide prospect sourcing, list management, high‑personalization email campaigns, LinkedIn connection requests and DMs, basic analytics, and compliance features (summary statement, not a distinct feature)."
+    "Custom AI model training beyond SageMaker Autopilot",
+    "Integration with CRMs other than HubSpot",
+    "Real‑time lead scoring (batch only)",
+    "Advanced predictive analytics beyond the provided dashboards"
   ],
   "must_have_features": [
-    "Data encryption at rest and in transit, role‑based access control, and audit logging.",
-    "GDPR/CCPA opt‑out handling and CAN‑SPAM compliance.",
-    "Personalized cold email campaign management including template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, and real-time analytics.",
-    "Generate qualified leads and automatically engage prospects via LinkedIn connection requests, direct messages, and personalized cold email campaigns.",
-    "Lead list management and segmentation with tags, dynamic segments, and bulk edit.",
-    "Prospect sourcing and list building via CSV import, web scraping connectors, and LinkedIn search integration.",
-    "Automated LinkedIn connection request sending using unofficial tools.",
-    "Automated LinkedIn direct message outreach using unofficial tools.",
-    "Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking.",
-    "Admin has full access to all features, user management, and system settings.",
-    "Campaign Manager can import leads, edit templates, launch campaigns, and view analytics."
+    "Bidirectional HubSpot sync",
+    "Automated daily lead imports",
+    "Prospect scraping via Phantombuster (10k leads/month)",
+    "AI‑based lead scoring using SageMaker Autopilot",
+    "Email outreach sequences via SendGrid",
+    "Conversion reporting dashboard",
+    "Lead prioritization dashboard",
+    "Audit logging of all actions",
+    "Encryption at rest and in transit (AWS KMS)",
+    "GDPR compliance (data handling, delete‑on‑request workflow)",
+    "Role‑Based Access Control (Admin, SDR)"
   ],
   "nice_to_have_features": [
-    "Analyst can view analytics and reports."
+    "SMS outreach sequences via Twilio (optional)"
   ],
   "constraints": [
-    "Implementation timeline of three months",
-    "Budget between $30k and $50k",
-    "No specific technology stack mandated",
-    "Integrations limited to data import/export formats"
+    "Delivery must be completed within 3 months",
+    "Total budget limited to $20,000",
+    "Solution must operate within a cloud environment",
+    "All data must be encrypted at rest and in transit"
   ],
   "non_functional": [
-    "Data at rest encrypted with AES‑256",
-    "Data in transit protected with TLS 1.2+",
-    "Role‑based access control",
-    "Audit logging of all actions",
-    "Compliance handling for data protection and communication regulations",
-    "System must handle concurrent operations with acceptable performance (unspecified)"
+    "Performance: ingestion and scoring completed within 5 minutes of data receipt",
+    "Availability: 99.5% uptime",
+    "Security: encryption at rest and in transit, audit logging of all actions",
+    "Compliance: adherence to applicable data protection regulations and delete‑on‑request workflow",
+    "Scalability: handle growth in record volume without degradation"
   ],
   "users": [
     "admin_user",
-    "manager_user",
-    "analyst_user"
+    "operator_user"
   ],
   "scope_v0_table": [
     {
-      "module": "compliance_management_module",
-      "feature": "Data encryption at rest and in transit, role‑based access control, and audit logging.",
-      "priority": "Must",
-      "complexity": "High"
-    },
-    {
-      "module": "compliance_management_module",
-      "feature": "GDPR/CCPA opt‑out handling and CAN‑SPAM compliance.",
+      "module": "crm_sync_module",
+      "feature": "Bidirectional HubSpot sync",
       "priority": "Must",
       "complexity": "Med"
     },
     {
-      "module": "email_campaign_module",
-      "feature": "Personalized cold email campaign management including template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, and real-time analytics.",
+      "module": "lead_import_module",
+      "feature": "Automated daily lead imports",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "lead_import_module",
+      "feature": "Prospect scraping via Phantombuster (10k leads/month)",
       "priority": "Must",
       "complexity": "High"
     },
     {
-      "module": "lead_management_module",
-      "feature": "Generate qualified leads and automatically engage prospects via LinkedIn connection requests, direct messages, and personalized cold email campaigns.",
+      "module": "lead_scoring_module",
+      "feature": "AI‑based lead scoring using SageMaker Autopilot",
       "priority": "Must",
       "complexity": "High"
     },
     {
-      "module": "lead_management_module",
-      "feature": "Lead list management and segmentation with tags, dynamic segments, and bulk edit.",
+      "module": "outreach_email_module",
+      "feature": "Email outreach sequences via SendGrid",
       "priority": "Must",
       "complexity": "Med"
     },
     {
-      "module": "lead_management_module",
-      "feature": "Prospect sourcing and list building via CSV import, web scraping connectors, and LinkedIn search integration.",
-      "priority": "Must",
-      "complexity": "High"
-    },
-    {
-      "module": "linkedin_outreach_module",
-      "feature": "Automated LinkedIn connection request sending using unofficial tools.",
-      "priority": "Must",
-      "complexity": "High"
-    },
-    {
-      "module": "linkedin_outreach_module",
-      "feature": "Automated LinkedIn direct message outreach using unofficial tools.",
-      "priority": "Must",
-      "complexity": "High"
-    },
-    {
-      "module": "performance_analytics_module",
-      "feature": "Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking.",
-      "priority": "Must",
-      "complexity": "Med"
-    },
-    {
-      "module": "user_access_control_module",
-      "feature": "Admin has full access to all features, user management, and system settings.",
-      "priority": "Must",
-      "complexity": "Med"
-    },
-    {
-      "module": "user_access_control_module",
-      "feature": "Analyst can view analytics and reports.",
+      "module": "outreach_sms_module",
+      "feature": "SMS outreach sequences via Twilio (optional)",
       "priority": "Nice",
       "complexity": "Low"
     },
     {
-      "module": "user_access_control_module",
-      "feature": "Campaign Manager can import leads, edit templates, launch campaigns, and view analytics.",
+      "module": "reporting_dashboard_module",
+      "feature": "Conversion reporting dashboard",
       "priority": "Must",
       "complexity": "Med"
+    },
+    {
+      "module": "reporting_dashboard_module",
+      "feature": "Lead prioritization dashboard",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "security_compliance_module",
+      "feature": "Audit logging of all actions",
+      "priority": "Must",
+      "complexity": "Low"
+    },
+    {
+      "module": "security_compliance_module",
+      "feature": "Encryption at rest and in transit (AWS KMS)",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "security_compliance_module",
+      "feature": "GDPR compliance (data handling, delete‑on‑request workflow)",
+      "priority": "Must",
+      "complexity": "Med"
+    },
+    {
+      "module": "security_compliance_module",
+      "feature": "Role‑Based Access Control (Admin, SDR)",
+      "priority": "Must",
+      "complexity": "Low"
     }
   ],
   "assumptions": [
-    "LinkedIn unofficial tools are permissible and can be integrated.",
-    "Web scraping connectors are available and can be used for prospect sourcing.",
-    "An email service provider with API access is available for cold email campaigns.",
-    "Budget allows for high‑complexity integrations (LinkedIn, web scraping, encryption).",
-    "Compliance requirements are limited to GDPR, CCPA, and CAN‑SPAM as described.",
-    "User roles are limited to admin, manager (campaign manager), and analyst."
+    "AWS account with necessary services (SageMaker, KMS, S3) is available",
+    "HubSpot API credentials and necessary permissions are provided",
+    "Phantombuster usage complies with target site terms of service",
+    "SendGrid and Twilio accounts (API keys) are provisioned",
+    "Compliance team will define GDPR delete‑on‑request workflow",
+    "Target of 10,000 leads/month is achievable with current scraping limits"
   ],
   "dependencies": [
-    "User authentication and role‑based access control must be implemented before any role‑specific features.",
-    "LinkedIn integration (unofficial tools) must be set up before LinkedIn outreach automation.",
-    "Email service provider integration must be completed before email campaign management.",
-    "Web scraping connector setup must precede prospect sourcing feature.",
-    "Encryption library and key management must be in place before compliance features.",
-    "Analytics engine must be ready before performance reporting and manager/analyst dashboards."
+    "AWS infrastructure (SageMaker, KMS, IAM roles)",
+    "HubSpot API access for bidirectional sync",
+    "Phantombuster scripts and schedule",
+    "SendGrid API key for email outreach",
+    "Twilio API key for optional SMS outreach",
+    "Security review and approval for encryption and logging",
+    "Data schema agreement between system and external management platform"
   ],
   "user_stories": [
-    "As an admin_user, I want to manage user roles and permissions, so that I can control access to system features securely.",
-    "As an admin_user, I want to configure system-wide settings and audit logs, so that compliance and security policies are enforced.",
-    "As a manager_user, I want to import prospect lists via CSV and web scraping connectors, so that I can quickly build qualified lead databases.",
-    "As a manager_user, I want to tag and segment leads dynamically, so that I can target specific audiences with tailored campaigns.",
-    "As a manager_user, I want to create and edit email templates with dynamic fields and schedule sends, so that I can run personalized cold email campaigns at optimal times.",
-    "As a manager_user, I want to launch A/B tests on email variants and view real-time deliverability metrics, so that I can improve campaign performance.",
-    "As a manager_user, I want to automatically send LinkedIn connection requests to leads, so that I can expand my network efficiently.",
-    "As a manager_user, I want to automatically send LinkedIn direct messages to connected prospects, so that I can nurture relationships at scale.",
-    "As an analyst_user, I want to view dashboards showing open, click, and response rates across email and LinkedIn campaigns, so that I can assess outreach effectiveness.",
-    "As an analyst_user, I want to generate conversion tracking reports linking leads to sales outcomes, so that I can measure ROI of prospecting activities."
+    "As an admin_user, I want to set up bidirectional HubSpot sync, so that contact and deal data stay consistent between our CRM and HubSpot in real time.",
+    "As an operator_user, I want to view AI‑based lead scores generated by SageMaker Autopilot, so that I can prioritize outreach to the highest‑value prospects.",
+    "As an operator_user, I want the system to run automated daily lead imports, so that my lead list is always up‑to‑date without manual effort.",
+    "As an operator_user, I want a lead prioritization dashboard that ranks leads by score and activity, so that I can focus my time on the most promising opportunities.",
+    "As an operator_user, I want to create and schedule email outreach sequences via SendGrid, so that I can automate personalized email campaigns at scale.",
+    "As an admin_user, I want a conversion reporting dashboard that visualizes funnel metrics, so that I can monitor campaign effectiveness and make data‑driven decisions.",
+    "As an admin_user, I want audit logging of all actions performed in the system, so that we have a complete trace for security reviews and compliance audits.",
+    "As an admin_user, I want role‑based access control (Admin, SDR) to be enforced, so that users only see and act on data appropriate to their responsibilities.",
+    "As an admin_user, I want all data to be encrypted at rest and in transit using AWS KMS, so that sensitive information is protected against unauthorized access.",
+    "As an operator_user, I want to launch SMS outreach sequences via Twilio, so that I can engage prospects through text messaging as an additional channel.",
+    "As an admin_user, I want a GDPR‑compliant delete‑on‑request workflow, so that we can promptly remove personal data when users exercise their rights.",
+    "As an admin_user, I want to configure prospect scraping via Phantombuster to collect up to 10,000 leads per month, so that we can continuously expand our prospect pool for outreach."
   ],
   "layer0": {
-    "domain": "Marketing Automation",
-    "subdomain": "B2B Lead Generation & Outreach",
-    "product_type": "Lead generation automation platform",
+    "domain": "Marketplace",
+    "subdomain": "B2B Lead Generation for Tech Freelance Marketplace",
+    "product_type": "SaaS Lead Generation and Outreach Tool",
     "key_actors": [
       "Admin",
-      "Campaign Manager",
-      "Analyst",
-      "Decision Maker (User)"
+      "SDR (Sales Development Representative)",
+      "User (Decision Maker)",
+      "AI Lead Scoring Model (SageMaker Autopilot) (inferred from AI keywords)"
     ],
     "key_problems": [
-      "Manual outreach effort is time‑consuming and error‑prone",
-      "Low lead conversion and engagement rates",
-      "No centralized tool for LinkedIn connection requests, DMs, and cold email campaigns",
-      "Compliance handling (GDPR, CCPA, CAN‑SPAM) is currently ad‑hoc"
+      "Insufficient qualified conversations (target < 10 per month)",
+      "Manual prospecting is time‑consuming and error‑prone",
+      "No automated lead scoring or prioritization",
+      "Lack of integrated outreach and reporting for SDRs",
+      "Need to ensure GDPR compliance and data security"
     ],
     "key_goals": [
-      "Automatically generate qualified leads",
-      "Send LinkedIn connection requests and direct messages at scale",
-      "Run highly personalized cold email campaigns with dynamic fields and A/B testing",
-      "Improve lead conversion rate, email open/click rates, and LinkedIn acceptance rate",
-      "Maintain full compliance and data security",
-      "Deliver measurable ROI within 3 months"
+      "Automate prospect scraping to collect up to 10k leads/month via Phantombuster",
+      "Import leads daily and store them securely in AWS",
+      "Provide bidirectional sync with HubSpot CRM",
+      "Implement AI‑based lead scoring using SageMaker Autopilot (inferred from AI keywords) – rule‑based MVP initially",
+      "Create lead prioritization and conversion reporting dashboards",
+      "Enable email outreach sequences through SendGrid",
+      "Optionally support SMS outreach via Twilio",
+      "Maintain audit logging, RBAC (Admin, SDR), and encryption at rest/in transit (AWS KMS)",
+      "Achieve lead import and scoring within 5 minutes of ingestion and 99.5% system uptime",
+      "Deliver the MVP within 3 months and under a $20k budget"
     ],
     "constraints": [
-      "Timeline: 3 months (assumes dedicated 2‑person engineering team + product owner)",
-      "Budget: $30k‑$50k (covers third‑party ESP licensing, cloud infrastructure, and unofficial LinkedIn tools)",
-      "Security: AES‑256 at rest, TLS 1.2+ in transit, RBAC, audit logging",
-      "Compliance: GDPR/CCPA opt‑out handling, CAN‑SPAM",
-      "No advanced AI‑driven content generation (out of scope)",
-      "Only email and LinkedIn channels; no SMS, phone, or mobile app",
-      "No integration beyond CSV import/export"
+      "Timeline: 3 months",
+      "Budget: $20,000",
+      "Tech stack limited to Node.js, AWS (Aurora Serverless, KMS, Cognito, SageMaker (deferred), S3, CloudWatch), Phantombuster, HubSpot, SendGrid, optional Twilio",
+      "No existing system to integrate – full end‑to‑end build required",
+      "AI lead scoring is deferred to a later phase (inferred from AI keywords), but still listed as a Must‑Have for future releases",
+      "GDPR compliance must be built into data handling and delete‑on‑request workflow"
     ],
     "hidden_motivations": [
-      "Reduce sales team workload and free up time for higher‑value activities",
-      "Scale outreach without proportional increase in headcount",
-      "Create a data foundation for future AI‑enhanced personalization (inferred from AI keywords)",
-      "Gain competitive advantage by automating LinkedIn outreach"
+      "Reduce manual workload for SDRs and increase their productivity",
+      "Demonstrate AI capability to stakeholders for future expansion",
+      "Create a data foundation that can be leveraged for more advanced AI recommendations later",
+      "Position the freelance marketplace as a tech‑savvy, data‑driven platform to attract higher‑quality clients"
     ],
     "conflicts": [
-      "Use of unofficial LinkedIn automation tools may violate LinkedIn Terms of Service and pose legal risk (assumption says permissible, but conflict remains)",
-      "Budget may be tight for required third‑party ESP licenses and cloud services",
-      "Aggressive 3‑month timeline for a full end‑to‑end platform could clash with development capacity"
+      "AI‑based lead scoring is marked as a Must‑Have but is scheduled for a later phase, creating a contradiction between short‑term MVP scope and long‑term requirement",
+      "Budget of $20k may be insufficient for full SageMaker Autopilot model development and extensive third‑party API usage",
+      "Three‑month timeline is aggressive given the need for security reviews, GDPR compliance checks, and performance testing"
     ],
     "timeline_mentions": [
-      "Project must be delivered within 3 months",
-      "Assumes a dedicated 2‑person engineering team plus a product owner"
+      "Overall project delivery: 3 months",
+      "Daily lead import schedule",
+      "Performance SLA: lead import and scoring within 5 minutes of ingestion",
+      "AI scoring implementation deferred to a later phase (no specific date provided)"
     ],
     "risks": [
-      "Legal risk from LinkedIn policy violations due to unofficial automation tools",
-      "Compliance risk if GDPR/CCPA/CAN‑SPAM handling is incomplete",
-      "Performance risk if auto‑scaling infrastructure is not properly configured",
-      "Budget overrun if third‑party services cost more than anticipated",
-      "Timeline slippage due to scope complexity",
-      "Data security breach if encryption or RBAC is mis‑implemented"
+      "Potential budget overrun due to AI model training and third‑party service costs",
+      "Delays in SageMaker model development could push AI scoring beyond the planned timeline",
+      "Integration failures with HubSpot or Phantombuster could halt lead flow",
+      "Non‑compliance with GDPR could result in legal penalties",
+      "Reliance on external services (Phantombuster, SendGrid, Twilio) may affect availability and SLA adherence",
+      "Performance targets may not be met if data volume or processing pipelines are not optimized"
     ],
-    "chronological_summary": "The project, named LeadGen Automation Platform, aims to replace manual prospect outreach with an automated solution that sources leads, manages lists, and runs personalized cold email and LinkedIn campaigns. The primary problem is the high effort and low conversion of current manual processes. Success will be measured by lead conversion, email open/click rates, LinkedIn acceptance, and overall ROI. Key actors are Admin (full access), Campaign Manager (import, edit, launch, analytics), Analyst (view analytics), and the Decision Maker (User). Must‑have features include CSV import, web‑scraping connectors, LinkedIn search integration, list segmentation, a dynamic email template editor with A/B testing, automated LinkedIn connection requests and direct messages using unofficial tools, and basic performance analytics. Non‑functional requirements mandate AES‑256 encryption, TLS 1.2+ transport security, RBAC, audit logging, and GDPR/CCPA/CAN‑SPAM compliance. Constraints are a 3‑month timeline, $30k‑$50k budget, and no advanced AI content generation (the system is still considered an AI/LLM‑powered solution (inferred from AI keywords)). Assumptions cover availability of cloud auto‑scaling, permissibility of unofficial LinkedIn tools, and sufficient budget for ESP licensing. Out‑of‑scope items are AI‑driven content creation, multi‑channel outreach beyond email and LinkedIn, mobile apps, and deep CRM integrations. Identified risks include legal exposure from LinkedIn automation, compliance gaps, performance and security challenges, budget overruns, and timeline pressure."
+    "chronological_summary": "The project aims to build a SaaS Lead Generation and Outreach Tool for a tech freelance marketplace. The primary problem is the lack of at least 10 qualified conversations per month, caused by manual prospecting and no automated scoring. The solution starts with prospect scraping via Phantombuster to collect up to 10k leads each month, followed by automated daily imports into an AWS‑hosted datastore. A bidirectional sync with HubSpot CRM is required to keep contact data current. For the MVP, a rule‑based lead scoring system will be used, with a future AI‑based lead scoring model built on SageMaker Autopilot (inferred from AI keywords). Leads will be displayed on a prioritization dashboard, and conversion metrics will be tracked on a reporting dashboard. Email outreach sequences will be executed through SendGrid, and optional SMS outreach via Twilio may be added later. Security and compliance measures include audit logging, role‑based access control for Admins and SDRs, encryption at rest and in transit using AWS KMS, and full GDPR compliance with a delete‑on‑request workflow. Performance requirements dictate that lead import and scoring complete within 5 minutes of ingestion and the system maintain 99.5% uptime. The entire solution must be delivered within a 3‑month timeline and a $20k budget, using the specified tech stack. Key risks involve budget constraints, potential delays in AI model development, integration challenges, and compliance enforcement."
   },
   "layer1": {
-    "project_name": "Automation Platform",
-    "problem_statement": "The organization requires a system to generate qualified contacts and automatically engage them through network connection requests, direct messages, and highly personalized communication workflows, reducing manual outreach effort and improving conversion efficiency.",
+    "project_name": "Entity Acquisition Automation Tool",
+    "problem_statement": "Achieve a minimum of 10 qualified interactions per month by automating data acquisition, AI‑based entity scoring, and communication sequences, with reporting for system users.",
     "goals": [
-      "Automatically generate qualified contacts",
-      "Automate connection requests and direct messages at scale",
-      "Enable highly personalized communication workflows with dynamic content and testing",
-      "Provide analytics on engagement and conversion"
+      "Automate acquisition of up to 10,000 records per month",
+      "Implement AI‑based scoring of acquired records",
+      "Provide bidirectional synchronization with an external management system",
+      "Enable automated email communication sequences and optional SMS sequences",
+      "Deliver dashboards for entity prioritization and conversion reporting",
+      "Ensure data encryption at rest and in transit",
+      "Maintain role‑based access control for system users",
+      "Meet performance targets for data ingestion and scoring within defined timeframes",
+      "Achieve 99.5% system availability"
     ],
-    "system_overview": "The system will provide modules for data import, entity management, segmentation, template editing, scheduling, automated network actions, and reporting. Role‑based access will control feature availability.",
+    "system_overview": "The system ingests records from an external acquisition service, stores them securely, synchronizes them with an external management platform, applies AI‑based scoring, and exposes prioritized views and communication workflows through user dashboards. Security, compliance, and performance controls are embedded throughout.",
     "actors": [
       "admin_user",
-      "manager_user",
-      "analyst_user"
+      "operator_user"
     ],
     "constraints": [
-      "Implementation timeline of three months",
-      "Budget between $30k and $50k",
-      "No specific technology stack mandated",
-      "Integrations limited to data import/export formats"
+      "Delivery must be completed within 3 months",
+      "Total budget limited to $20,000",
+      "Solution must operate within a cloud environment",
+      "All data must be encrypted at rest and in transit"
     ],
     "risks": [
-      "Use of unofficial automation tools may violate external platform policies",
-      "Rate‑limiting safeguards may affect throughput",
-      "Compliance with data protection regulations depends on correct configuration",
-      "Limited testing window may impact quality",
-      "Reliance on third‑party services for scaling"
+      "Delay in integration of AI scoring component",
+      "Higher than expected data volume impacting performance",
+      "Failure of bidirectional synchronization with external platform",
+      "Non‑compliance with data protection regulations",
+      "Insufficient uptime affecting user productivity"
     ],
     "assumptions": [
-      "Budget allocated is sufficient for required licenses and infrastructure (assumed)",
-      "Unofficial automation tools are permitted under policy (assumed)",
-      "Cloud provider with auto‑scaling and managed queue services is available (assumed)",
-      "Standard libraries can satisfy compliance requirements (assumed)",
-      "Dedicated two‑person engineering team plus product owner will be available for the three‑month period (assumed)"
+      "External acquisition service can provide up to 10,000 records monthly",
+      "External management platform supports bidirectional data exchange",
+      "Users have reliable internet connectivity",
+      "AI scoring model can be trained with available data within the project timeline",
+      "Encryption services are available from the chosen cloud provider"
     ],
     "non_functional": [
-      "Data at rest encrypted with AES‑256",
-      "Data in transit protected with TLS 1.2+",
-      "Role‑based access control",
-      "Audit logging of all actions",
-      "Compliance handling for data protection and communication regulations",
-      "System must handle concurrent operations with acceptable performance (unspecified)"
+      "Performance: ingestion and scoring completed within 5 minutes of data receipt",
+      "Availability: 99.5% uptime",
+      "Security: encryption at rest and in transit, audit logging of all actions",
+      "Compliance: adherence to applicable data protection regulations and delete‑on‑request workflow",
+      "Scalability: handle growth in record volume without degradation"
     ],
     "out_of_scope": [
-      "Automated generation of content using AI techniques",
-      "Outreach through channels other than network connections and direct messages",
-      "Mobile native application development",
-      "Integration with proprietary external systems beyond basic data import/export"
+      "Integration with optional SMS communication service beyond basic capability",
+      "Advanced AI scoring features beyond the initial rule‑based implementation",
+      "Support for additional external platforms beyond the primary management system",
+      "Custom on‑premise deployment options"
     ]
   },
   "layer2": {
     "modules": [
-      "compliance_management_module",
-      "email_campaign_module",
-      "lead_management_module",
-      "linkedin_outreach_module",
-      "performance_analytics_module",
-      "user_access_control_module"
+      "crm_sync_module",
+      "lead_import_module",
+      "lead_scoring_module",
+      "outreach_email_module",
+      "outreach_sms_module",
+      "reporting_dashboard_module",
+      "security_compliance_module"
     ],
     "module_descriptions": {
-      "compliance_management_module": "Handles GDPR, CCPA, and CAN‑SPAM compliance features such as opt‑out processing, consent tracking, and audit logging for all outreach activities.",
-      "email_campaign_module": "Creates, schedules, and sends personalized cold email sequences with dynamic fields, A/B testing, and integration to third‑party ESPs.",
-      "lead_management_module": "Imports, stores, segments, and enriches prospect data from CSV files and web‑scraping connectors, providing a centralized lead repository.",
-      "linkedin_outreach_module": "Automates LinkedIn connection requests and direct messages at scale using approved automation tools, with personalization tokens and rate‑limit controls.",
-      "performance_analytics_module": "Collects and visualizes key metrics such as open/click rates, response rates, and LinkedIn acceptance rates, offering ROI dashboards for campaign evaluation.",
-      "user_access_control_module": "Implements role‑based access control (RBAC) for Administrators, Campaign Managers, and Analysts, with audit trails and secure authentication."
+      "crm_sync_module": "Handles bidirectional synchronization of lead and contact data between the platform and HubSpot CRM, ensuring data consistency and status updates.",
+      "lead_import_module": "Automates daily scraping of prospects via Phantombuster and imports up to 10k leads into AWS storage, triggering downstream processing.",
+      "lead_scoring_module": "Applies rule‑based scoring to imported leads and provides a placeholder for future AI‑driven scoring using SageMaker Autopilot.",
+      "outreach_email_module": "Manages creation, scheduling, and execution of email outreach sequences through SendGrid, tracking opens and replies.",
+      "outreach_sms_module": "Enables optional SMS outreach campaigns via Twilio, including message templating and delivery status monitoring.",
+      "reporting_dashboard_module": "Aggregates lead conversion metrics and SDR performance data into visual dashboards for real‑time reporting and analysis.",
+      "security_compliance_module": "Implements audit logging, role‑based access control, encryption at rest/in transit, and GDPR‑compliant data handling and deletion workflows."
     }
   },
   "layer3": {
     "features": [
       {
-        "sentence_number": 3,
-        "sentence_text": "Problem Statement: The team needs a platform to generate qualified leads and automatically engage prospects via LinkedIn connection requests, LinkedIn direct messages, and highly personalized cold email campaigns, reducing manual outreach effort and increasing conversion efficiency.",
-        "feature": "Generate qualified leads and automatically engage prospects via LinkedIn connection requests, direct messages, and personalized cold email campaigns.",
-        "module": "lead_management_module"
+        "sentence_number": 15,
+        "sentence_text": "1. Prospect scraping via Phantombuster (10k leads/month)",
+        "feature": "Prospect scraping via Phantombuster (10k leads/month)",
+        "module": "lead_import_module"
       },
       {
-        "sentence_number": 6,
-        "sentence_text": "Users & Actors: 1. Admin – full access to all features, user management, system settings",
-        "feature": "Admin has full access to all features, user management, and system settings.",
-        "module": "user_access_control_module"
-      },
-      {
-        "sentence_number": 7,
-        "sentence_text": "2. Campaign Manager – import leads, edit templates, launch campaigns, view analytics",
-        "feature": "Campaign Manager can import leads, edit templates, launch campaigns, and view analytics.",
-        "module": "user_access_control_module"
-      },
-      {
-        "sentence_number": 8,
-        "sentence_text": "3. Analyst – view analytics and reports",
-        "feature": "Analyst can view analytics and reports.",
-        "module": "performance_analytics_module"
-      },
-      {
-        "sentence_number": 9,
-        "sentence_text": "Must-Have Features: 1. Prospect sourcing and list building (CSV import, web scraping connectors, LinkedIn search integration)",
-        "feature": "Prospect sourcing and list building via CSV import, web scraping connectors, and LinkedIn search integration.",
-        "module": "lead_management_module"
-      },
-      {
-        "sentence_number": 10,
-        "sentence_text": "2. Lead list management and segmentation (tags, dynamic segments, bulk edit)",
-        "feature": "Lead list management and segmentation with tags, dynamic segments, and bulk edit.",
-        "module": "lead_management_module"
-      },
-      {
-        "sentence_number": 11,
-        "sentence_text": "3. Personalized cold email campaign management (high-level personalization, template editor, scheduling, deliverability tracking, advanced dynamic fields, A/B testing, real-time analytics)",
-        "feature": "Personalized cold email campaign management including template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, and real-time analytics.",
-        "module": "email_campaign_module"
-      },
-      {
-        "sentence_number": 12,
-        "sentence_text": "4. Automated LinkedIn connection request sending (using unofficial tools)",
-        "feature": "Automated LinkedIn connection request sending using unofficial tools.",
-        "module": "linkedin_outreach_module"
-      },
-      {
-        "sentence_number": 13,
-        "sentence_text": "5. Automated LinkedIn direct message outreach (using unofficial tools)",
-        "feature": "Automated LinkedIn direct message outreach using unofficial tools.",
-        "module": "linkedin_outreach_module"
-      },
-      {
-        "sentence_number": 14,
-        "sentence_text": "6. Basic performance analytics and reporting (open rates, click rates, response rates, connection acceptance, conversion tracking)",
-        "feature": "Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking.",
-        "module": "performance_analytics_module"
+        "sentence_number": 16,
+        "sentence_text": "2. Bidirectional HubSpot sync",
+        "feature": "Bidirectional HubSpot sync",
+        "module": "crm_sync_module"
       },
       {
         "sentence_number": 17,
-        "sentence_text": "Security: Data encryption at rest (AES‑256) and in transit (TLS 1.2+), Role‑based access control (RBAC), Audit logging",
-        "feature": "Data encryption at rest and in transit, role‑based access control, and audit logging.",
-        "module": "compliance_management_module"
+        "sentence_text": "3. AI‑based lead scoring using SageMaker Autopilot (deferred to later phase, rule‑based for MVP)",
+        "feature": "AI‑based lead scoring using SageMaker Autopilot",
+        "module": "lead_scoring_module"
       },
       {
         "sentence_number": 18,
-        "sentence_text": "Compliance: GDPR/CCPA opt‑out handling, CAN‑SPAM compliance",
-        "feature": "GDPR/CCPA opt‑out handling and CAN‑SPAM compliance.",
-        "module": "compliance_management_module"
+        "sentence_text": "4. Automated daily lead imports",
+        "feature": "Automated daily lead imports",
+        "module": "lead_import_module"
+      },
+      {
+        "sentence_number": 19,
+        "sentence_text": "5. Lead prioritization dashboard",
+        "feature": "Lead prioritization dashboard",
+        "module": "reporting_dashboard_module"
+      },
+      {
+        "sentence_number": 20,
+        "sentence_text": "6. Email outreach sequences via SendGrid",
+        "feature": "Email outreach sequences via SendGrid",
+        "module": "outreach_email_module"
+      },
+      {
+        "sentence_number": 21,
+        "sentence_text": "7. Conversion reporting dashboard",
+        "feature": "Conversion reporting dashboard",
+        "module": "reporting_dashboard_module"
+      },
+      {
+        "sentence_number": 22,
+        "sentence_text": "8. Audit logging (all actions)",
+        "feature": "Audit logging of all actions",
+        "module": "security_compliance_module"
+      },
+      {
+        "sentence_number": 23,
+        "sentence_text": "9. Role‑Based Access Control (Admin, SDR)",
+        "feature": "Role‑Based Access Control (Admin, SDR)",
+        "module": "security_compliance_module"
+      },
+      {
+        "sentence_number": 24,
+        "sentence_text": "10. Encryption at rest and in transit (AWS KMS)",
+        "feature": "Encryption at rest and in transit (AWS KMS)",
+        "module": "security_compliance_module"
       },
       {
         "sentence_number": 26,
-        "sentence_text": "Data & Resources: Available Data: User wants a lead‑gen platform with prospect sourcing, list management, high‑personalization email campaigns, LinkedIn connection requests and DMs, basic analytics, and compliance.",
-        "feature": "Platform must provide prospect sourcing, list management, high‑personalization email campaigns, LinkedIn connection requests and DMs, basic analytics, and compliance features.",
-        "module": "lead_management_module"
+        "sentence_text": "1. SMS outreach sequences via Twilio (optional)",
+        "feature": "SMS outreach sequences via Twilio (optional)",
+        "module": "outreach_sms_module"
+      },
+      {
+        "sentence_number": 29,
+        "sentence_text": "Security: Encryption at rest and in transit (AWS KMS), Audit logging of all actions, Role‑Based Access Control (Admin, SDR), GDPR compliance (data handling, delete‑on‑request workflow)",
+        "feature": "GDPR compliance (data handling, delete‑on‑request workflow)",
+        "module": "security_compliance_module"
       }
     ]
   },
   "layer4": {
     "user_stories": [
       {
-        "story": "As an admin_user, I want to manage user roles and permissions, so that I can control access to system features securely.",
+        "story": "As an admin_user, I want to set up bidirectional HubSpot sync, so that contact and deal data stay consistent between our CRM and HubSpot in real time.",
         "actor": "admin_user",
-        "module": "user_access_control_module",
-        "feature_reference": "Admin has full access to all features, user management, and system settings."
+        "module": "crm_sync_module",
+        "feature_reference": "Bidirectional HubSpot sync"
       },
       {
-        "story": "As an admin_user, I want to configure system-wide settings and audit logs, so that compliance and security policies are enforced.",
+        "story": "As an operator_user, I want to view AI‑based lead scores generated by SageMaker Autopilot, so that I can prioritize outreach to the highest‑value prospects.",
+        "actor": "operator_user",
+        "module": "lead_scoring_module",
+        "feature_reference": "AI‑based lead scoring using SageMaker Autopilot"
+      },
+      {
+        "story": "As an operator_user, I want the system to run automated daily lead imports, so that my lead list is always up‑to‑date without manual effort.",
+        "actor": "operator_user",
+        "module": "lead_import_module",
+        "feature_reference": "Automated daily lead imports"
+      },
+      {
+        "story": "As an operator_user, I want a lead prioritization dashboard that ranks leads by score and activity, so that I can focus my time on the most promising opportunities.",
+        "actor": "operator_user",
+        "module": "reporting_dashboard_module",
+        "feature_reference": "Lead prioritization dashboard"
+      },
+      {
+        "story": "As an operator_user, I want to create and schedule email outreach sequences via SendGrid, so that I can automate personalized email campaigns at scale.",
+        "actor": "operator_user",
+        "module": "outreach_email_module",
+        "feature_reference": "Email outreach sequences via SendGrid"
+      },
+      {
+        "story": "As an admin_user, I want a conversion reporting dashboard that visualizes funnel metrics, so that I can monitor campaign effectiveness and make data‑driven decisions.",
         "actor": "admin_user",
-        "module": "compliance_management_module",
-        "feature_reference": "Data encryption at rest and in transit, role‑based access control, and audit logging."
+        "module": "reporting_dashboard_module",
+        "feature_reference": "Conversion reporting dashboard"
       },
       {
-        "story": "As a manager_user, I want to import prospect lists via CSV and web scraping connectors, so that I can quickly build qualified lead databases.",
-        "actor": "manager_user",
-        "module": "lead_management_module",
-        "feature_reference": "Prospect sourcing and list building via CSV import, web scraping connectors, and LinkedIn search integration."
+        "story": "As an admin_user, I want audit logging of all actions performed in the system, so that we have a complete trace for security reviews and compliance audits.",
+        "actor": "admin_user",
+        "module": "security_compliance_module",
+        "feature_reference": "Audit logging of all actions"
       },
       {
-        "story": "As a manager_user, I want to tag and segment leads dynamically, so that I can target specific audiences with tailored campaigns.",
-        "actor": "manager_user",
-        "module": "lead_management_module",
-        "feature_reference": "Lead list management and segmentation with tags, dynamic segments, and bulk edit."
+        "story": "As an admin_user, I want role‑based access control (Admin, SDR) to be enforced, so that users only see and act on data appropriate to their responsibilities.",
+        "actor": "admin_user",
+        "module": "security_compliance_module",
+        "feature_reference": "Role‑Based Access Control (Admin, SDR)"
       },
       {
-        "story": "As a manager_user, I want to create and edit email templates with dynamic fields and schedule sends, so that I can run personalized cold email campaigns at optimal times.",
-        "actor": "manager_user",
-        "module": "email_campaign_module",
-        "feature_reference": "Personalized cold email campaign management including template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, and real-time analytics."
+        "story": "As an admin_user, I want all data to be encrypted at rest and in transit using AWS KMS, so that sensitive information is protected against unauthorized access.",
+        "actor": "admin_user",
+        "module": "security_compliance_module",
+        "feature_reference": "Encryption at rest and in transit (AWS KMS)"
       },
       {
-        "story": "As a manager_user, I want to launch A/B tests on email variants and view real-time deliverability metrics, so that I can improve campaign performance.",
-        "actor": "manager_user",
-        "module": "email_campaign_module",
-        "feature_reference": "Personalized cold email campaign management including template editor, scheduling, deliverability tracking, dynamic fields, A/B testing, and real-time analytics."
+        "story": "As an operator_user, I want to launch SMS outreach sequences via Twilio, so that I can engage prospects through text messaging as an additional channel.",
+        "actor": "operator_user",
+        "module": "outreach_sms_module",
+        "feature_reference": "SMS outreach sequences via Twilio (optional)"
       },
       {
-        "story": "As a manager_user, I want to automatically send LinkedIn connection requests to leads, so that I can expand my network efficiently.",
-        "actor": "manager_user",
-        "module": "linkedin_outreach_module",
-        "feature_reference": "Automated LinkedIn connection request sending using unofficial tools."
+        "story": "As an admin_user, I want a GDPR‑compliant delete‑on‑request workflow, so that we can promptly remove personal data when users exercise their rights.",
+        "actor": "admin_user",
+        "module": "security_compliance_module",
+        "feature_reference": "GDPR compliance (data handling, delete‑on‑request workflow)"
       },
       {
-        "story": "As a manager_user, I want to automatically send LinkedIn direct messages to connected prospects, so that I can nurture relationships at scale.",
-        "actor": "manager_user",
-        "module": "linkedin_outreach_module",
-        "feature_reference": "Automated LinkedIn direct message outreach using unofficial tools."
-      },
-      {
-        "story": "As an analyst_user, I want to view dashboards showing open, click, and response rates across email and LinkedIn campaigns, so that I can assess outreach effectiveness.",
-        "actor": "analyst_user",
-        "module": "performance_analytics_module",
-        "feature_reference": "Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking."
-      },
-      {
-        "story": "As an analyst_user, I want to generate conversion tracking reports linking leads to sales outcomes, so that I can measure ROI of prospecting activities.",
-        "actor": "analyst_user",
-        "module": "performance_analytics_module",
-        "feature_reference": "Basic performance analytics and reporting of open rates, click rates, response rates, connection acceptance, and conversion tracking."
+        "story": "As an admin_user, I want to configure prospect scraping via Phantombuster to collect up to 10,000 leads per month, so that we can continuously expand our prospect pool for outreach.",
+        "actor": "admin_user",
+        "module": "lead_import_module",
+        "feature_reference": "Prospect scraping via Phantombuster (10k leads/month)"
       }
     ]
   },
   "user_flow": {
-    "overview": "The Automation Platform enables admins to configure system settings and users, managers to source leads, build segmented lists, create personalized email and LinkedIn outreach campaigns, and launch them automatically, while analysts monitor performance through dashboards. All actions respect compliance rules and role‑based access controls.",
+    "overview": "The Entity Acquisition Automation Tool synchronizes with HubSpot, scrapes prospects, imports and scores leads using AI, prioritizes them on a dashboard, and runs automated email/SMS outreach sequences, while providing reporting, audit logging, and compliance controls for admin and operator users.",
     "primary_flows": [
       {
-        "flow_name": "User Authentication & Role Assignment",
+        "flow_name": "System Configuration",
         "actor": "admin_user",
         "steps": [
-          "Admin accesses the login page via web portal or SSO",
-          "Admin enters credentials and passes multi‑factor authentication",
-          "System validates credentials and loads admin dashboard",
-          "Admin assigns roles (manager, analyst) to new users in user_access_control_module"
+          "Log in via SSO or credentials",
+          "Navigate to Settings > Security & Compliance",
+          "Configure Role‑Based Access Control and encryption keys",
+          "Set up HubSpot API credentials and Phantombuster scraping parameters",
+          "Save configuration and verify connection status"
         ],
-        "goal": "Securely grant appropriate system access to all users"
+        "goal": "Establish secure system settings, user roles, and external integrations"
       },
       {
-        "flow_name": "Lead Import & List Building",
-        "actor": "manager_user",
+        "flow_name": "Lead Acquisition & Import",
+        "actor": "operator_user",
         "steps": [
-          "Manager navigates to lead_management_module",
-          "Manager selects import method (CSV upload, web‑scraping connector, LinkedIn search)",
-          "System validates and enriches imported contacts",
-          "Manager applies tags, creates dynamic segments, and saves the lead list"
+          "Log in to the web portal",
+          "Open Lead Import module",
+          "Trigger daily Phantombuster scrape or upload CSV file",
+          "Map source fields to CRM fields",
+          "Run import job and confirm successful ingestion"
         ],
-        "goal": "Create a qualified, segmented prospect list ready for outreach"
+        "goal": "Bring up to 10k new prospect records into the platform each month"
       },
       {
-        "flow_name": "Campaign Creation & Launch",
-        "actor": "manager_user",
+        "flow_name": "AI Lead Scoring & Prioritization",
+        "actor": "operator_user",
         "steps": [
-          "Manager opens email_campaign_module or linkedin_outreach_module",
-          "Manager selects a lead list, edits or creates message templates with dynamic fields",
-          "Manager configures scheduling, A/B test variants, and compliance settings (opt‑out handling)",
-          "Manager launches the campaign; system queues automated LinkedIn requests/DMs and email sends"
+          "Access Lead Scoring module",
+          "Review automatic SageMaker Autopilot scoring run on newly imported leads",
+          "Adjust scoring model parameters if needed",
+          "View prioritized leads on the Lead Prioritization dashboard",
+          "Tag or assign high‑score leads for outreach"
         ],
-        "goal": "Initiate automated, personalized outreach to the selected prospects"
+        "goal": "Generate AI‑driven scores and surface the most qualified prospects for follow‑up"
       },
       {
-        "flow_name": "Performance Analytics Review",
-        "actor": "analyst_user",
+        "flow_name": "Automated Outreach Execution",
+        "actor": "operator_user",
         "steps": [
-          "Analyst logs in and accesses performance_analytics_module",
-          "Analyst selects a campaign or date range",
-          "System displays metrics: open rates, click rates, response rates, connection acceptance, conversion tracking",
-          "Analyst exports reports or creates dashboards for stakeholders"
+          "Select a lead or lead list from the dashboard",
+          "Choose an email sequence (SendGrid) and optional SMS sequence (Twilio)",
+          "Customize message variables and schedule send time",
+          "Launch the outreach campaign",
+          "Monitor real‑time delivery and response status"
         ],
-        "goal": "Evaluate outreach effectiveness and inform future strategy"
+        "goal": "Deliver personalized email/SMS sequences to qualified leads automatically"
       },
       {
-        "flow_name": "System Compliance & Audit Logging",
+        "flow_name": "Reporting, Auditing & Compliance",
         "actor": "admin_user",
         "steps": [
-          "Admin opens compliance_management_module",
-          "Admin reviews GDPR/CCPA opt‑out lists and CAN‑SPAM settings",
-          "Admin configures data encryption policies and audit log retention",
-          "System enforces compliance rules during lead import, campaign execution, and data storage"
+          "Open Reporting Dashboard module",
+          "Review conversion metrics, outreach performance, and lead source attribution",
+          "Access Audit Logging to view all system actions and data changes",
+          "Process GDPR delete‑on‑request workflow for specific contacts",
+          "Export compliance reports for internal or external audit"
         ],
-        "goal": "Ensure all platform activities meet regulatory requirements and are auditable"
+        "goal": "Provide visibility into campaign results, ensure traceability, and maintain regulatory compliance"
       }
     ],
     "entry_points": [
-      "Web portal login page (browser access)",
-      "Single Sign‑On (SAML/OIDC) integration",
+      "Web portal login page (username/password or SSO)",
       "API token authentication for programmatic access",
-      "Mobile app login (if applicable)"
+      "Direct link from HubSpot integration settings"
     ],
     "key_interactions": [
-      "Credential entry and multi‑factor authentication",
-      "Role‑based access control checks on each module",
-      "Lead import validation and enrichment",
-      "Template editor with dynamic field insertion",
-      "Campaign scheduling and compliance rule enforcement",
-      "Automated LinkedIn connection request and DM dispatch",
-      "Cold email sending with deliverability tracking",
-      "Analytics dashboard data refresh and report export",
-      "Audit log generation for user actions and system events"
+      "User authentication and RBAC enforcement",
+      "Bidirectional sync with HubSpot CRM",
+      "Phantombuster prospect scraping and lead import",
+      "SageMaker Autopilot scoring engine execution",
+      "Email dispatch via SendGrid and SMS via Twilio",
+      "Real‑time dashboard updates for lead prioritization and reporting",
+      "Audit log generation for every data change or outreach action",
+      "Encryption handling via AWS KMS for data at rest and in transit",
+      "GDPR delete‑on‑request processing workflow"
     ]
   },
   "business_rules": {
     "rules": [
-      "All data must be encrypted at rest using AES‑256",
-      "All data in transit must use TLS 1.2 or higher",
-      "Role‑based access control (RBAC) must be enforced for all features",
-      "Audit logging must capture user actions for compliance",
-      "GDPR and CCPA opt‑out handling must be supported for contacts",
-      "CAN‑SPAM compliance must be enforced for email campaigns",
-      "LinkedIn automation must use unofficial tools with rate‑limiting safeguards",
-      "Only email and LinkedIn channels are permitted for outreach (no SMS, phone, or other channels)",
-      "No advanced AI‑generated content is allowed for emails or LinkedIn messages",
-      "Integration with proprietary CRMs is out of scope; only CSV import/export is allowed",
-      "Project must be delivered within 3 months and budget $30k‑$50k",
-      "System must support basic performance analytics and reporting"
+      "Generate at least 10 qualified conversations per month",
+      "Scrape up to 10,000 leads per month via Phantombuster",
+      "Lead import and scoring must complete within 5 minutes of ingestion (scrape → store ≤2 min, scoring ≤1 min, dashboard refresh ≤2 min)",
+      "System uptime must be 99.5% monthly",
+      "All data must be encrypted at rest and in transit using AWS KMS",
+      "Audit logging of all actions is required",
+      "Role‑Based Access Control must enforce Admin and SDR permissions",
+      "GDPR compliance must be enforced, including delete‑on‑request workflow",
+      "Only HubSpot is supported as CRM integration",
+      "AI‑based lead scoring using SageMaker Autopilot is deferred; MVP uses rule‑based scoring"
     ],
     "notes": ""
   },
@@ -592,7 +615,7 @@
     "entities": [
       {
         "name": "User",
-        "description": "System user with assigned role",
+        "description": "System user, either Admin or SDR",
         "fields": [
           {
             "name": "user_id",
@@ -602,28 +625,23 @@
           {
             "name": "email",
             "type": "string",
-            "description": "Login email"
-          },
-          {
-            "name": "password_hash",
-            "type": "string",
-            "description": "Hashed password"
+            "description": "User email address"
           },
           {
             "name": "role",
             "type": "enum",
-            "description": "Admin, CampaignManager, Analyst"
+            "description": "Admin or SDR"
           },
           {
             "name": "created_at",
-            "type": "datetime",
-            "description": "Record creation timestamp"
+            "type": "timestamp",
+            "description": "Record creation time"
           }
         ]
       },
       {
         "name": "Lead",
-        "description": "Prospect contact information",
+        "description": "Prospect data scraped from the web",
         "fields": [
           {
             "name": "lead_id",
@@ -631,362 +649,294 @@
             "description": "Primary key"
           },
           {
-            "name": "first_name",
-            "type": "string"
+            "name": "source_url",
+            "type": "string",
+            "description": "URL where lead was scraped"
           },
           {
-            "name": "last_name",
-            "type": "string"
+            "name": "name",
+            "type": "string",
+            "description": "Prospect name"
           },
           {
             "name": "email",
-            "type": "string"
-          },
-          {
-            "name": "linkedin_url",
-            "type": "string"
-          },
-          {
-            "name": "source",
             "type": "string",
-            "description": "CSV, web scrape, LinkedIn search"
+            "description": "Prospect email"
           },
           {
-            "name": "tags",
-            "type": "array[string]"
+            "name": "company",
+            "type": "string",
+            "description": "Prospect company"
           },
           {
-            "name": "created_at",
-            "type": "datetime"
-          }
-        ]
-      },
-      {
-        "name": "Segment",
-        "description": "Dynamic or static grouping of leads",
-        "fields": [
-          {
-            "name": "segment_id",
-            "type": "UUID"
-          },
-          {
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "name": "criteria",
-            "type": "json",
-            "description": "Dynamic filter definition"
-          },
-          {
-            "name": "lead_ids",
-            "type": "array[UUID]"
-          }
-        ]
-      },
-      {
-        "name": "Campaign",
-        "description": "Outbound outreach campaign",
-        "fields": [
-          {
-            "name": "campaign_id",
-            "type": "UUID"
-          },
-          {
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "name": "owner_user_id",
-            "type": "UUID"
-          },
-          {
-            "name": "type",
-            "type": "enum",
-            "description": "Email, LinkedInConnection, LinkedInMessage"
+            "name": "scraped_at",
+            "type": "timestamp",
+            "description": "When the lead was scraped"
           },
           {
             "name": "status",
             "type": "enum",
-            "description": "Draft, Scheduled, Running, Completed, Paused"
+            "description": "e.g., new, contacted, qualified, converted"
           },
           {
-            "name": "schedule_time",
-            "type": "datetime"
+            "name": "assigned_to",
+            "type": "UUID",
+            "description": "FK to User (SDR)"
           },
           {
-            "name": "template_id",
-            "type": "UUID"
+            "name": "score",
+            "type": "float",
+            "description": "Lead score (rule‑based or AI)"
           },
           {
-            "name": "segment_id",
-            "type": "UUID"
-          },
-          {
-            "name": "created_at",
-            "type": "datetime"
+            "name": "deleted",
+            "type": "boolean",
+            "description": "GDPR delete‑on‑request flag"
           }
         ]
       },
       {
-        "name": "Template",
-        "description": "Email or LinkedIn message template with dynamic fields",
+        "name": "OutreachSequence",
+        "description": "Email or SMS sequence configured for a lead",
         "fields": [
           {
-            "name": "template_id",
-            "type": "UUID"
+            "name": "sequence_id",
+            "type": "UUID",
+            "description": "Primary key"
           },
           {
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "name": "subject",
-            "type": "string",
-            "description": "(for email)"
-          },
-          {
-            "name": "body",
-            "type": "text"
+            "name": "lead_id",
+            "type": "UUID",
+            "description": "FK to Lead"
           },
           {
             "name": "type",
             "type": "enum",
-            "description": "Email, LinkedInMessage"
+            "description": "email or sms"
           },
           {
-            "name": "dynamic_fields",
-            "type": "array[string]"
+            "name": "step_number",
+            "type": "int",
+            "description": "Order of the step"
           },
           {
-            "name": "created_at",
-            "type": "datetime"
-          }
-        ]
-      },
-      {
-        "name": "AnalyticsRecord",
-        "description": "Performance data for a campaign",
-        "fields": [
-          {
-            "name": "record_id",
-            "type": "UUID"
+            "name": "template_id",
+            "type": "string",
+            "description": "Reference to email/SMS template"
           },
           {
-            "name": "campaign_id",
-            "type": "UUID"
+            "name": "sent_at",
+            "type": "timestamp",
+            "description": "When the step was sent"
           },
           {
-            "name": "metric_name",
-            "type": "string"
-          },
-          {
-            "name": "value",
-            "type": "float"
-          },
-          {
-            "name": "timestamp",
-            "type": "datetime"
+            "name": "status",
+            "type": "enum",
+            "description": "pending, sent, failed"
           }
         ]
       },
       {
         "name": "AuditLog",
-        "description": "System audit trail",
+        "description": "Record of system actions for compliance",
         "fields": [
           {
             "name": "log_id",
-            "type": "UUID"
+            "type": "UUID",
+            "description": "Primary key"
           },
           {
             "name": "user_id",
-            "type": "UUID"
+            "type": "UUID",
+            "description": "User performing the action"
           },
           {
             "name": "action",
-            "type": "string"
+            "type": "string",
+            "description": "Description of the action"
           },
           {
-            "name": "entity",
-            "type": "string"
+            "name": "entity_type",
+            "type": "string",
+            "description": "Entity affected"
           },
           {
             "name": "entity_id",
-            "type": "UUID"
+            "type": "UUID",
+            "description": "ID of the affected entity"
           },
           {
             "name": "timestamp",
-            "type": "datetime"
+            "type": "timestamp",
+            "description": "When the action occurred"
           },
           {
-            "name": "details",
-            "type": "json"
+            "name": "ip_address",
+            "type": "string",
+            "description": "Source IP (optional)"
           }
         ]
       }
     ],
     "relationships": [
       {
-        "from_entity": "User",
-        "to_entity": "Campaign",
-        "relationship_type": "creates",
-        "description": "User owns a campaign"
-      },
-      {
-        "from_entity": "Campaign",
-        "to_entity": "Template",
-        "relationship_type": "uses",
-        "description": "Campaign references a template"
-      },
-      {
-        "from_entity": "Campaign",
-        "to_entity": "Segment",
-        "relationship_type": "targets",
-        "description": "Campaign runs against a segment of leads"
-      },
-      {
-        "from_entity": "Segment",
-        "to_entity": "Lead",
-        "relationship_type": "contains",
-        "description": "Segment groups multiple leads"
-      },
-      {
-        "from_entity": "Campaign",
-        "to_entity": "AnalyticsRecord",
-        "relationship_type": "generates",
-        "description": "Analytics recorded per campaign"
-      },
-      {
-        "from_entity": "User",
-        "to_entity": "AuditLog",
-        "relationship_type": "produces",
-        "description": "User actions are logged"
-      },
-      {
         "from_entity": "Lead",
-        "to_entity": "AnalyticsRecord",
-        "relationship_type": "associated",
-        "description": "(inferred) lead-level response metrics"
+        "to_entity": "User",
+        "relationship_type": "many-to-one",
+        "description": "Lead assigned to an SDR"
+      },
+      {
+        "from_entity": "OutreachSequence",
+        "to_entity": "Lead",
+        "relationship_type": "many-to-one",
+        "description": "Sequence belongs to a lead"
+      },
+      {
+        "from_entity": "AuditLog",
+        "to_entity": "User",
+        "relationship_type": "many-to-one",
+        "description": "Log entry records the acting user"
+      },
+      {
+        "from_entity": "AuditLog",
+        "to_entity": "Lead",
+        "relationship_type": "optional",
+        "description": "Log may reference a lead"
       }
     ]
   },
   "system_architecture": {
     "components": [
       {
-        "name": "Web Frontend",
-        "type": "SPA",
-        "description": "React/Vue UI for admin, campaign manager, analyst"
+        "name": "Phantombuster Scraper",
+        "type": "external_service",
+        "description": "Scrapes prospect data from target sites"
       },
       {
-        "name": "Backend API",
-        "type": "RESTful",
-        "description": "Handles business logic, CRUD, authentication"
+        "name": "Ingestion Service",
+        "type": "nodejs_microservice",
+        "description": "Processes scraped data, stores in Aurora"
       },
       {
-        "name": "Auth Service",
-        "type": "OAuth2/JWT",
-        "description": "Manages login, RBAC, token issuance"
+        "name": "AWS Aurora Serverless",
+        "type": "database",
+        "description": "Primary relational store for leads, users, sequences"
       },
       {
-        "name": "Scheduler Service",
-        "type": "Cron/Queue Worker",
-        "description": "Triggers campaign execution at scheduled times"
+        "name": "Rule‑Based Scoring Engine",
+        "type": "nodejs_service",
+        "description": "Applies rule‑based lead scoring (MVP)"
       },
       {
-        "name": "Email Delivery Service",
-        "type": "Third‑party ESP Integration",
-        "description": "Sends personalized cold emails, tracks opens/clicks"
+        "name": "SageMaker Autopilot Scoring",
+        "type": "aws_service",
+        "description": "Deferred AI scoring component"
       },
       {
-        "name": "LinkedIn Automation Service",
-        "type": "Unofficial Tool Wrapper",
-        "description": "Sends connection requests and DMs with rate‑limiting"
+        "name": "HubSpot Sync Service",
+        "type": "nodejs_microservice",
+        "description": "Bidirectional sync with HubSpot"
       },
       {
-        "name": "Data Store",
-        "type": "Relational DB (e.g., PostgreSQL)",
-        "description": "Stores users, leads, campaigns, templates, analytics"
+        "name": "SendGrid Email Service",
+        "type": "external_service",
+        "description": "Sends email outreach"
       },
       {
-        "name": "Audit Logger",
-        "type": "Append‑only Log",
-        "description": "Writes audit events to secure storage"
+        "name": "Twilio SMS Service",
+        "type": "external_service",
+        "description": "Optional SMS outreach"
       },
       {
-        "name": "Analytics Engine",
-        "type": "Reporting Service",
-        "description": "Aggregates metrics for dashboards"
+        "name": "Dashboard UI",
+        "type": "web_app",
+        "description": "Lead prioritization and conversion reporting"
       },
       {
-        "name": "Integration Connectors",
-        "type": "Adapter",
-        "description": "CSV import/export, web‑scraping connectors, LinkedIn search API"
+        "name": "AWS Cognito",
+        "type": "auth_service",
+        "description": "User authentication and RBAC"
       },
       {
-        "name": "Message Queue",
-        "type": "Managed Queue (e.g., AWS SQS)",
-        "description": "Decouples task execution for email/LinkedIn jobs"
+        "name": "AWS KMS",
+        "type": "security_service",
+        "description": "Encryption at rest and in transit"
+      },
+      {
+        "name": "Audit Logging Service",
+        "type": "nodejs_service",
+        "description": "Writes audit records to Aurora"
+      },
+      {
+        "name": "CloudWatch Monitoring",
+        "type": "monitoring_service",
+        "description": "Metrics, alerts, uptime tracking"
       }
     ],
-    "data_flow": "User actions flow from Web Frontend → Backend API → Auth Service (for auth) → Data Store. Campaign execution flows: Scheduler → Message Queue → Email Delivery Service / LinkedIn Automation Service → external channels. Results are fed back to Analytics Engine and stored in Data Store. Audit events are emitted from each component to Audit Logger.",
+    "data_flow": "Phantombuster scrapes leads → Ingestion Service stores raw leads in Aurora → Daily import job triggers Rule‑Based Scoring Engine (or SageMaker later) → Scores are written back to Lead records → Dashboard reads scored leads for prioritization → SDR initiates Outreach Sequences → SendGrid/Twilio send messages → HubSpot Sync Service updates HubSpot contacts and activities → Audit Logging Service records each action; CloudWatch monitors performance and uptime.",
     "messaging": [
-      "event-driven (queue)",
       "REST API",
-      "webhooks (for ESP callbacks)"
+      "Webhooks",
+      "Event‑driven (inferred via SQS or SNS)"
     ],
     "integrations": [
       {
-        "name": "CSV Import/Export",
-        "type": "File",
-        "description": "Bulk lead upload and export"
+        "name": "Phantombuster",
+        "type": "scraping_api",
+        "description": "Provides prospect data"
       },
       {
-        "name": "Web Scraping Connectors",
-        "type": "Custom Scraper",
-        "description": "Extract leads from public websites"
+        "name": "HubSpot",
+        "type": "crm_api",
+        "description": "Bidirectional contact and activity sync"
       },
       {
-        "name": "LinkedIn Search Integration",
-        "type": "Unofficial API Wrapper",
-        "description": "Search LinkedIn for prospects"
+        "name": "SendGrid",
+        "type": "email_api",
+        "description": "Email outreach delivery"
       },
       {
-        "name": "Email Service Provider (ESP)",
-        "type": "Third‑party",
-        "description": "Send emails and track deliverability"
+        "name": "Twilio",
+        "type": "sms_api",
+        "description": "Optional SMS outreach"
       },
       {
-        "name": "Cloud Provider Managed Queue",
-        "type": "Managed Service",
-        "description": "Auto‑scaling compute and queue services"
+        "name": "SageMaker Autopilot",
+        "type": "ml_service",
+        "description": "AI lead scoring (deferred)"
+      },
+      {
+        "name": "AWS KMS",
+        "type": "encryption_service",
+        "description": "Data encryption"
       }
     ]
   },
   "notifications": {
     "notification_rules": [
       {
-        "when": "campaign_scheduled",
-        "who": "Campaign Manager",
-        "channel": "email",
-        "description": "Notify when a campaign is successfully scheduled"
+        "when": "lead_scored",
+        "who": "SDR",
+        "channel": "email (inferred via SendGrid)",
+        "description": "Notify SDR when a new lead receives a score and is ready for outreach"
       },
       {
-        "when": "campaign_completed",
-        "who": "Campaign Manager",
+        "when": "outreach_step_sent",
+        "who": "SDR",
         "channel": "email",
-        "description": "Notify when a campaign finishes and provide summary metrics"
+        "description": "Confirmation that an email or SMS step has been sent"
       },
       {
-        "when": "performance_threshold_breached",
+        "when": "lead_converted",
         "who": "Admin",
         "channel": "email",
-        "description": "Alert if open rate, click rate, or connection acceptance falls below predefined thresholds"
+        "description": "Alert Admin when a lead reaches 'qualified' or 'converted' status"
       },
       {
-        "when": "system_error",
+        "when": "audit_log_entry_created",
         "who": "Admin",
-        "channel": "email",
-        "description": "Critical system or integration failure notification"
+        "channel": "dashboard",
+        "description": "Display recent audit events on Admin dashboard"
       }
     ]
   },
@@ -996,111 +946,125 @@
         "role_name": "Admin",
         "permissions": [
           "manage_users",
-          "configure_system_settings",
-          "view_all_analytics",
-          "create_edit_delete_campaigns",
+          "configure_integrations",
+          "view_all_leads",
+          "edit_lead_assignments",
           "access_audit_logs",
-          "manage_integrations"
+          "view_dashboard",
+          "manage_rbac",
+          "trigger_data_import",
+          "override_scoring_rules"
         ],
-        "description": "Full access to all features and administrative functions"
+        "description": "Full system control and compliance oversight"
       },
       {
-        "role_name": "Campaign Manager",
+        "role_name": "SDR",
         "permissions": [
-          "import_leads",
-          "create_edit_campaigns",
-          "launch_campaigns",
-          "edit_templates",
-          "view_own_analytics",
-          "access_basic_reports"
+          "view_assigned_leads",
+          "run_outreach_sequences",
+          "update_lead_status",
+          "view_dashboard",
+          "access_audit_logs (read‑only)"
         ],
-        "description": "Can manage campaigns and templates, view analytics related to own campaigns"
-      },
-      {
-        "role_name": "Analyst",
-        "permissions": [
-          "view_all_analytics",
-          "export_reports"
-        ],
-        "description": "Read‑only access to analytics and reporting"
+        "description": "Operates daily lead outreach and tracks conversions"
       }
     ]
   },
   "risks_mitigations": {
     "risks": [
       {
-        "risk": "LinkedIn unofficial automation tools may be blocked or result in account restrictions",
-        "mitigation": "Implement rate‑limiting, randomize intervals, and provide easy disable switch; monitor account health",
+        "risk": "Phantombuster API rate limits or downtime",
+        "mitigation": "Implement exponential backoff and cache recent results; have fallback manual import process",
         "severity": "high"
       },
       {
-        "risk": "Email deliverability issues (spam filters, bounces)",
-        "mitigation": "Use reputable ESP, enforce CAN‑SPAM compliance, include unsubscribe handling, monitor bounce rates",
-        "severity": "medium"
-      },
-      {
-        "risk": "Non‑compliance with GDPR/CCPA opt‑out requests",
-        "mitigation": "Integrate standard opt‑out handling libraries, store consent flags, purge data on request",
+        "risk": "HubSpot bidirectional sync failures causing data inconsistency",
+        "mitigation": "Use idempotent sync jobs and reconciliation scripts; monitor sync health via CloudWatch",
         "severity": "high"
       },
       {
-        "risk": "Scaling constraints within 3‑month timeline",
-        "mitigation": "Leverage cloud managed services (auto‑scaling queues, serverless workers) and keep MVP scope narrow",
+        "risk": "SendGrid/Twilio delivery failures",
+        "mitigation": "Track bounce and failure events, retry with exponential backoff, alert SDR on repeated failures",
         "severity": "medium"
       },
       {
-        "risk": "Budget overruns due to third‑party licensing fees",
-        "mitigation": "Assume budget covers ESP licensing (as per assumptions); track spend weekly and prioritize core features",
-        "severity": "low"
+        "risk": "Rule‑based scoring may mis‑prioritize leads",
+        "mitigation": "Iteratively refine scoring rules based on conversion data; plan migration to SageMaker when budget allows",
+        "severity": "medium"
       },
       {
-        "risk": "Integration failures with CSV import or web scrapers",
-        "mitigation": "Validate file formats, provide clear error messages, implement retry logic for scrapers",
-        "severity": "low"
-      },
-      {
-        "risk": "Data breach or unauthorized access",
-        "mitigation": "Encrypt data at rest and in transit, enforce RBAC, maintain audit logs, conduct regular security reviews",
+        "risk": "GDPR delete‑on‑request not honored due to process lag",
+        "mitigation": "Automate deletion workflow triggered by user request; audit logs verify completion within SLA",
         "severity": "high"
       },
       {
-        "risk": "Inaccurate analytics due to missing event callbacks",
-        "mitigation": "Use reliable webhook endpoints, implement idempotent processing, fallback polling for ESP metrics",
+        "risk": "AWS service limits (e.g., Aurora capacity, SageMaker training jobs) exceed budget or timeline",
+        "mitigation": "Provision resources with auto‑scaling, monitor usage, request limit increases early",
         "severity": "medium"
+      },
+      {
+        "risk": "System uptime below 99.5% due to infrastructure issues",
+        "mitigation": "Deploy across multiple AZs, use RDS Multi‑AZ, set up CloudWatch alarms and automated failover",
+        "severity": "high"
+      },
+      {
+        "risk": "Budget overrun ($20k limit)",
+        "mitigation": "Track spend weekly, prioritize must‑have features, use cost‑effective AWS pricing (serverless, reserved instances where possible)",
+        "severity": "high"
+      },
+      {
+        "risk": "Timeline slip beyond 3 months",
+        "mitigation": "Adopt MVP focus on core lead scraping, import, scoring, email outreach; defer SMS and AI scoring to later phase",
+        "severity": "high"
       }
     ]
   },
   "analytics_metrics": {
     "metrics": [
       {
-        "metric_name": "lead_conversion_rate",
-        "description": "Percentage of leads that become qualified opportunities",
-        "measurement": "converted_leads / total_targeted_leads"
+        "metric_name": "qualified_conversations_per_month",
+        "description": "Number of qualified conversations generated",
+        "measurement": "count"
       },
       {
-        "metric_name": "email_open_rate",
-        "description": "Proportion of sent emails that were opened",
-        "measurement": "opens / emails_sent"
+        "metric_name": "lead_import_time",
+        "description": "Time from scrape completion to lead stored in DB",
+        "measurement": "seconds"
       },
       {
-        "metric_name": "email_click_rate",
-        "description": "Proportion of opened emails that received a click",
-        "measurement": "clicks / opens"
+        "metric_name": "scoring_time",
+        "description": "Time to compute lead score after import",
+        "measurement": "seconds"
       },
       {
-        "metric_name": "linkedin_connection_acceptance_rate",
-        "description": "Percentage of connection requests accepted",
-        "measurement": "accepted_requests / connection_requests_sent"
+        "metric_name": "dashboard_refresh_latency",
+        "description": "Time for dashboard to reflect latest lead data",
+        "measurement": "seconds"
       },
       {
-        "metric_name": "response_rate",
-        "description": "Replies received to emails or LinkedIn messages",
-        "measurement": "responses / total_messages_sent"
+        "metric_name": "system_uptime",
+        "description": "Percentage of time system is operational",
+        "measurement": "percentage"
       },
       {
-        "metric_name": "campaign_roi",
-        "description": "Return on investment for a campaign",
-        "measurement": "(revenue_generated - campaign_cost) / campaign_cost"
+        "metric_name": "email_delivery_rate",
+        "description": "Successful SendGrid email deliveries",
+        "measurement": "percentage"
+      },
+      {
+        "metric_name": "sms_delivery_rate",
+        "description": "Successful Twilio SMS deliveries (if enabled)",
+        "measurement": "percentage"
+      },
+      {
+        "metric_name": "conversion_rate",
+        "description": "Leads that move from contacted to qualified/converted",
+        "measurement": "percentage"
+      },
+      {
+        "metric_name": "audit_log_volume",
+        "description": "Number of audit entries generated per day",
+        "measurement": "count"
       }
     ]
   },
@@ -1112,36 +1076,32 @@
       "naming_errors": [],
       "missing_fields": [],
       "contradictions": [
-        "The output states both that \"No advanced AI‑driven content generation (out of scope)\" and later that \"the system is still considered an AI/LLM‑powered solution (inferred from AI keywords)\", which are mutually exclusive.",
-        "The summary mentions \"AI‑driven content creation\" as out‑of‑scope but also references future AI‑enhanced personalization as a hidden motivation, creating ambiguity about the role of AI."
+        "AI‑based lead scoring is listed as a Must‑Have for the MVP but also described as deferred to a later phase, creating a scope contradiction.",
+        "Budget of $20k may be insufficient for the planned SageMaker Autopilot model and extensive third‑party API usage, conflicting with the 'must‑have' status of AI scoring.",
+        "Three‑month timeline is aggressive given required GDPR compliance, security reviews, and performance testing, which may conflict with delivery promises."
       ],
       "hallucination_risks": [
-        "Statements such as \"the system is still considered an AI/LLM‑powered solution (inferred from AI keywords)\" and \"Create a data foundation for future AI‑enhanced personalization (inferred from AI keywords)\" are not directly traceable to the provided transcript and may be invented.",
-        "The phrase \"unofficial LinkedIn tools may violate LinkedIn Terms of Service and pose legal risk (assumption says permissible, but conflict remains)\" mixes assumed permissibility with a risk statement that may not be present in the source material."
+        "Reference to \"AI Lead Scoring Model (SageMaker Autopilot) (inferred from AI keywords)\" may not be present in the original transcript.",
+        "Statements about \"rule‑based MVP initially\" and \"future AI‑based lead scoring\" could be extrapolations not explicitly mentioned.",
+        "Inclusion of specific services (Phantombuster, HubSpot, SendGrid, Twilio) and their integration details might be assumed rather than directly sourced."
       ],
       "recommendations": [
-        "Remove or clarify the contradictory AI statements to ensure a consistent scope regarding AI usage.",
-        "Verify all claims about AI relevance, compliance, and tool permissibility against the original transcript; eliminate any inferred or speculative language.",
-        "If AI is truly out‑of‑scope, delete references to AI/LLM‑powered solutions and future AI personalization from hidden motivations and summary.",
-        "Consider adding explicit fields for assumptions if they are required by the schema, or ensure existing fields capture that information clearly.",
-        "Re‑run validation after addressing contradictions and hallucinated content."
+        "Confirm whether AI lead scoring is truly a Must‑Have for the MVP or should be scoped as a future enhancement; adjust the goals and conflicts accordingly.",
+        "Re‑evaluate the $20k budget against the cost of SageMaker Autopilot, third‑party API usage, and compliance activities; consider reprioritising features or extending budget.",
+        "Provide a more realistic timeline or break the project into phased releases to align with security and GDPR compliance requirements.",
+        "Validate all referenced services and features against the source transcript to eliminate potential hallucinations.",
+        "If naming conventions apply (e.g., for modules or actors), ensure they follow the prescribed regex patterns."
       ]
     },
     {
       "layer": "Layer 1",
-      "is_valid": false,
+      "is_valid": true,
       "schema_errors": [],
       "naming_errors": [],
       "missing_fields": [],
-      "contradictions": [
-        "Assumption states that unofficial automation tools are permitted under policy, while a risk notes that use of unofficial automation tools may violate external platform policies, creating a logical inconsistency."
-      ],
+      "contradictions": [],
       "hallucination_risks": [],
-      "recommendations": [
-        "Resolve the contradiction between the assumption about unofficial automation tools and the risk regarding policy violations; clarify whether such tools are allowed.",
-        "Consider adding explicit performance criteria to the non-functional requirements (e.g., max latency, throughput).",
-        "If naming conventions are enforced for actors or other identifiers, verify they meet the required regex patterns."
-      ]
+      "recommendations": []
     },
     {
       "layer": "Layer 2",
@@ -1161,71 +1121,87 @@
       "missing_fields": [],
       "contradictions": [],
       "hallucination_risks": [],
-      "recommendations": [
-        "No changes needed; the output conforms to the expected schema and naming conventions."
-      ]
+      "recommendations": []
     },
     {
       "layer": "Layer 4",
-      "is_valid": true,
+      "is_valid": false,
       "schema_errors": [],
-      "naming_errors": [],
+      "naming_errors": [
+        "Actor names do not match transcript definitions; transcript uses 'Admin' and 'SDR' while output uses 'admin_user' and 'operator_user'.",
+        "Module names are not defined in the transcript; while they follow snake_case, they should be aligned with the module naming conventions used in earlier layers (e.g., 'Data Ingestion', 'CRM Integration', etc.)."
+      ],
       "missing_fields": [],
       "contradictions": [],
-      "hallucination_risks": [],
+      "hallucination_risks": [
+        "Use of 'operator_user' as an actor is not present in the original transcript; the correct actor should be 'SDR'.",
+        "Module identifiers such as 'lead_import_module' or 'security_compliance_module' are invented and not referenced in the transcript."
+      ],
       "recommendations": [
-        "Consider aligning actor identifiers with the role names used in the transcript (e.g., 'admin', 'campaign_manager', 'analyst') for clearer traceability.",
-        "If a stricter schema requires additional fields such as acceptance criteria or priority, include them in each user story."
+        "Replace 'admin_user' with 'Admin' and 'operator_user' with 'SDR' to match transcript actor terminology.",
+        "Align module names with those defined in the transcript (e.g., 'Data Ingestion', 'CRM Integration', 'Lead Scoring & Enrichment', 'Outreach', 'Reporting Dashboard', 'Security & Compliance').",
+        "If custom module identifiers are required, document their mapping to transcript module names for traceability.",
+        "Re‑validate after renaming to ensure all user stories remain traceable to the original requirements."
       ]
     }
   ],
-  "generated_at": "2025-12-01T16:15:02.603Z",
+  "generated_at": "2025-12-02T09:28:08.416Z",
   "ai_system_analysis": {
-    "has_ai_system": false,
+    "has_ai_system": true,
     "detected_keywords": [
-      "AI‑driven"
+      "AI‑based",
+      "SageMaker Autopilot"
     ],
     "reasoning_chain": {
-      "step1_keyword_detection": "The transcript contains the phrase \"Advanced AI‑driven content generation\" in the Out of Scope section. No other AI/LLM specific terms (GPT, Claude, language model, neural network, etc.) are present.",
-      "step2_context_analysis": "The AI‑driven content generation is explicitly listed as out of scope, indicating the solution will not incorporate any true AI or LLM capabilities. All described features (template editing, dynamic fields, rule‑based automation of LinkedIn actions) point to deterministic, rule‑based processes.",
+      "step1_keyword_detection": "The transcript contains the phrase \"AI‑based lead scoring\" and references \"SageMaker Autopilot\", which is an AWS service for automated machine‑learning model creation. Both terms are strong indicators of a true AI/ML component rather than simple rule‑based logic.",
+      "step2_context_analysis": "The AI component is described for lead scoring and is planned to be implemented using SageMaker Autopilot. Although the MVP will initially use a rule‑based approach, the overall solution architecture includes a future AI‑driven scoring model, confirming the presence of a genuine AI system.",
       "step3_system_type": "AI/LLM-powered system",
       "step3_ai_confidence": "High",
       "step4_characteristics": {
         "is_ai_system": true,
         "conversational_interface": false,
-        "llm_powered": true,
+        "llm_powered": false,
         "natural_language_processing": false,
-        "rule_based_only": true,
-        "user_ai_interaction": "None; users interact with template editors, segmentation tools, and automation settings, but no AI-driven interaction is provided.",
+        "rule_based_only": false,
+        "user_ai_interaction": "Admins and SDRs interact via dashboards, import pipelines, and outreach sequences. The AI component (SageMaker Autopilot) will automatically score leads, influencing prioritization and outreach decisions.",
         "other_characteristics": [
-          "Template‑based personalization using dynamic fields",
-          "Automated LinkedIn actions via unofficial tools",
-          "CSV import/export for data handling",
-          "Analytics based on event tracking, not predictive modeling"
+          "Automated prospect scraping via Phantombuster",
+          "Bidirectional HubSpot synchronization",
+          "Email (SendGrid) and optional SMS (Twilio) outreach",
+          "Role‑Based Access Control and audit logging",
+          "AWS‑native security (KMS, encryption, compliance)",
+          "Performance SLA: lead import and scoring within 5 minutes"
         ]
       },
       "step5_inference_markers": {
         "inferences": [
           {
-            "inference": "The platform will rely on rule‑based automation rather than AI/LLM components",
-            "reasoning": "AI‑driven content generation is explicitly excluded, and no AI/LLM terminology is used for core features.",
+            "inference": "Presence of AI‑based lead scoring",
+            "reasoning": "Explicit mention of \"AI‑based lead scoring using SageMaker Autopilot\" indicates a machine‑learning model will be used for scoring leads.",
             "confidence": "High",
-            "marker": "(assumed rule-based)"
+            "marker": "(inferred from AI keywords: [AI‑based, SageMaker Autopilot])"
           },
           {
-            "inference": "No conversational AI or natural language understanding capabilities are present",
-            "reasoning": "Absence of any mention of language models, NLU, or conversational interfaces; only static template editing is described.",
+            "inference": "Future AI integration, current MVP rule‑based",
+            "reasoning": "The transcript notes the AI scoring is deferred to a later phase and that the MVP will use a rule‑based approach, showing a hybrid rollout strategy.",
+            "confidence": "Medium",
+            "marker": "(assumed rule-based for MVP, AI planned later)"
+          },
+          {
+            "inference": "No conversational or LLM component",
+            "reasoning": "There is no mention of language models, GPT, Claude, or conversational interfaces; the AI usage is limited to structured lead scoring.",
             "confidence": "High",
-            "marker": "(assumed rule-based)"
+            "marker": "(inferred from lack of LLM/NLP keywords)"
           }
         ]
       }
     },
     "recommended_markers": [
-      "rule_based_only",
-      "template_based_personalization",
-      "automated_linkedin_actions",
-      "no_ai_content_generation"
+      "AI‑based lead scoring",
+      "SageMaker Autopilot",
+      "rule‑based MVP",
+      "future AI integration",
+      "automated ML scoring"
     ]
   }
 }

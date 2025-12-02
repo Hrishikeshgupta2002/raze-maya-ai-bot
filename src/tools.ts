@@ -12,6 +12,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { scopingEngineAgent, userStoryAgent, prdWriterAgent, qualityEvaluatorAgent } from "./subagents.js";
 import { HumanMessage } from "@langchain/core/messages";
+import { model } from "./model.js";
 
 /**
  * Helper function to parse JSON from agent response
@@ -73,6 +74,45 @@ function parseJsonResponse(content: unknown): any {
         throw new Error(`Failed to parse JSON response: ${error instanceof Error ? error.message : String(error)}`);
     }
 }
+
+// Tool 0: Model Health Check
+// Simple tool to test if the model is responsive before running long operations
+export const checkModelHealth = tool(
+    async () => {
+        console.log("--- Checking Model Health ---");
+
+        try {
+            // Simple health check with a short timeout
+            const timeoutPromise = new Promise((_, reject) => {
+                setTimeout(() => reject(new Error("Model health check timed out")), 30000); // 30 second timeout
+            });
+
+            const healthCheckPromise = model.invoke([
+                { role: "user", content: "Respond with 'OK' if you can read this message." }
+            ]);
+
+            const result = await Promise.race([healthCheckPromise, timeoutPromise]) as any;
+            const response = result.content as string;
+
+            if (response && response.toLowerCase().includes('ok')) {
+                console.log("--- Model Health Check Passed ---");
+                return "Model is responsive and ready for use.";
+            } else {
+                console.log("--- Model Health Check Failed: Unexpected Response ---");
+                return "Model responded but with unexpected content. May have connectivity issues.";
+            }
+        } catch (error) {
+            console.error("Model health check failed:", error);
+            const errorMsg = error instanceof Error ? error.message : String(error);
+            return `Model health check failed: ${errorMsg}. The model may be unavailable or experiencing issues.`;
+        }
+    },
+    {
+        name: "check_model_health",
+        description: "Tests if the language model is responsive and available before running long operations.",
+        schema: z.object({}),
+    }
+);
 
 // Tool 1: Generate Scope V0 (wraps ScopingEngineAgent)
 // Following multi-agent pattern: supervisor calls specialized sub-agent as a tool
@@ -137,12 +177,20 @@ Return a well-formatted markdown document with the scope table and sections as s
             return content;
         } catch (error) {
             console.error("Error generating scope:", error);
-            return JSON.stringify({
-                scope_v0_table: [{ module: "Error", feature: "Failed to generate scope due to model error", priority: "High", complexity: "High" }],
-                out_of_scope: [],
-                assumptions: ["Model failed to generate content"],
-                dependencies: []
-            });
+            // Return structured error response following LangChain tool error handling best practices
+            const errorMessage = error instanceof Error ? error.message : "Unknown error occurred";
+            return `# Scope Generation Error
+
+An error occurred while generating the scope:
+
+**Error Details:** ${errorMessage}
+
+**Recommended Actions:**
+1. Check model connectivity and API keys
+2. Verify input data is properly formatted
+3. Try again with simplified requirements
+
+Please provide additional context or try again.`;
         }
     },
     {
@@ -183,27 +231,114 @@ Follow EXACTLY the 15-section structure as defined in your system prompt.`;
                 await config.configurable.streamWriter.write("Generating full PRD...");
             }
             
-            // Call the specialized PRD writer sub-agent
-            const result = await prdWriterAgent.invoke({
+            console.log("--- Starting PRD Writer Agent invocation ---");
+
+            // Add timeout to prevent hanging - 10 minutes should be sufficient for PRD generation
+            const timeoutPromise = new Promise((_, reject) => {
+                setTimeout(() => reject(new Error("PRD generation timed out after 10 minutes")), 10 * 60 * 1000);
+            });
+
+            // Race the PRD generation against the timeout
+            const prdGenerationPromise = prdWriterAgent.invoke({
                 messages: [new HumanMessage(prompt)]
             });
 
+            const result = await Promise.race([prdGenerationPromise, timeoutPromise]) as any;
+
+            console.log("--- PRD Writer Agent completed, extracting response ---");
+
             // Extract the response from the sub-agent
+            if (!result || !result.messages || result.messages.length === 0) {
+                console.error("--- PRD Writer Agent returned empty result ---");
+                return "Error: PRD writer agent returned no response. Please try again.";
+            }
+
             const lastMessage = result.messages[result.messages.length - 1];
+            if (!lastMessage) {
+                console.error("--- PRD Writer Agent returned no messages ---");
+                return "Error: PRD writer agent returned no messages. Please try again.";
+            }
+
             const content = typeof lastMessage.content === 'string' 
                 ? lastMessage.content 
                 : JSON.stringify(lastMessage.content);
             
-            console.log("--- Full PRD Generated Successfully ---");
-            return content;
+            // Validate that we got a meaningful response
+            if (!content || content.trim().length < 100) {
+                console.error("--- PRD Writer Agent returned insufficient content ---", { contentLength: content?.length || 0 });
+                return "Error: PRD writer agent returned insufficient content. Please try again.";
+            }
+
+            console.log("--- Full PRD Generated Successfully ---", { contentLength: content.length });
+
+            // Create a new file and return formatted response with file link
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-').replace('T', '_').replace('Z', '');
+            const prdFilename = `PRD_agent_${timestamp}.md`;
+            const prdOutputPath = path.join(process.cwd(), prdFilename);
+
+            try {
+                // Ensure the directory exists
+                const dir = path.dirname(prdOutputPath);
+                if (!fs.existsSync(dir)) {
+                    fs.mkdirSync(dir, { recursive: true });
+                }
+
+                // Write the PRD content to file
+                fs.writeFileSync(prdOutputPath, content, "utf-8");
+
+                const prdSize = (content.length / 1024).toFixed(2); // Size in KB
+                const absolutePath = path.resolve(prdOutputPath);
+
+                console.log(`✅ PRD saved to: ${prdFilename} (${prdSize} KB)`);
+
+                // Return formatted response with file link
+                const uiOutput = `# 🎉 PRD Generation Complete!
+
+**✅ Generated:** ${prdFilename} (${prdSize} KB)
+**📍 Location:** ${absolutePath}
+**🔗 Markdown Link:** [${prdFilename}](${absolutePath})
+
+---
+
+${content}
+
+---
+
+**💡 Next Steps:**
+- Review the PRD above
+- The file is saved as: ${prdFilename}
+- Location: ${absolutePath}
+- You can edit the file directly if needed
+
+**⚠️ Note:** This tool is deprecated. For production-quality PRDs with validation and auto-correction, use the \`run_prd_generator\` tool instead.`;
+
+                return uiOutput;
+            } catch (fileError) {
+                console.error("Error saving PRD file:", fileError);
+                // Return content even if file save fails
+                return content + "\n\n**⚠️ Warning:** Failed to save PRD to file. Content shown above but not persisted.";
+            }
+
         } catch (error) {
             console.error("Error generating PRD:", error);
-            return "Error generating PRD due to model error.";
+
+            // Provide more specific error messages based on error type
+            if (error instanceof Error) {
+                if (error.message.includes("timed out")) {
+                    return "Error: PRD generation timed out. Please use the run_prd_generator tool instead for reliable, high-quality PRD generation.";
+                } else if (error.message.includes("network") || error.message.includes("connection")) {
+                    return "Error: Network connection issue. Please use the run_prd_generator tool instead for better reliability.";
+                } else if (error.message.includes("rate limit")) {
+                    return "Error: API rate limit exceeded. Please use the run_prd_generator tool instead.";
+                }
+            }
+
+            return "Error generating PRD. Please use the run_prd_generator tool instead for production-quality PRD generation with validation and error correction.";
         }
     },
     {
         name: "generate_full_prd",
-        description: "Generates a full 15-section PRD based on the finalized scope using a specialized PRD writer agent. Call this after scope has been validated.",
+        description: "DEPRECATED: Use run_prd_generator instead for production-quality PRDs with validation and auto-correction. This tool will be removed in future versions.",
         schema: z.object({
             project_name: z.string(),
             problem_statement: z.string(),
@@ -429,8 +564,12 @@ export const saveTranscript = tool(
         
         transcript += `USERS & ACTORS:\n`;
         if (input.users && input.users.length > 0) {
-            input.users.forEach((user: string, idx: number) => {
-                transcript += `${idx + 1}. ${user}\n`;
+            input.users.forEach((user: any, idx: number) => {
+                if (typeof user === 'string') {
+                    transcript += `${idx + 1}. ${user}\n`;
+                } else if (user && typeof user === 'object') {
+                    transcript += `${idx + 1}. ${user.role || 'N/A'}: ${user.description || 'N/A'}\n`;
+                }
             });
         } else {
             transcript += `Not specified\n`;
@@ -460,7 +599,20 @@ export const saveTranscript = tool(
         transcript += `Performance: ${input.performance_requirements?.join(', ') || 'Not specified'}\n`;
         transcript += `Security: ${input.security_requirements?.join(', ') || 'Not specified'}\n`;
         transcript += `Compliance: ${input.compliance_requirements?.join(', ') || 'Not specified'}\n`;
-        transcript += `Roles: ${input.roles?.join(', ') || 'Not specified'}\n\n`;
+        // Handle roles (can be strings or objects)
+        if (input.roles && input.roles.length > 0) {
+            transcript += `Roles:\n`;
+            input.roles.forEach((role: any, idx: number) => {
+                if (typeof role === 'string') {
+                    transcript += `  ${idx + 1}. ${role}\n`;
+                } else if (role && typeof role === 'object') {
+                    transcript += `  ${idx + 1}. ${role.role || 'N/A'}: ${role.description || 'N/A'}\n`;
+                }
+            });
+            transcript += '\n';
+        } else {
+            transcript += `Roles: Not specified\n\n`;
+        }
         
         transcript += `EXISTING SYSTEM:\n`;
         transcript += `Uses Existing System: ${input.existing_system ? 'Yes' : 'No'}\n`;
@@ -497,12 +649,19 @@ export const saveTranscript = tool(
         }
         
         // Add generated artifacts if available
-        if (input.scope_v0_table && input.scope_v0_table.length > 0) {
+        if (input.scope_v0_table) {
             transcript += `\n\nGENERATED SCOPE V0:\n`;
             transcript += `========================================\n`;
-            input.scope_v0_table.forEach((item: any, idx: number) => {
-                transcript += `${idx + 1}. Module: ${item.module || 'N/A'}, Feature: ${item.feature || 'N/A'}, Priority: ${item.priority || 'N/A'}, Complexity: ${item.complexity || 'N/A'}\n`;
-            });
+
+            // Handle both array and string formats
+            if (Array.isArray(input.scope_v0_table)) {
+                input.scope_v0_table.forEach((item: any, idx: number) => {
+                    transcript += `${idx + 1}. Module: ${item.module || 'N/A'}, Feature: ${item.feature || 'N/A'}, Priority: ${item.priority || 'N/A'}, Complexity: ${item.complexity || 'N/A'}\n`;
+                });
+            } else if (typeof input.scope_v0_table === 'string') {
+                // If it's a string (like markdown), just include it as-is
+                transcript += input.scope_v0_table + '\n';
+            }
         }
         
         if (input.out_of_scope && input.out_of_scope.length > 0) {
@@ -546,13 +705,13 @@ export const saveTranscript = tool(
             problem_statement: z.string(),
             impact: z.string().optional(),
             success_metrics: z.string().optional(),
-            users: z.array(z.string()).optional(),
+            users: z.array(z.any()).optional(), // Can be strings or objects with description/role
             must_have_features: z.array(z.string()).optional(),
             nice_to_have_features: z.array(z.string()).optional(),
             performance_requirements: z.array(z.string()).optional(),
             security_requirements: z.array(z.string()).optional(),
             compliance_requirements: z.array(z.string()).optional(),
-            roles: z.array(z.string()).optional(),
+            roles: z.array(z.any()).optional(), // Can be strings or objects with description/role
             existing_system: z.boolean().optional().describe("Whether the user has an existing system to integrate with"),
             existing_system_name: z.string().optional().describe("Name of the existing system (e.g., WhatsApp, Slack, CRM)"),
             existing_system_details: z.string().optional().describe("Details about how the existing system is used"),
@@ -562,7 +721,7 @@ export const saveTranscript = tool(
             integrations: z.array(z.string()).optional(),
             available_data: z.string().optional(),
             decision_maker: z.string().optional(),
-            scope_v0_table: z.any().optional(),
+            scope_v0_table: z.union([z.string(), z.array(z.any())]).optional(),
             out_of_scope: z.array(z.string()).optional(),
             assumptions: z.array(z.string()).optional(),
             user_stories: z.array(z.string()).optional(),
@@ -595,11 +754,23 @@ export const runTranscriptScoper = tool(
             const { promisify } = await import("util");
             const execAsync = promisify(exec);
             
-            // Run the transcript scoper script
-            const { stdout, stderr } = await execAsync("npm run scope-transcript", {
+            // Add timeout to prevent hanging - 8 minutes should be sufficient for transcript scoping
+            const timeoutPromise = new Promise((_, reject) => {
+                setTimeout(() => reject(new Error("Transcript scoping timed out after 8 minutes")), 8 * 60 * 1000);
+            });
+
+            console.log("--- Starting transcript scoper script execution ---");
+
+            // Run the transcript scoper script with timeout
+            const scriptExecutionPromise = execAsync("npm run scope-transcript", {
                 cwd: process.cwd(),
                 maxBuffer: 10 * 1024 * 1024, // 10MB buffer
             });
+
+            const scriptResult = await Promise.race([scriptExecutionPromise, timeoutPromise]) as any;
+            const { stdout, stderr } = scriptResult;
+
+            console.log("--- Transcript scoper script completed ---");
             
             if (stderr && !stderr.includes("warning")) {
                 console.error("Transcript scoper stderr:", stderr);
@@ -621,6 +792,18 @@ export const runTranscriptScoper = tool(
         } catch (error) {
             const errorMsg = error instanceof Error ? error.message : String(error);
             console.error("Error running transcript scoper:", errorMsg);
+
+            // Provide more specific error messages based on error type
+            if (error instanceof Error) {
+                if (error.message.includes("timed out")) {
+                    return "Error: Transcript scoping timed out. The script took too long to complete. Please check your transcript size and try again.";
+                } else if (error.message.includes("ENOENT")) {
+                    return "Error: Transcript scoper script not found. Please ensure the script exists and is executable.";
+                } else if (error.message.includes("spawn")) {
+                    return "Error: Failed to start transcript scoper script. Please check Node.js installation and script permissions.";
+                }
+            }
+
             return `Error running transcript scoper: ${errorMsg}. Please check that transcript.txt exists and the script is properly configured.`;
         }
     },
@@ -628,7 +811,7 @@ export const runTranscriptScoper = tool(
         name: "run_transcript_scoper",
         description: "Runs the transcript_scoper.ts script to process transcript.txt and generate transcript_scope_output.json. Call this after saving the transcript.",
         schema: z.object({
-            confirm: z.boolean().optional().describe("Set to true to confirm execution"),
+            confirm: z.union([z.boolean(), z.string()]).optional().describe("Set to true to confirm execution"),
         }),
     }
 );
@@ -666,19 +849,101 @@ export const runPRDGenerator = tool(
                 console.error("PRD generator stderr:", stderr);
             }
             
-            // Check if PRD file was created
-            const prdPath = path.join(process.cwd(), "PRD.md");
-            if (fs.existsSync(prdPath)) {
-                const prdContent = fs.readFileSync(prdPath, "utf-8");
+            // Find the most recently created PRD file
+            let prdPath: string | null = null;
+            let latestTimestamp = 0;
+
+            try {
+                const files = fs.readdirSync(process.cwd());
+                const prdFiles = files.filter(file =>
+                    file.startsWith('PRD_') &&
+                    file.endsWith('.md') &&
+                    /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}-\d{3}/.test(file.slice(4))
+                );
+
+                for (const file of prdFiles) {
+                    try {
+                        const stats = fs.statSync(path.join(process.cwd(), file));
+                        if (stats.mtime.getTime() > latestTimestamp) {
+                            latestTimestamp = stats.mtime.getTime();
+                            prdPath = path.join(process.cwd(), file);
+                        }
+                    } catch (error) {
+                        // Skip files that can't be stat'd
+                    }
+                }
+            } catch (error) {
+                console.warn('Could not scan directory for PRD files:', error);
+            }
+
+            // Fallback to PRD.md if no timestamped files found
+            if (!prdPath) {
+                prdPath = path.join(process.cwd(), "PRD.md");
+                console.log('No timestamped PRD files found, checking for PRD.md');
+            }
+            let prdContent: string | null = null;
+            let attempts = 0;
+            const maxAttempts = 5;
+
+            while (attempts < maxAttempts && !prdContent) {
+                try {
+                    if (fs.existsSync(prdPath)) {
+                        prdContent = fs.readFileSync(prdPath, "utf-8");
+                        // Verify content is not empty and has expected structure
+                        if (prdContent.trim().length > 100 && prdContent.includes("# Product Requirements Document")) {
+                            console.log(`✅ PRD file detected successfully on attempt ${attempts + 1}`);
+                            break;
+                        } else {
+                            console.warn(`⚠️  PRD file exists but content appears incomplete (attempt ${attempts + 1})`);
+                            prdContent = null;
+                        }
+                    } else {
+                        console.log(`⏳  Waiting for PRD file to be created (attempt ${attempts + 1}/${maxAttempts})`);
+                    }
+                } catch (error) {
+                    console.warn(`⚠️  Error reading PRD file (attempt ${attempts + 1}):`, error);
+                }
+
+                if (!prdContent && attempts < maxAttempts - 1) {
+                    // Wait 500ms before next attempt
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+                attempts++;
+            }
+
+            if (prdContent) {
                 const prdSize = (prdContent.length / 1024).toFixed(2); // Size in KB
                 const absolutePath = path.resolve(prdPath); // Get absolute path
-                
+                const filename = path.basename(prdPath);
+
+                console.log(`✅ Found PRD file: ${filename} (${prdSize} KB)`);
+
                 if (config && config.configurable && config.configurable.streamWriter) {
                     await config.configurable.streamWriter.write(`PRD generated successfully (${prdSize} KB).`);
+                    await config.configurable.streamWriter.write("✅ PRD generation complete! Review the content above.");
                 }
-                
+
                 // Return PRD content directly so it can be displayed in the UI
-                return `PRD generator completed successfully! Generated PRD.md (${prdSize} KB).\n\n✅ PRD.md location: ${absolutePath}\n\n---\n\n# Product Requirements Document (PRD)\n\n${prdContent}`;
+                // Format it prominently for UI display
+                const uiOutput = `# 🎉 PRD Generation Complete!
+
+**✅ Generated:** ${filename} (${prdSize} KB)
+**📍 Location:** ${absolutePath}
+**🔗 Markdown Link:** [${filename}](${absolutePath})
+
+---
+
+${prdContent}
+
+---
+
+**💡 Next Steps:**
+- Review the PRD above
+- The file is saved as: ${filename}
+- Location: ${absolutePath}
+- You can edit the file directly if needed`;
+
+                return uiOutput;
             } else {
                 return `PRD generator ran but PRD.md file not found. Check console for errors.`;
             }
@@ -692,7 +957,7 @@ export const runPRDGenerator = tool(
         name: "run_prd_generator",
         description: "Runs the generate_prd.ts script to process transcript_scope_output.json and generate PRD.md. Call this after running transcript scoper.",
         schema: z.object({
-            confirm: z.boolean().optional().describe("Set to true to confirm execution"),
+            confirm: z.union([z.boolean(), z.string()]).optional().describe("Set to true to confirm execution"),
         }),
     }
 );

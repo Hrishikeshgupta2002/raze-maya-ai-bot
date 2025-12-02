@@ -1,37 +1,42 @@
 PROJECT DISCOVERY TRANSCRIPT
-Generated: 2025-12-01T16:12:44.878Z
-Project: LeadGen Automation Platform
+Generated: 2025-12-02T09:25:58.940Z
+Project: Tech Freelance Marketplace LeadGen Tool
 ========================================
 
 PROJECT OVERVIEW:
-Project Name: LeadGen Automation Platform
+Project Name: Tech Freelance Marketplace LeadGen Tool
 Primary Contact: User
-Problem Statement: The team needs a platform to generate qualified leads and automatically engage prospects via LinkedIn connection requests, LinkedIn direct messages, and highly personalized cold email campaigns, reducing manual outreach effort and increasing conversion efficiency.
-Impact: Lead generation and conversion efficiency
-Success Metrics: Lead conversion rate, email open/click rates, LinkedIn connection acceptance rate, overall campaign ROI
+Problem Statement: Generate at least 10 qualified conversations per month by automating prospect scraping, AI‑based lead scoring, and outreach, with reporting for admin and SDR teams.
+Impact: Generate at least 10 qualified conversations per month
+Success Metrics: Generate at least 10 qualified conversations per month
 
 USERS & ACTORS:
-1. Admin – full access to all features, user management, system settings
-2. Campaign Manager – import leads, edit templates, launch campaigns, view analytics
-3. Analyst – view analytics and reports
+1. Admin
+2. SDR
 
 REQUIREMENTS:
 Must-Have Features:
-1. Prospect sourcing and list building (CSV import, web scraping connectors, LinkedIn search integration)
-2. Lead list management and segmentation (tags, dynamic segments, bulk edit)
-3. Personalized cold email campaign management (high-level personalization, template editor, scheduling, deliverability tracking, advanced dynamic fields, A/B testing, real-time analytics)
-4. Automated LinkedIn connection request sending (using unofficial tools)
-5. Automated LinkedIn direct message outreach (using unofficial tools)
-6. Basic performance analytics and reporting (open rates, click rates, response rates, connection acceptance, conversion tracking)
+1. Prospect scraping via Phantombuster (10k leads/month)
+2. Bidirectional HubSpot sync
+3. AI‑based lead scoring using SageMaker Autopilot (deferred to later phase, rule‑based for MVP)
+4. Automated daily lead imports
+5. Lead prioritization dashboard
+6. Email outreach sequences via SendGrid
+7. Conversion reporting dashboard
+8. Audit logging (all actions)
+9. Role‑Based Access Control (Admin, SDR)
+10. Encryption at rest and in transit (AWS KMS)
 
 Nice-to-Have Features:
-None specified
+1. SMS outreach sequences via Twilio (optional)
 
 NON-FUNCTIONAL REQUIREMENTS:
-Performance: Not specified
-Security: Data encryption at rest (AES‑256) and in transit (TLS 1.2+), Role‑based access control (RBAC), Audit logging
-Compliance: GDPR/CCPA opt‑out handling, CAN‑SPAM compliance
-Roles: Admin – full access to all features, user management, system settings, Campaign Manager – import leads, edit templates, launch campaigns, view analytics, Analyst – view analytics and reports
+Performance: Lead import and scoring within 5 minutes of ingestion (scrape → store ≤2 min, scoring ≤1 min, dashboard refresh ≤2 min), 99.5 % uptime
+Security: Encryption at rest and in transit (AWS KMS), Audit logging of all actions, Role‑Based Access Control (Admin, SDR), GDPR compliance (data handling, delete‑on‑request workflow)
+Compliance: GDPR compliance (data handling, delete‑on‑request workflow), Encryption at rest and in transit (AWS KMS), Audit logging of all actions, Role‑Based Access Control (Admin, SDR)
+Roles:
+  1. Admin
+  2. SDR
 
 EXISTING SYSTEM:
 Uses Existing System: No
@@ -39,26 +44,112 @@ Solution Type: Full End-to-End
 
 CONSTRAINTS:
 Timeline: 3 months
-Budget: $30k-$50k
-Tech Stack: Not specified
-Integrations: Not specified
+Budget: $20k
+Tech Stack: Node.js, AWS (Aurora Serverless, KMS, Cognito, SageMaker (deferred), S3, CloudWatch), Phantombuster, HubSpot, SendGrid, Twilio (optional)
+Integrations: Phantombuster, HubSpot, SendGrid, Twilio (optional)
 
 DATA & RESOURCES:
-Available Data: User wants a lead‑gen platform with prospect sourcing, list management, high‑personalization email campaigns, LinkedIn connection requests and DMs, basic analytics, and compliance. Budget $30k‑$50k, 3‑month timeline, no cloud preference, three user roles (Admin, Campaign Manager, Analyst).
+Available Data: Not specified
 Decision Maker: User
 
-CONVERSATION HISTORY:
+
+
+GENERATED SCOPE V0:
 ========================================
+# Scope V0 - Tech Freelance Marketplace LeadGen Tool
+
+## Features by Module
+
+**Module: Data Ingestion**
+- **Feature:** Prospect scraping via Phantombuster (10k leads/month)  
+  - **Priority:** Must  
+  - **Complexity:** Med
+- **Feature:** Automated daily lead imports  
+  - **Priority:** Must  
+  - **Complexity:** Low
+
+**Module: CRM Integration**
+- **Feature:** Bidirectional HubSpot sync  
+  - **Priority:** Must  
+  - **Complexity:** Med
+
+**Module: Lead Scoring & Enrichment**
+- **Feature:** AI‑based lead scoring using SageMaker Autopilot  
+  - **Priority:** Must  
+  - **Complexity:** High
+
+**Module: Outreach**
+- **Feature:** Email outreach sequences via SendGrid  
+  - **Priority:** Must  
+  - **Complexity:** Low
+- **Feature:** SMS outreach sequences via Twilio (optional)  
+  - **Priority:** Nice  
+  - **Complexity:** Med
+
+**Module: Dashboard & Reporting**
+- **Feature:** Lead prioritization dashboard  
+  - **Priority:** Must  
+  - **Complexity:** Med
+- **Feature:** Conversion reporting dashboard  
+  - **Priority:** Must  
+  - **Complexity:** Med
+
+**Module: Security & Compliance**
+- **Feature:** Encryption at rest and in transit (AWS KMS)  
+  - **Priority:** Must  
+  - **Complexity:** Med
+- **Feature:** GDPR compliance controls (data handling, consent)  
+  - **Priority:** Must  
+  - **Complexity:** Med
+
+**Module: Auditing & Logging**
+- **Feature:** Audit logging (all actions)  
+  - **Priority:** Must  
+  - **Complexity:** Low
+
+**Module: Access Control**
+- **Feature:** Role‑Based Access Control (Admin, SDR)  
+  - **Priority:** Must  
+  - **Complexity:** Med
+
+**Module: Performance & Scalability**
+- **Feature:** Lead import and scoring within 5 minutes of ingestion  
+  - **Priority:** Must  
+  - **Complexity:** High
+- **Feature:** Handle 10k leads/month with low latency (99.5 % uptime)  
+  - **Priority:** Must  
+  - **Complexity:** High
+
+## Out of Scope
+- Mobile apps
+- Multi‑language UI
+- Advanced AI recommendations (beyond basic scoring)
+- Non‑HubSpot CRMs
+
+## Assumptions
+- Phantombuster, HubSpot, SendGrid, and (optional) Twilio API credentials are available and cost‑free within the $20k budget.
+- An AWS account with SageMaker, KMS, and necessary IAM permissions is provisioned.
+- The team has expertise or access to consultants for SageMaker Autopilot model training.
+- Data privacy policies allow storage of scraped prospect data in AWS.
+- The 3‑month timeline includes time for security reviews and compliance checks.
+
+## Dependencies
+- AWS environment (SageMaker, KMS, RDS/DB) must be set up before any data processing or encryption work.
+- Phantombuster scraping must be operational before daily lead imports can run.
+- HubSpot API integration must be completed before bidirectional sync can be tested.
+- SageMaker model training must finish before AI‑based lead scoring can be applied to incoming leads.
+- SendGrid (and optional Twilio) configurations must be in place before outreach sequences are scheduled.
+- RBAC and audit logging depend on the underlying user management and database schema being defined.
 
 OUT OF SCOPE:
-1. Advanced AI‑driven content generation for emails or LinkedIn messages
-2. Multi‑channel outreach beyond email and LinkedIn (e.g., SMS, phone)
-3. Mobile native applications
-4. Integration with proprietary CRMs beyond CSV import/export
+1. Mobile apps
+2. Multi‑language UI
+3. Advanced AI recommendations (beyond basic scoring)
+4. Non‑HubSpot CRMs
 
 ASSUMPTIONS:
-1. Budget of $30k-$50k is available and sufficient for third‑party ESP licensing and cloud infrastructure.
-2. Unofficial LinkedIn automation tools are permissible under the organization’s risk policy, with required rate‑limiting safeguards.
-3. Development team has access to a cloud provider that supports auto‑scaling compute and managed queue services.
-4. All compliance requirements (GDPR, CCPA, CAN‑SPAM) can be satisfied with standard libraries and configuration.
-5. Timeline of 3 months assumes a dedicated 2‑person engineering team plus a product owner.
+1. Phantombuster, HubSpot, SendGrid, and optional Twilio API credentials are available and cost‑free within the $20k budget.
+2. An AWS account with SageMaker, KMS, Cognito, and necessary IAM permissions is provisioned.
+3. The team has access to consultants for SageMaker Autopilot model training (deferred to later phase).
+4. Data privacy policies allow storage of scraped prospect data in AWS.
+5. The 3‑month timeline includes time for security reviews and compliance checks.

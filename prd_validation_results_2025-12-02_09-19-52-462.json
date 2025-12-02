@@ -1,0 +1,36 @@
+{
+  "is_complete": false,
+  "missing_requirements": [
+    "Explicit mention of scalable architecture in non‑functional requirements",
+    "Explicit audit logging for all system actions (only consent logging is described)",
+    "Explicit statement of role‑based access control beyond Cognito mention"
+  ],
+  "inconsistencies": [
+    "PRD title \"Automated Interaction Generation Tool\" does not match project name \"Tech Freelance Marketplace LeadGen Tool\"",
+    "PRD includes a \"Real‑time chat integration\" out‑of‑scope item that was never mentioned in the transcript",
+    "PRD lists \"Scalable architecture\" as a requirement in assumptions but the transcript only mentions scalability without detail"
+  ],
+  "missing_actors": [],
+  "missing_features": [
+    "Scalable architecture (explicitly stated as a non‑functional requirement)",
+    "Comprehensive audit logging for all modules (beyond consent management)"
+  ],
+  "missing_flows": [],
+  "unmarked_inferences": [
+    "Lead Generation goal of scraping ≥ 5,000 prospects per month (marked as assumed, not bracketed)",
+    "Qualification goal of flagging ≥ 10 qualified leads per month (assumed, not bracketed)",
+    "AI recommendation engine model \"Claude v2.1\" (inferred, not bracketed)",
+    "Data model fields marked with (inferred) using parentheses instead of brackets",
+    "Many \"assumed\" or \"inferred\" statements throughout the PRD that are not enclosed in brackets"
+  ],
+  "recommendations": [
+    "Rename the PRD title to match the project name.",
+    "Add an explicit non‑functional requirement for scalable architecture and ensure it is reflected in the architecture description.",
+    "Include comprehensive audit logging requirements for all system actions, not just consent management.",
+    "Mark all inferred or assumed information with square brackets, e.g., [inferred], to satisfy inference transparency.",
+    "Remove or clearly label any out‑of‑scope items that were not part of the original transcript (e.g., real‑time chat integration).",
+    "Ensure role‑based access control is explicitly described in the security requirements.",
+    "Align the data model section to use bracketed [inferred] tags for fields not directly stated in the transcript."
+  ],
+  "coverage_score": 86
+}
