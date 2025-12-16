@@ -1,17 +1,46 @@
+/**
+ * LLM Model Configuration
+ * Centralized model setup with environment variable support
+ */
+
 import { ChatOpenAI } from "@langchain/openai";
-import * as dotenv from "dotenv";
+import dotenv from "dotenv";
+import { OLLAMA_CONFIG, LLM_CONFIG, ENV_VARS } from "./constants.js";
 
 dotenv.config();
 
-// Ollama provides OpenAI-compatible API
-export const model = new ChatOpenAI({
-    model: "gpt-oss:120b-cloud", // Ollama GPT OSS 120B Cloud model
-    configuration: {
-        baseURL: process.env.OLLAMA_BASE_URL || "http://localhost:11434/v1", // Ollama OpenAI-compatible endpoint
-    },
-    apiKey: process.env.OLLAMA_API_KEY || "ollama", // Ollama doesn't require a real API key, but LangChain expects one
-    temperature: 0,
-    maxTokens: 8192, // Context window size
-    timeout: 300000, // 5 minutes timeout for large models (120B model may need more time)
-    maxRetries: 2, // Retry failed requests up to 2 times
-});
+/**
+ * Create and configure the LLM model
+ * Uses Ollama by default with OpenAI-compatible API
+ */
+export function createModel(config?: {
+    model?: string;
+    baseURL?: string;
+    apiKey?: string;
+    temperature?: number;
+    maxTokens?: number;
+    timeout?: number;
+    maxRetries?: number;
+}): ChatOpenAI {
+    return new ChatOpenAI({
+        model: config?.model || process.env[ENV_VARS.OPENAI_MODEL] || OLLAMA_CONFIG.DEFAULT_MODEL,
+        configuration: {
+            baseURL: config?.baseURL || process.env[ENV_VARS.OLLAMA_BASE_URL] || OLLAMA_CONFIG.DEFAULT_BASE_URL,
+        },
+        apiKey: config?.apiKey || process.env[ENV_VARS.OLLAMA_API_KEY] || OLLAMA_CONFIG.DEFAULT_API_KEY,
+        temperature: config?.temperature ?? LLM_CONFIG.DEFAULT_TEMPERATURE,
+        maxTokens: config?.maxTokens ?? LLM_CONFIG.DEFAULT_MAX_TOKENS,
+        timeout: config?.timeout ?? LLM_CONFIG.DEFAULT_TIMEOUT,
+        maxRetries: config?.maxRetries ?? LLM_CONFIG.DEFAULT_MAX_RETRIES,
+    });
+}
+
+/**
+ * Default model instance
+ * Can be overridden by importing createModel and creating a custom instance
+ */
+export const model = createModel();
+
+// Log model configuration on startup
+console.log(`🤖 Model: ${process.env[ENV_VARS.OPENAI_MODEL] || OLLAMA_CONFIG.DEFAULT_MODEL}`);
+console.log(`🌐 Base URL: ${process.env[ENV_VARS.OLLAMA_BASE_URL] || OLLAMA_CONFIG.DEFAULT_BASE_URL}`);

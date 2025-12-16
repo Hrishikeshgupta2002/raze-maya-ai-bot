@@ -4,13 +4,17 @@
  * Based on: https://docs.langchain.com/oss/python/langchain/ui
  */
 
+/**
+ * LangChain Agent Server for Agent Chat UI
+ * Exposes the agent graph via HTTP endpoints compatible with Agent Chat UI
+ * Based on: https://docs.langchain.com/oss/python/langchain/ui
+ */
+
 import express, { Request, Response } from "express";
 import cors from "cors";
 import { graph } from "./graph.js";
 import { HumanMessage } from "@langchain/core/messages";
-import * as path from "path";
-import { fileURLToPath } from "url";
-import { dirname } from "path";
+import { SERVER_CONFIG, ENV_VARS } from "./constants.js";
 
 /**
  * Response Sanitizer - Removes raw JSON from agent responses
@@ -44,8 +48,8 @@ function sanitizeResponse(content: string): string {
                 if (typeof parsed === 'object' && parsed !== null) {
                     // Only remove if it contains the specific problematic keys AND is clearly raw data
                     const hasProblematicKeys = 'scope_v0_table' in parsed || 'out_of_scope' in parsed ||
-                                              'assumptions' in parsed || 'dependencies' in parsed ||
-                                              'status' in parsed || 'problems' in parsed || 'questions' in parsed;
+                        'assumptions' in parsed || 'dependencies' in parsed ||
+                        'status' in parsed || 'problems' in parsed || 'questions' in parsed;
 
                     // Additional check: only remove if it looks like raw agent output data
                     // (not legitimate JSON that might be part of code examples)
@@ -74,11 +78,8 @@ function sanitizeResponse(content: string): string {
     return sanitized;
 }
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
 const app = express();
-const PORT = process.env.AGENT_PORT || 2024;
+const PORT = Number(process.env[ENV_VARS.AGENT_PORT]) || SERVER_CONFIG.DEFAULT_PORT;
 
 // Middleware
 app.use(cors());
@@ -92,9 +93,9 @@ app.get("/health", (req: Request, res: Response) => {
 // Get graph info endpoint (for Agent Chat UI discovery)
 app.get("/info", (req: Request, res: Response) => {
     res.json({
-        graph_id: "scope-review-agent",
-        name: "Scope Review Agent",
-        description: "AI CTO with universal PRD schema generator - Scope review agent",
+        graph_id: "gift-box-curator",
+        name: "Maya - Gift Box Curator",
+        description: "Expert-level gift box curation system with 9-step workflow - Maya helps you create perfect personalized gift boxes",
         version: "1.0.0"
     });
 });
@@ -105,14 +106,14 @@ app.post("/chat", async (req: Request, res: Response) => {
         const { message, thread_id, config } = req.body;
 
         if (!message || typeof message !== 'string') {
-            return res.status(400).json({ 
-                error: "Message is required and must be a string" 
+            return res.status(400).json({
+                error: "Message is required and must be a string"
             });
         }
 
         // Use provided thread_id or generate a new one
         const threadId = thread_id || `thread-${Date.now()}`;
-        
+
         // Merge provided config with thread_id
         const agentConfig = {
             configurable: {
@@ -124,21 +125,61 @@ app.post("/chat", async (req: Request, res: Response) => {
         // Create user message
         const userMessage = new HumanMessage(message);
 
-        // Invoke the agent graph
-        const result = await graph.invoke(
-            { messages: [userMessage] },
-            agentConfig
-        );
+        // Invoke the agent graph with retry logic for empty responses
+        let result;
+        let retryCount = 0;
+        const maxRetries = 2;
 
-        // Extract messages from result
-        const messages = result.messages || [];
-        
+        while (retryCount <= maxRetries) {
+            try {
+                result = await graph.invoke(
+                    { messages: [userMessage] },
+                    agentConfig
+                );
+                break; // Success, exit retry loop
+            } catch (error) {
+                const errorMessage = error instanceof Error ? error.message : String(error);
+
+                // Check if this is an empty response error
+                if (errorMessage.includes("must contain either output text or tool calls") ||
+                    errorMessage.includes("empty")) {
+                    retryCount++;
+                    console.warn(`⚠️ Empty model response (attempt ${retryCount}/${maxRetries + 1}). Retrying...`);
+
+                    if (retryCount > maxRetries) {
+                        console.error("❌ Model returned empty response after all retries");
+                        // Return a fallback response instead of crashing
+                        return res.json({
+                            messages: [
+                                {
+                                    role: "assistant",
+                                    content: "I apologize, but I'm having trouble processing your request right now. The model seems to be temporarily unavailable. Please try again in a moment.",
+                                }
+                            ],
+                            thread_id: threadId,
+                            config: agentConfig,
+                            error: "Model returned empty response"
+                        });
+                    }
+
+                    // Wait a bit before retrying
+                    await new Promise(resolve => setTimeout(resolve, 1000 * retryCount));
+                } else {
+                    // For other errors, throw immediately
+                    throw error;
+                }
+            }
+        }
+
+        // Extract messages from result (with fallback for undefined)
+        const messages = result?.messages || [];
+
         // Find the last AI message
         let lastAIMessage = null;
         for (let i = messages.length - 1; i >= 0; i--) {
             const msg = messages[i];
             if (!msg) continue;
-            
+
             // Check message type
             let msgType: string | undefined;
             try {
@@ -152,7 +193,7 @@ app.post("/chat", async (req: Request, res: Response) => {
             } catch (e) {
                 // Continue if type check fails
             }
-            
+
             if (msgType === "ai" || msgType === "AIMessage" || msgType === "assistant") {
                 lastAIMessage = msg;
                 break;
@@ -199,7 +240,7 @@ app.post("/chat", async (req: Request, res: Response) => {
 
     } catch (error) {
         console.error("Error in chat endpoint:", error);
-        res.status(500).json({ 
+        res.status(500).json({
             error: "Failed to process message",
             details: error instanceof Error ? error.message : String(error)
         });
@@ -213,8 +254,8 @@ app.post("/chat/stream", async (req: Request, res: Response) => {
         const { message, thread_id, config } = req.body;
 
         if (!message || typeof message !== 'string') {
-            return res.status(400).json({ 
-                error: "Message is required and must be a string" 
+            return res.status(400).json({
+                error: "Message is required and must be a string"
             });
         }
 
@@ -300,7 +341,7 @@ app.post("/chat/stream", async (req: Request, res: Response) => {
                         toolCalls.forEach((toolCall: any) => {
                             const toolName = toolCall.function?.name || toolCall.name || "unknown_tool";
                             const toolArgs = toolCall.function?.arguments || toolCall.arguments || "{}";
-                            
+
                             res.write(`data: ${JSON.stringify({
                                 type: "tool-call",
                                 tool_name: toolName,
@@ -312,7 +353,7 @@ app.post("/chat/stream", async (req: Request, res: Response) => {
 
                     // Stream AI message tokens
                     let chunkContent = "";
-                    
+
                     if (typeof messageChunk.content === 'string') {
                         chunkContent = messageChunk.content;
                     } else if (messageChunk.content && typeof messageChunk.content === 'object') {
@@ -342,7 +383,7 @@ app.post("/chat/stream", async (req: Request, res: Response) => {
                             chunkBuffer += sanitizedChunk;
                             const timeSinceLastFlush = Date.now() - lastFlushTime;
                             const shouldFlush = chunkBuffer.length >= CHUNK_BUFFER_SIZE ||
-                                              timeSinceLastFlush >= FLUSH_INTERVAL_MS;
+                                timeSinceLastFlush >= FLUSH_INTERVAL_MS;
 
                             if (shouldFlush) {
                                 // Send buffered chunk to client
@@ -385,16 +426,6 @@ app.post("/chat/stream", async (req: Request, res: Response) => {
                         thread_id: threadId
                     })}\n\n`);
 
-                    // If this is a tool that generates final output (like PRD generation),
-                    // send a completion signal
-                    if (toolName === "run_prd_generator" || toolName === "generateFullPRD") {
-                        res.write(`data: ${JSON.stringify({
-                            type: "tool-complete",
-                            tool_name: toolName,
-                            message: "Tool execution completed successfully",
-                            thread_id: threadId
-                        })}\n\n`);
-                    }
                 }
             }
         }

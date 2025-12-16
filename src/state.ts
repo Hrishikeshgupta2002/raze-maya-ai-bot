@@ -5,54 +5,36 @@ import { StoreAnnotation } from "./store.js";
 export const AgentState = Annotation.Root({
   // Conversation history
   messages: Annotation<BaseMessage[]>({
-    reducer: (x, y) => x.concat(y),
+    reducer: (x: BaseMessage[], y: BaseMessage[]) => x.concat(y),
   }),
 
-  // Project Basics
-  project_name: Annotation<string>(),
-  primary_contact: Annotation<string>(),
+  // Gift Box Curation - Input Understanding
+  occasion: Annotation<string>(), // e.g., "birthday", "anniversary", "wedding"
+  relationship: Annotation<string>(), // e.g., "spouse", "friend", "colleague", "parent"
+  budget_min: Annotation<number>(),
+  budget_max: Annotation<number>(),
+  preferences: Annotation<string[]>(), // e.g., ["chocolate", "candles", "skincare", "tech"]
+  tone: Annotation<string>(), // e.g., "luxury", "cute", "corporate", "romantic"
+  constraints: Annotation<string[]>(), // e.g., ["no nuts", "vegan", "no perfume"]
 
-  // Problem
-  problem_statement: Annotation<string>(),
-  impact: Annotation<string>(),
-  success_metrics: Annotation<string>(),
+  // Query Normalization
+  normalized_intent: Annotation<any>(), // Structured intent object with canonical tags
 
-  // Users
-  users: Annotation<any[]>(), // Can be strings or objects with description/role
+  // Item Retrieval
+  candidate_items: Annotation<any[]>(), // ~30-50 relevant items from inventory
+  eligible_items: Annotation<any[]>(), // Items after hard filtering
 
-  // Requirements
-  must_have_features: Annotation<string[]>(),
-  nice_to_have_features: Annotation<string[]>(),
+  // Box Construction
+  curated_boxes: Annotation<any[]>(), // Array of 3 box types (A, B, C)
+  validated_boxes: Annotation<any[]>(), // Boxes after validation
+  ranked_boxes: Annotation<any[]>(), // Top 2-3 boxes after scoring
 
-  // Non-Functional
-  performance_requirements: Annotation<string[]>(),
-  security_requirements: Annotation<string[]>(),
-  compliance_requirements: Annotation<string[]>(),
-  roles: Annotation<any[]>(), // Can be strings or objects with description/role
-
-  // Constraints
-  timeline: Annotation<string>(),
-  budget: Annotation<string>(),
-  tech_stack: Annotation<string[]>(),
-  integrations: Annotation<string[]>(),
-
-  // Data
-  available_data: Annotation<string>(),
-
-  // Approvals
-  decision_maker: Annotation<string>(),
-
-  // Generated Artifacts
-  user_stories: Annotation<string[]>(),
-  scope_v0_table: Annotation<any>(), // Can be array of objects or markdown string
-  out_of_scope: Annotation<string[]>(),
-  assumptions: Annotation<string[]>(),
-  full_prd: Annotation<string>(),
+  // Final Output
+  final_boxes: Annotation<any[]>(), // Final curated gift boxes with names, items, prices, messages
 
   // Agentic Loop & Control
-  current_phase: Annotation<string>(), // "anchor", "requirements", "finalization", etc.
+  current_phase: Annotation<string>(), // "input", "normalization", "retrieval", "filtering", "construction", "validation", "scoring", "output"
   missing_slots: Annotation<string[]>(),
-  scope_quality_report: Annotation<string>(),
   is_complete: Annotation<boolean>(),
 
   // Memory Store - properly integrate StoreAnnotation

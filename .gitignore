@@ -36,3 +36,24 @@ Desktop.ini
 # Windows shortcuts
 *.lnk
 
+# Generated order files
+gift-order-*.json
+
+# Test and debug output files
+*-test*.txt
+*-output.txt
+debug-*.txt
+llm-test-output.txt
+simple-search-*.txt
+test-types-output.txt
+
+# Test and debug source files (if any remain)
+**/test-*.ts
+**/debug-*.ts
+
+# Old transcript and scope files
+transcript.txt
+transcript_scope_output.json
+user_flow_*.json
+escalations.log
+
